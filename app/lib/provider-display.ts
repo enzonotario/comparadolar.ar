@@ -4,6 +4,7 @@ const FIWIND_LOGO_URL =
 const PROVIDER_DISPLAY_NAME_OVERRIDES: Record<string, string> = {
   "fiwind-cripto": "Fiwind",
   "fiwind-mep": "Fiwind",
+  "uala-mep": "Ualá",
   "cocos-bank": "Cocos Bank*",
 };
 

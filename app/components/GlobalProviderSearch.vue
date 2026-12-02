@@ -23,6 +23,7 @@ const PROVIDER_SEARCH_ALIASES: Record<string, string> = {
   nexo: "Buenbit",
   "fiwind-cripto": "fiwind",
   "fiwind-mep": "fiwind",
+  "uala-mep": "uala",
   "brubank-ultra": "brubank",
   letsbit: "Letsbit LB Finanzas",
   lbfinanzas: "LB Finanzas Letsbit",
