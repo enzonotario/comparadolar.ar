@@ -30,7 +30,8 @@ RUN bun run pwa:version \
   && mkdir -p .output/server/node_modules/@takumi-rs \
   && TAKUMI_NATIVE="$(find node_modules -type d -name 'core-linux-x64-gnu' 2>/dev/null | head -n1)" \
   && if [ -z "$TAKUMI_NATIVE" ]; then \
-       bun add --no-save @takumi-rs/core-linux-x64-gnu@0.71.7; \
+       TAKUMI_VER="$(node -p "require('./node_modules/@takumi-rs/core/package.json').version")"; \
+       bun add --no-save "@takumi-rs/core-linux-x64-gnu@${TAKUMI_VER}"; \
        TAKUMI_NATIVE="node_modules/@takumi-rs/core-linux-x64-gnu"; \
      fi \
   && test -d "$TAKUMI_NATIVE" \
