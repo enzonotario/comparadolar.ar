@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import type { ExchangeRate, ProviderInfo } from "@/lib/types";
 import { useAnalytics } from "@/composables/useAnalytics";
+import {
+  formatTradingHoursCompact,
+  formatTradingHoursProse,
+  resolveTradingHours,
+} from "@/lib/trading-hours";
 
 const { trackProviderClick } = useAnalytics();
 
@@ -20,6 +25,15 @@ const displayName = computed(
 const providerUrl = computed(() => props.provider.url || "#");
 const currencySymbol = computed(() => props.currency.toUpperCase());
 const isBank = computed(() => props.provider.isBank ?? false);
+const hoursSource = computed(() => ({
+  slug: props.provider?.slug || props.entity,
+  is24x7: props.provider?.is24x7 ?? props.rateData?.is24x7,
+  hours: props.rateData?.hours ?? props.provider?.hours,
+}));
+const tradingHours = computed(() => resolveTradingHours(hoursSource.value));
+const hoursLabel = computed(() =>
+  tradingHours.value ? formatTradingHoursCompact(tradingHours.value) : "24/7",
+);
 
 const handleProviderClick = () => {
   trackProviderClick({
@@ -38,7 +52,9 @@ const features = computed(() => [
     title: props.provider?.is24x7 ? "Disponibilidad 24/7" : "Horario Comercial",
     description: props.provider?.is24x7
       ? `Opera todos los días del año, las 24 horas. Perfecta para operar ${currencySymbol.value} cuando otros están cerrados.`
-      : `Opera en horario comercial bancario. Ideal para operaciones planificadas de ${currencySymbol.value}.`,
+      : tradingHours.value
+        ? `Opera ${formatTradingHoursProse(tradingHours.value)}. Ideal para operaciones planificadas de ${currencySymbol.value}.`
+        : `Opera en horario comercial bancario. Ideal para operaciones planificadas de ${currencySymbol.value}.`,
     badge: props.provider?.is24x7 ? "24/7" : "Horario comercial",
     badgeColor: (props.provider?.is24x7 ? "success" : "warning") as
       | "success"
@@ -128,7 +144,7 @@ const features = computed(() => [
           <div
             class="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-emerald-600 text-transparent bg-clip-text mb-2"
           >
-            {{ provider?.is24x7 ? "24/7" : "8-18h" }}
+            {{ hoursLabel }}
           </div>
           <div class="text-gray-600 dark:text-white/70 font-medium">
             Horario de atención

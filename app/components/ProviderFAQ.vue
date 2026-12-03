@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import type { ExchangeRate, ProviderInfo } from "@/lib/types";
 import { useAnalytics } from "@/composables/useAnalytics";
+import {
+  formatTradingHoursProse,
+  resolveTradingHours,
+} from "@/lib/trading-hours";
 
 const { trackProviderClick } = useAnalytics();
 
@@ -21,6 +25,13 @@ const providerUrl = computed(() => props.provider.url || "#");
 const currencySymbol = computed(() => props.currency.toUpperCase());
 const isBank = computed(() => props.provider.isBank ?? false);
 const isCrypto = computed(() => props.currency !== "usd");
+const tradingHours = computed(() =>
+  resolveTradingHours({
+    slug: props.provider?.slug || props.entity,
+    is24x7: props.provider?.is24x7 ?? props.rateData?.is24x7,
+    hours: props.rateData?.hours ?? props.provider?.hours,
+  }),
+);
 
 const handleProviderClick = () => {
   trackProviderClick({
@@ -54,7 +65,7 @@ const faqItems = computed(() => [
     label: `¿${displayName.value} opera ${props.provider?.is24x7 ? "las 24 horas?" : "en qué horarios?"}`,
     content: props.provider?.is24x7
       ? `Sí, ${displayName.value} opera las 24 horas del día, los 7 días de la semana. Esto significa que podés operar ${currencySymbol.value} en cualquier momento, incluso fines de semana y feriados. Esta disponibilidad constante es ideal para aprovechar oportunidades del mercado cuando otros proveedores están cerrados.`
-      : `${displayName.value} opera durante el horario comercial bancario, generalmente de lunes a viernes de 8:00 a 18:00 horas. Los fines de semana y feriados no hay operaciones disponibles. Es importante planificar tus operaciones de ${currencySymbol.value} dentro de estos horarios.`,
+      : `${displayName.value} opera durante el horario comercial bancario, ${tradingHours.value ? formatTradingHoursProse(tradingHours.value) : "generalmente de lunes a viernes de 10:00 a 17:00 horas"}. Los fines de semana y feriados no hay operaciones disponibles. Es importante planificar tus operaciones de ${currencySymbol.value} dentro de estos horarios.`,
   },
   {
     key: "comparison",

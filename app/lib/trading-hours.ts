@@ -61,6 +61,20 @@ export function formatTradingHoursTitle(
   return `Opera solo en horario bancario (lunes a viernes hábiles, de ${formatHourLabel(hours.open)} a ${formatHourLabel(hours.close)} h)`;
 }
 
+/** Compacto para stats: `10-15h`. */
+export function formatTradingHoursCompact(
+  hours: NonNullable<TradingHours>,
+): string {
+  return `${formatHourLabel(hours.open)}-${formatHourLabel(hours.close)}h`;
+}
+
+/** Prosa: `de lunes a viernes de 10:00 a 15:00 horas`. */
+export function formatTradingHoursProse(
+  hours: NonNullable<TradingHours>,
+): string {
+  return `de lunes a viernes de ${hours.open} a ${hours.close} horas`;
+}
+
 export function isProviderOffHours(
   provider: { is24x7?: boolean; hours?: TradingHours },
   options: { marketMode: MarketMode; now?: Date },
