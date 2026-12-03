@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ComparaDolar API",
-    "description": "API pública de comparadolar.ar para cotizaciones de dólar y criptomonedas en Argentina.\n\n<br/>¿Encontraste útil esta API? **¡Dejá tu ⭐ en [GitHub](https://github.com/enzonotario/comparadolar.ar)!**",
+    "description": "API pública de ComparaDolar.ar para cotizaciones de dólar y criptomonedas en Argentina.\n\n<br/>¿Encontraste útil esta API? **¡Dejá tu ⭐ en [GitHub](https://github.com/enzonotario/comparadolar.ar)!**",
     "version": "1.0.0"
   },
   "servers": [
@@ -1073,10 +1073,45 @@
           },
           "usdType": {
             "type": "string",
-            "enum": ["Oficial", "MEP", "Cripto", "CCL"]
+            "enum": [
+              "Oficial",
+              "MEP",
+              "Cripto",
+              "CCL"
+            ]
+          },
+          "hours": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "open",
+                  "close"
+                ],
+                "properties": {
+                  "open": {
+                    "type": "string",
+                    "description": "Hora de apertura HH:MM (America/Argentina/Buenos_Aires).",
+                    "example": "10:00"
+                  },
+                  "close": {
+                    "type": "string",
+                    "description": "Hora de cierre HH:MM (America/Argentina/Buenos_Aires).",
+                    "example": "17:00"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Horario comercial USD. null si opera 24/7."
           },
           "lastSeenAt": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Última vez que el fetcher devolvió una cotización válida (ISO 8601)."
           },
           "stale": {
@@ -1128,7 +1163,10 @@
             "type": "string"
           },
           "lastSeenAt": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Última vez que el fetcher devolvió una cotización válida (ISO 8601)."
           },
           "stale": {
@@ -1174,7 +1212,37 @@
           },
           "usdType": {
             "type": "string",
-            "enum": ["Oficial", "MEP", "Cripto", "CCL"]
+            "enum": [
+              "Oficial",
+              "MEP",
+              "Cripto",
+              "CCL"
+            ]
+          },
+          "hours": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "open",
+                  "close"
+                ],
+                "properties": {
+                  "open": {
+                    "type": "string",
+                    "example": "10:00"
+                  },
+                  "close": {
+                    "type": "string",
+                    "example": "17:00"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Horario comercial USD. null si opera 24/7."
           }
         }
       },

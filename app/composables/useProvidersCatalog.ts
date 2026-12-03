@@ -40,6 +40,7 @@ function normalizeCatalogProvider(
     prettyName: raw.prettyName || raw.name || slug,
     isBank: Boolean(raw.isBank),
     usdType: raw.usdType,
+    hours: raw.hours ?? null,
   };
 
   return applyProviderDisplayName(provider);

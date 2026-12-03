@@ -1,3 +1,7 @@
+import type { TradingHours } from "~/lib/trading-hours";
+
+export type { TradingHours };
+
 export type UsdProviderType = "Oficial" | "MEP" | "Cripto" | "CCL";
 export type UsdFilterCategory = UsdProviderType;
 
@@ -16,6 +20,8 @@ export interface ExchangeRate {
   isBank?: boolean;
   usdType?: UsdProviderType;
   conditions?: string | null;
+  /** Horario comercial USD; null si 24/7. */
+  hours?: TradingHours;
   /** Última respuesta válida del fetcher (ISO). */
   lastSeenAt?: string | null;
   /** true si lastSeenAt tiene más de 12h — oculto en listados. */
@@ -63,6 +69,7 @@ export interface ProviderInfo {
   prettyName: string;
   isBank: boolean;
   usdType?: UsdProviderType;
+  hours?: TradingHours;
 }
 
 export type CryptoType = "usdc" | "usdt" | "btc" | "eth";

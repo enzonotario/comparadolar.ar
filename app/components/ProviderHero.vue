@@ -10,6 +10,11 @@ import {
   getProviderNameNote,
 } from "@/lib/provider-display";
 import { getResizedImageUrl } from "@/lib/image-url";
+import {
+  formatTradingHoursTitle,
+  isProviderOffHours,
+  resolveTradingHours,
+} from "@/lib/trading-hours";
 
 const { trackProviderClick } = useAnalytics();
 
@@ -44,11 +49,21 @@ const conditions = computed(() =>
   props.rateData ? getProviderConditions(props.rateData) : null,
 );
 const staleMessage = computed(() => staleQuoteMessage(props.rateData));
-const { isMarketOpen } = useMarketMode();
+const { marketMode } = useMarketMode();
+const hoursSource = computed(() => ({
+  slug: props.provider?.slug || props.entity,
+  is24x7: props.provider?.is24x7 ?? props.rateData?.is24x7,
+  hours: props.rateData?.hours ?? props.provider?.hours,
+}));
 const isOffHours = computed(
   () =>
-    props.currency === "usd" && !props.provider?.is24x7 && !isMarketOpen.value,
+    props.currency === "usd" &&
+    isProviderOffHours(hoursSource.value, { marketMode: marketMode.value }),
 );
+const hoursTitle = computed(() => {
+  const hours = resolveTradingHours(hoursSource.value);
+  return hours ? formatTradingHoursTitle(hours) : undefined;
+});
 const nameNote = computed(() =>
   getProviderNameNote({ slug: props.provider.slug || props.entity }),
 );
@@ -137,7 +152,7 @@ const bidIconClass = `w-5 h-5 ${RATE_DISPLAY.bid.textClass} ${RATE_DISPLAY.bid.d
             variant="subtle"
             color="neutral"
             icon="i-heroicons-moon"
-            title="Opera solo en horario bancario (lunes a viernes hábiles, de 10 a 17 h)"
+            :title="hoursTitle"
           >
             Fuera de horario
           </UBadge>

@@ -2,6 +2,11 @@
 import { getProviderDisplayName } from "@/lib/provider-display";
 import { getProviderConditions } from "@/lib/provider-conditions";
 import { getResizedImageUrl } from "@/lib/image-url";
+import {
+  formatTradingHoursTitle,
+  isProviderOffHours,
+  resolveTradingHours,
+} from "@/lib/trading-hours";
 import { resolveComponent } from "vue";
 import type { ExchangeRate } from "@/lib/types";
 
@@ -19,6 +24,19 @@ const props = withDefaults(defineProps<Props>(), {
   offHours: false,
 });
 const NuxtLink = resolveComponent("NuxtLink");
+const { marketMode } = useMarketMode();
+
+function providerOffHours(provider: ExchangeRate): boolean {
+  return (
+    props.currency === "usd" &&
+    isProviderOffHours(provider, { marketMode: marketMode.value })
+  );
+}
+
+function providerHoursTitle(provider: ExchangeRate): string | undefined {
+  const hours = resolveTradingHours(provider);
+  return hours ? formatTradingHoursTitle(hours) : undefined;
+}
 
 const handleImageError = (event: Event) => {
   const img = event.target as HTMLImageElement;
@@ -121,12 +139,12 @@ const singleProviderPath = computed(() => {
               24/7
             </UBadge>
             <UBadge
-              v-else-if="offHours"
+              v-else-if="providerOffHours(provider)"
               color="neutral"
               variant="subtle"
               size="xs"
               icon="i-heroicons-moon"
-              title="Opera solo en horario bancario (lunes a viernes hábiles, de 10 a 17 h)"
+              :title="providerHoursTitle(provider)"
             >
               Fuera de horario
             </UBadge>
@@ -170,12 +188,12 @@ const singleProviderPath = computed(() => {
               24/7
             </UBadge>
             <UBadge
-              v-else-if="offHours"
+              v-else-if="providerOffHours(providers[0])"
               color="neutral"
               variant="subtle"
               size="xs"
               icon="i-heroicons-moon"
-              title="Opera solo en horario bancario (lunes a viernes hábiles, de 10 a 17 h)"
+              :title="providerHoursTitle(providers[0])"
             >
               Fuera de horario
             </UBadge>

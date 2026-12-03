@@ -6,6 +6,11 @@ import {
 } from "@/lib/provider-display";
 import { getProviderConditions } from "@/lib/provider-conditions";
 import { getResizedImageUrl } from "@/lib/image-url";
+import {
+  formatTradingHoursTitle,
+  isProviderOffHours,
+  resolveTradingHours,
+} from "@/lib/trading-hours";
 
 interface Props {
   rate: ExchangeRate;
@@ -20,8 +25,18 @@ const props = withDefaults(defineProps<Props>(), {
   offHours: false,
 });
 
+const { marketMode } = useMarketMode();
 const conditions = computed(() => getProviderConditions(props.rate));
 const nameNote = computed(() => getProviderNameNote(props.rate));
+const showOffHours = computed(
+  () =>
+    props.currency === "usd" &&
+    isProviderOffHours(props.rate, { marketMode: marketMode.value }),
+);
+const hoursTitle = computed(() => {
+  const hours = resolveTradingHours(props.rate);
+  return hours ? formatTradingHoursTitle(hours) : undefined;
+});
 
 const hasValidSpread = computed(() => {
   return (
@@ -85,12 +100,12 @@ const handleImageError = (event: Event) => {
                 24/7
               </UBadge>
               <UBadge
-                v-else-if="offHours"
+                v-else-if="showOffHours"
                 color="neutral"
                 variant="subtle"
                 size="xs"
                 icon="i-heroicons-moon"
-                title="Opera solo en horario bancario (lunes a viernes hábiles, de 10 a 17 h)"
+                :title="hoursTitle"
               >
                 Fuera de horario
               </UBadge>
@@ -168,12 +183,12 @@ const handleImageError = (event: Event) => {
                 24/7
               </UBadge>
               <UBadge
-                v-else-if="offHours"
+                v-else-if="showOffHours"
                 color="neutral"
                 variant="subtle"
                 size="xs"
                 icon="i-heroicons-moon"
-                title="Opera solo en horario bancario (lunes a viernes hábiles, de 10 a 17 h)"
+                :title="hoursTitle"
               >
                 Fuera de horario
               </UBadge>

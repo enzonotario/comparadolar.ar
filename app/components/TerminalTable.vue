@@ -14,6 +14,7 @@ import {
 } from "@/lib/provider-display";
 import { getResizedImageUrl } from "@/lib/image-url";
 import { withoutStaleQuotes } from "@/lib/quote-freshness";
+import { isProviderOffHours } from "@/lib/trading-hours";
 
 interface Props {
   currency: CurrencyType;
@@ -22,7 +23,14 @@ interface Props {
 const props = defineProps<Props>();
 
 const toast = useToast();
-const { isMarketOpen: marketHours } = useMarketMode();
+const { marketMode } = useMarketMode();
+
+function rateOffHours(rate: ExchangeRate): boolean {
+  return (
+    props.currency === "usd" &&
+    isProviderOffHours(rate, { marketMode: marketMode.value })
+  );
+}
 const { showOnly24x7 } = use24x7Filter();
 const { matchesFilter: matchesUsdType } = useUsdTypeFilter();
 const { saveSortToStorage, saveSelectedToStorage, loadSavedState } =
@@ -709,7 +717,7 @@ defineExpose({
                       terminal
                     />
                     <UIcon
-                      v-if="!rate.is24x7 && !marketHours"
+                      v-if="rateOffHours(rate)"
                       name="i-heroicons-moon"
                       :class="`size-3.5 ${terminalColors.blue}`"
                       title="Mercado cerrado"
@@ -871,7 +879,7 @@ defineExpose({
                   terminal
                 />
                 <UIcon
-                  v-if="!row.original.is24x7 && !marketHours"
+                  v-if="rateOffHours(row.original)"
                   name="i-heroicons-moon"
                   :class="`w-3 h-3 ${terminalColors.blue}`"
                   title="Mercado cerrado"
