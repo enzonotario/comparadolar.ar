@@ -14,6 +14,7 @@ export const DEFAULT_USD_BANK_HOURS: NonNullable<TradingHours> = {
 /** Fallback local hasta que la API publique `hours` para todos. */
 const KNOWN_USD_HOURS: Record<string, NonNullable<TradingHours>> = {
   "banco-del-sol": { open: "10:00", close: "15:00" },
+  "banco-masventas": { open: "10:00", close: "16:00" },
 };
 
 function parseTimeToMinutes(hhmm: string): number {
