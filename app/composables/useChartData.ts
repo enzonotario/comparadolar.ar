@@ -12,6 +12,7 @@ import { useRouteQuery } from "@vueuse/router";
 import { useChartState } from "~/composables/useChartState";
 import { toApiCurrency, getUsdFilterCategory } from "~/lib/market-constants";
 import { RATE_LABELS } from "~/lib/rate-labels";
+import { carryForwardIntoRange } from "~/lib/charts/shared";
 
 export interface ChartHistoryItem {
   bid: number;
@@ -328,53 +329,12 @@ export function useChartData(
 
     return providerHistories.value
       .filter((history) => selectedSet.has(history.provider))
-      .map((history) => {
-        // Filtrar datos dentro del rango
-        const dataInRange = history.data.filter((item) => {
-          const itemDate = new Date(item.timestamp);
-          return itemDate >= start && itemDate <= end;
-        });
-
-        // Si no hay datos en el rango, buscar el último valor anterior al rango
-        if (dataInRange.length === 0 && history.data.length > 0) {
-          // Ordenar todos los datos por timestamp
-          const sortedData = [...history.data].sort(
-            (a, b) =>
-              new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime(),
-          );
-
-          // Buscar el último valor anterior o igual al inicio del rango
-          let lastValueBeforeRange = null;
-          for (let i = sortedData.length - 1; i >= 0; i--) {
-            const item = sortedData[i];
-            if (!item) continue;
-            const itemDate = new Date(item.timestamp);
-            if (itemDate <= start) {
-              lastValueBeforeRange = item;
-              break;
-            }
-          }
-
-          // Si encontramos un valor anterior, lo incluimos con el timestamp del inicio del rango
-          // para que aparezca como una línea constante
-          if (lastValueBeforeRange) {
-            return {
-              provider: history.provider,
-              data: [
-                {
-                  ...lastValueBeforeRange,
-                  timestamp: start.toISOString(),
-                },
-              ],
-            };
-          }
-        }
-
-        return {
-          provider: history.provider,
-          data: dataInRange,
-        };
-      });
+      .map((history) => ({
+        provider: history.provider,
+        // Trae el último valor previo al rango si existe (precio estable).
+        // Sin historial previo (provider nuevo) no inventa puntos.
+        data: carryForwardIntoRange(history.data, start, end),
+      }));
   });
 
   const resetState = () => {

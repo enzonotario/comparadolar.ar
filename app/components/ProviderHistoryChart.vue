@@ -20,6 +20,7 @@ import { RATE_DISPLAY, RATE_LABELS } from "~/lib/rate-labels";
 import { getDateRange, timeRanges } from "~/composables/useChartData";
 import { toApiCurrency } from "~/lib/market-constants";
 import {
+  carryForwardIntoRange,
   extendSeriesToRange,
   formatAxisDate,
   formatPrice,
@@ -65,27 +66,7 @@ const chartData = computed(() => {
   if (!historyData.value) return [];
 
   const { start, end } = getDateRange(selectedRange.value);
-  const startMs = start.getTime();
-  const endMs = end.getTime();
-  const rows = [...historyData.value].sort(
-    (a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp),
-  );
-
-  const inRange = rows.filter((item) => {
-    const itemMs = Date.parse(item.timestamp);
-    return itemMs >= startMs && itemMs <= endMs;
-  });
-
-  // Solo guardamos filas cuando cambia el precio: si el provider lleva días
-  // estable, el rango puede quedar vacío. Arrancamos con el último valor
-  // conocido para dibujar la línea plana en lugar de "sin datos".
-  const lastBefore = rows
-    .filter((item) => Date.parse(item.timestamp) < startMs)
-    .at(-1);
-
-  const visible = lastBefore
-    ? [{ ...lastBefore, timestamp: start.toISOString() }, ...inRange]
-    : inRange;
+  const visible = carryForwardIntoRange(historyData.value, start, end);
 
   return visible.map((item) => ({
     bid: item.bid,

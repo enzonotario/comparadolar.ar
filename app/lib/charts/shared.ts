@@ -89,6 +89,38 @@ export interface TimedValue {
 }
 
 /**
+ * Recorta al rango y, si hay un valor *antes* del inicio, lo trae al borde
+ * (precio estable). Si el provider no tiene historial previo, no inventa nada.
+ */
+export function carryForwardIntoRange<T extends { timestamp: string }>(
+  rows: readonly T[],
+  rangeStart: Date,
+  rangeEnd: Date,
+): T[] {
+  const startMs = rangeStart.getTime();
+  const endMs = rangeEnd.getTime();
+  const sorted = [...rows].sort(
+    (a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp),
+  );
+  const inRange = sorted.filter((item) => {
+    const ms = Date.parse(item.timestamp);
+    return ms >= startMs && ms <= endMs;
+  });
+  const lastBefore = sorted
+    .filter((item) => Date.parse(item.timestamp) < startMs)
+    .at(-1);
+
+  if (!lastBefore) return inRange;
+
+  const firstIn = inRange[0];
+  if (firstIn && Date.parse(firstIn.timestamp) === startMs) {
+    return inRange;
+  }
+
+  return [{ ...lastBefore, timestamp: rangeStart.toISOString() }, ...inRange];
+}
+
+/**
  * Dibuja desde el primer punto conocido (sin inventar historia hacia atrás)
  * y extiende el último valor hasta el fin del rango.
  */
