@@ -116,8 +116,6 @@ const chartOption = computed(() => {
 
       const firstProviderValue = firstItem ? getValue(firstItem) : null;
       const lastProviderValue = lastItem ? getValue(lastItem) : null;
-
-      const firstProviderTimestamp = firstItem ? firstItem.timestamp : null;
       const lastProviderTimestamp = lastItem ? lastItem.timestamp : null;
 
       // Crear un mapa de valores por timestamp
@@ -135,25 +133,9 @@ const chartOption = computed(() => {
         return null;
       }
 
-      // Convertir timestamps a números (milisegundos)
-      const firstTimestampNum = new Date(firstTimestamp).getTime();
       const lastTimestampNum = new Date(lastTimestamp).getTime();
-      const firstProviderTimestampNum = firstProviderTimestamp
-        ? new Date(firstProviderTimestamp).getTime()
-        : null;
 
-      // Añadir valor computado al inicio solo si el primer valor de la API está DENTRO del rango seleccionado
-      // Si el rango comienza antes del primer valor disponible, no extendemos hacia atrás
-      if (
-        firstProviderTimestampNum &&
-        firstProviderTimestampNum >= firstTimestampNum &&
-        firstProviderTimestampNum > firstTimestampNum
-      ) {
-        data.push([firstTimestampNum, firstProviderValue]);
-        allSeriesTimestamps.add(firstTimestamp);
-      }
-
-      // Añadir todos los datos existentes
+      // No extendemos hacia atrás antes del primer dato conocido.
       sortedTimestamps.forEach((timestamp) => {
         if (valueMap.has(timestamp)) {
           data.push([new Date(timestamp).getTime(), valueMap.get(timestamp)!]);

@@ -266,20 +266,12 @@ export function buildOgChartLines(
 
   const lines = histories.map((h, i) => {
     const rawPoints = allFilteredPoints[i] ?? [];
-    // Extend to fill the full time range with flat segments where data is missing
-    const firstPoint = rawPoints[0];
+    // Extiende solo hacia adelante (último valor → ahora). No inventa historia previa.
     const lastPoint = rawPoints[rawPoints.length - 1];
-    const withLeading =
-      firstPoint && new Date(firstPoint.timestamp).getTime() > minTime
-        ? [
-            { timestamp: sinceDate.toISOString(), ask: firstPoint.ask },
-            ...rawPoints,
-          ]
-        : rawPoints;
     const extendedPoints =
       lastPoint && new Date(lastPoint.timestamp).getTime() < maxTime
-        ? [...withLeading, { timestamp: now.toISOString(), ask: lastPoint.ask }]
-        : withLeading;
+        ? [...rawPoints, { timestamp: now.toISOString(), ask: lastPoint.ask }]
+        : rawPoints;
     const points = downsample(extendedPoints, 80);
     const svgPoints = points
       .map((p) => {

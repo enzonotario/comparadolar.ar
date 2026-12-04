@@ -89,8 +89,8 @@ export interface TimedValue {
 }
 
 /**
- * Extiende el primer valor hasta el inicio del rango solo si ese primer punto
- * ya cae adentro, y el último valor hasta el fin del rango.
+ * Dibuja desde el primer punto conocido (sin inventar historia hacia atrás)
+ * y extiende el último valor hasta el fin del rango.
  */
 export function extendSeriesToRange(
   items: readonly TimedValue[],
@@ -106,19 +106,18 @@ export function extendSeriesToRange(
 
   const startMs = rangeStart.getTime();
   const endMs = rangeEnd.getTime();
-  const firstMs = new Date(first.timestamp).getTime();
   const lastMs = new Date(last.timestamp).getTime();
   const data: Array<{ x: Date; y: number }> = [];
 
-  if (firstMs > startMs) {
-    data.push({ x: new Date(startMs), y: first.value });
-  }
-
   for (const item of sorted) {
+    const ms = new Date(item.timestamp).getTime();
+    if (ms < startMs || ms > endMs) continue;
     data.push({ x: new Date(item.timestamp), y: item.value });
   }
 
-  if (lastMs < endMs) {
+  if (!data.length) return [];
+
+  if (lastMs < endMs && lastMs >= startMs) {
     data.push({ x: new Date(endMs), y: last.value });
   }
 
