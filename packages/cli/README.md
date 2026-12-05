@@ -52,7 +52,7 @@ Servidor stdio para Cursor, Claude Desktop, VS Code, etc.:
 npx -y comparadolar mcp
 ```
 
-Instalación en un clic (todos los clientes): [install.apicommons.org](https://install.apicommons.org/?server=https%3A%2F%2Fcomparadolar.ar%2Fmcp%2Fserver.json) · manifest [`/mcp/server.json`](https://comparadolar.ar/mcp/server.json).
+Instalación en un clic (todos los clientes): [comparadolar.ar/mcp](https://comparadolar.ar/mcp) · manifest [`/mcp/server.json`](https://comparadolar.ar/mcp/server.json).
 
 Herramientas: `get_best`, `get_quotes`, `get_health`. Guía: [comparadolar.ar/mcp](https://comparadolar.ar/mcp).
 

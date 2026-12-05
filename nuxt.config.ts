@@ -66,6 +66,15 @@ export default defineNuxtConfig({
         "Cache-Control": "public, s-maxage=120, stale-while-revalidate=600",
       },
     },
+    // Allow install.apicommons.org (and others) to fetch the MCP manifest.
+    "/mcp/server.json": {
+      cors: true,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+        "Cache-Control": "public, max-age=300, s-maxage=300",
+      },
+    },
   },
 
   ssr: true,
