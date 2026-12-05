@@ -1,88 +1,338 @@
 #!/usr/bin/env node
 /**
- * Official ComparaDólar CLI — thin client over https://api.comparadolar.ar
- * Usage:
- *   comparadolar health
- *   comparadolar usd
- *   comparadolar quotes usdt
+ * CLI oficial de ComparaDólar — https://api.comparadolar.ar
+ *
+ * Cotizaciones:
+ *   comparadolar usd | dolar
+ *   comparadolar usdt | btc | eth | usdc
+ *
+ * Conversor:
+ *   comparadolar convertir 100 usd
+ *   comparadolar convert 50 usdt --a ars
+ *   comparadolar 100 usd
+ *
+ * Otros:
+ *   comparadolar salud | health | estado
+ *   comparadolar ayuda | help
  *   comparadolar openapi
  */
 
-const API = process.env.COMPARADOLAR_API_URL?.replace(/\/$/, "") || "https://api.comparadolar.ar";
+const API =
+  process.env.COMPARADOLAR_API_URL?.replace(/\/$/, '') ||
+  'https://api.comparadolar.ar'
 
-const HELP = `comparadolar — public API client for ComparaDólar (Argentina FX & crypto)
+/** @type {Record<string, string>} */
+const CURRENCY_ALIASES = {
+  usd: 'usd',
+  dolar: 'usd',
+  dólar: 'usd',
+  usdc: 'usdc',
+  usdt: 'usdt',
+  btc: 'btc',
+  bitcoin: 'btc',
+  eth: 'eth',
+  ethereum: 'eth',
+  ars: 'ars',
+  peso: 'ars',
+  pesos: 'ars',
+}
 
-When to use: script latest bid/ask without building a custom HTTP client.
+const CURRENCIES = ['usd', 'usdc', 'usdt', 'btc', 'eth']
 
-Commands:
-  health              GET /health
-  usd                 GET /usd (latest USD quotes)
-  quotes <currency>   GET /{currency}  (usd|usdc|usdt|btc|eth)
-  openapi             GET /openapi.json (prints URL + summary)
-  help                Show this help
+const HELP = `comparadolar — CLI de ComparaDólar (cotizaciones USD/crypto en Argentina)
+
+Cotizaciones (moneda directa):
+  comparadolar usd | dolar
+  comparadolar usdt | usdc | btc | eth
+
+Conversor (por defecto a ARS):
+  comparadolar convertir 100 usd
+  comparadolar convert 50 usdt
+  comparadolar 100 usd
+  comparadolar convertir 100000 ars --a usd
+  comparadolar convertir 100 usd --casa balanz
+
+Otros:
+  salud | health | estado     estado de la API
+  openapi                     resumen del OpenAPI
+  ayuda | help                esta ayuda
+
+Flags:
+  --json                      salida JSON (scripts/agentes)
+  --casa <slug>               filtrar por casa (ej. balanz, nacion)
+  --a <moneda>                destino del conversor (default: ars)
 
 Env:
-  COMPARADOLAR_API_URL   Override API base (default ${API})
-`;
+  COMPARADOLAR_API_URL        base URL (default ${API})
+`
+
+function parseArgs(argv) {
+  const positionals = []
+  /** @type {Record<string, string | boolean>} */
+  const flags = {}
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]
+    if (a === '--json') {
+      flags.json = true
+      continue
+    }
+    if (a === '--casa' || a === '--house') {
+      flags.casa = argv[++i]
+      continue
+    }
+    if (a === '--a' || a === '--to') {
+      flags.to = argv[++i]
+      continue
+    }
+    if (a.startsWith('--')) {
+      throw new Error(`Flag desconocido: ${a}`)
+    }
+    positionals.push(a)
+  }
+  return { positionals, flags }
+}
+
+function resolveCurrency(raw) {
+  if (!raw) return null
+  const key = raw.toLowerCase()
+  return CURRENCY_ALIASES[key] || null
+}
 
 async function getJson(path) {
   const res = await fetch(`${API}${path}`, {
-    headers: { Accept: "application/json" },
-  });
+    headers: { Accept: 'application/json' },
+  })
   if (!res.ok) {
-    throw new Error(`${res.status} ${res.statusText} for ${API}${path}`);
+    throw new Error(`${res.status} ${res.statusText} for ${API}${path}`)
   }
-  return res.json();
+  return res.json()
 }
 
-function printQuotes(rows) {
+function filterCasa(rows, casa) {
+  if (!casa || !Array.isArray(rows)) return rows
+  const needle = casa.toLowerCase()
+  const filtered = rows.filter((row) => {
+    const slug = String(row.slug || row.name || '').toLowerCase()
+    const pretty = String(row.prettyName || '').toLowerCase()
+    return slug.includes(needle) || pretty.includes(needle)
+  })
+  if (filtered.length === 0) {
+    throw new Error(`No hay cotizaciones para --casa ${casa}`)
+  }
+  return filtered
+}
+
+function median(nums) {
+  const sorted = [...nums].filter((n) => typeof n === 'number' && Number.isFinite(n)).sort((a, b) => a - b)
+  if (sorted.length === 0) return null
+  const mid = Math.floor(sorted.length / 2)
+  return sorted.length % 2 === 0
+    ? (sorted[mid - 1] + sorted[mid]) / 2
+    : sorted[mid]
+}
+
+function formatMoney(n, currency) {
+  if (n == null || !Number.isFinite(n)) return '-'
+  if (currency === 'ars') {
+    return new Intl.NumberFormat('es-AR', {
+      style: 'currency',
+      currency: 'ARS',
+      maximumFractionDigits: 2,
+    }).format(n)
+  }
+  return new Intl.NumberFormat('es-AR', {
+    maximumFractionDigits: 8,
+  }).format(n)
+}
+
+function printQuotes(rows, { json = false } = {}) {
+  if (json) {
+    console.log(JSON.stringify(rows, null, 2))
+    return
+  }
   if (!Array.isArray(rows)) {
-    console.log(JSON.stringify(rows, null, 2));
-    return;
+    console.log(JSON.stringify(rows, null, 2))
+    return
   }
   for (const row of rows) {
-    const name = row.prettyName || row.slug || row.name || "?";
-    const bid = row.bid ?? row.totalBid ?? "-";
-    const ask = row.ask ?? row.totalAsk ?? "-";
-    console.log(`${name}\tbuy=${bid}\tsell=${ask}`);
+    const name = row.prettyName || row.slug || row.name || '?'
+    const bid = row.bid ?? row.totalBid
+    const ask = row.ask ?? row.totalAsk
+    const type = row.usdType ? ` (${row.usdType})` : ''
+    console.log(
+      `${name}${type}\tcompra=${bid ?? '-'}\tventa=${ask ?? '-'}`,
+    )
   }
 }
 
-const [cmd = "help", arg] = process.argv.slice(2);
+function convertSummary(rows, amount, from, to) {
+  const bids = rows.map((r) => r.bid ?? r.totalBid).filter((n) => typeof n === 'number')
+  const asks = rows.map((r) => r.ask ?? r.totalAsk).filter((n) => typeof n === 'number')
+  const midBid = median(bids)
+  const midAsk = median(asks)
 
-try {
-  if (cmd === "help" || cmd === "--help" || cmd === "-h") {
-    console.log(HELP);
-    process.exit(0);
-  }
-  if (cmd === "health") {
-    console.log(JSON.stringify(await getJson("/health")));
-    process.exit(0);
-  }
-  if (cmd === "usd") {
-    printQuotes(await getJson("/usd"));
-    process.exit(0);
-  }
-  if (cmd === "quotes") {
-    const currency = (arg || "").toLowerCase();
-    if (!["usd", "usdc", "usdt", "btc", "eth"].includes(currency)) {
-      console.error("usage: comparadolar quotes <usd|usdc|usdt|btc|eth>");
-      process.exit(1);
+  if (from !== 'ars' && to === 'ars') {
+    // Vender moneda → pesos (casa compra = bid)
+    // Comprar moneda con pesos (casa vende = ask)
+    return {
+      amount,
+      from,
+      to,
+      medianBid: midBid,
+      medianAsk: midAsk,
+      sellForeignGetArs: midBid != null ? amount * midBid : null,
+      buyForeignPayArs: midAsk != null ? amount * midAsk : null,
     }
-    printQuotes(await getJson(`/${currency}`));
-    process.exit(0);
   }
-  if (cmd === "openapi") {
-    const spec = await getJson("/openapi.json");
-    console.log(`OpenAPI ${spec.openapi} — ${spec.info?.title} v${spec.info?.version}`);
-    console.log(`URL: ${API}/openapi.json`);
-    console.log(`Paths: ${Object.keys(spec.paths || {}).length}`);
-    process.exit(0);
+
+  if (from === 'ars' && to !== 'ars') {
+    return {
+      amount,
+      from,
+      to,
+      medianBid: midBid,
+      medianAsk: midAsk,
+      // Con pesos, comprar moneda extranjera → dividir por ask
+      buyForeignWithArs: midAsk != null ? amount / midAsk : null,
+      // Vender moneda para obtener esos pesos → dividir por bid
+      sellForeignForArs: midBid != null ? amount / midBid : null,
+    }
   }
-  console.error(`Unknown command: ${cmd}\n`);
-  console.log(HELP);
-  process.exit(1);
-} catch (err) {
-  console.error(err instanceof Error ? err.message : err);
-  process.exit(1);
+
+  throw new Error('Por ahora el conversor soporta hacia/desde ARS (ej. usd↔ars).')
 }
+
+function printConversion(summary, { json = false } = {}) {
+  if (json) {
+    console.log(JSON.stringify(summary, null, 2))
+    return
+  }
+
+  const { amount, from, to } = summary
+  console.log(`${amount} ${from.toUpperCase()} → ${to.toUpperCase()}`)
+  if (summary.medianBid != null) {
+    console.log(`  mediana compra (bid): ${formatMoney(summary.medianBid, 'ars')}`)
+  }
+  if (summary.medianAsk != null) {
+    console.log(`  mediana venta (ask):  ${formatMoney(summary.medianAsk, 'ars')}`)
+  }
+  if (summary.sellForeignGetArs != null) {
+    console.log(
+      `  si vendés ${amount} ${from.toUpperCase()}: ${formatMoney(summary.sellForeignGetArs, 'ars')}`,
+    )
+  }
+  if (summary.buyForeignPayArs != null) {
+    console.log(
+      `  si comprás ${amount} ${from.toUpperCase()}: ${formatMoney(summary.buyForeignPayArs, 'ars')}`,
+    )
+  }
+  if (summary.buyForeignWithArs != null) {
+    console.log(
+      `  con ${formatMoney(amount, 'ars')} comprás ≈ ${formatMoney(summary.buyForeignWithArs, to)} ${to.toUpperCase()}`,
+    )
+  }
+  if (summary.sellForeignForArs != null) {
+    console.log(
+      `  para obtener ${formatMoney(amount, 'ars')} vendiendo: ≈ ${formatMoney(summary.sellForeignForArs, to)} ${to.toUpperCase()}`,
+    )
+  }
+}
+
+async function fetchQuotes(currency, casa) {
+  const rows = await getJson(`/${currency}`)
+  return filterCasa(rows, casa)
+}
+
+async function runConvert(amountRaw, fromRaw, flags) {
+  const amount = Number(String(amountRaw).replace(',', '.'))
+  if (!Number.isFinite(amount) || amount <= 0) {
+    throw new Error(`Monto inválido: ${amountRaw}`)
+  }
+  const from = resolveCurrency(fromRaw)
+  const to = resolveCurrency(flags.to || 'ars')
+  if (!from || !to) {
+    throw new Error('Moneda no soportada. Usá: usd, usdc, usdt, btc, eth, ars')
+  }
+  if (from === to) {
+    throw new Error('Origen y destino son la misma moneda')
+  }
+
+  const quoteCurrency = from === 'ars' ? to : from
+  if (!CURRENCIES.includes(quoteCurrency)) {
+    throw new Error(`No hay cotizaciones para ${quoteCurrency}`)
+  }
+
+  const rows = await fetchQuotes(quoteCurrency, flags.casa)
+  const summary = convertSummary(rows, amount, from, to)
+  printConversion(summary, { json: Boolean(flags.json) })
+}
+
+async function main(argv) {
+  const { positionals, flags } = parseArgs(argv)
+  const [cmd = 'ayuda', ...rest] = positionals
+  const cmdLower = cmd.toLowerCase()
+
+  if (['help', 'ayuda', '--help', '-h'].includes(cmdLower)) {
+    console.log(HELP)
+    return
+  }
+
+  if (['health', 'salud', 'estado'].includes(cmdLower)) {
+    const data = await getJson('/health')
+    console.log(flags.json ? JSON.stringify(data, null, 2) : JSON.stringify(data))
+    return
+  }
+
+  if (cmdLower === 'openapi') {
+    const spec = await getJson('/openapi.json')
+    if (flags.json) {
+      console.log(JSON.stringify(spec, null, 2))
+      return
+    }
+    console.log(`OpenAPI ${spec.openapi} — ${spec.info?.title} v${spec.info?.version}`)
+    console.log(`URL: ${API}/openapi.json`)
+    console.log(`Paths: ${Object.keys(spec.paths || {}).length}`)
+    return
+  }
+
+  if (['convert', 'convertir', 'conv'].includes(cmdLower)) {
+    const [amount, from] = rest
+    if (!amount || !from) {
+      throw new Error('Uso: comparadolar convertir <monto> <moneda> [--a ars|usd] [--casa slug]')
+    }
+    await runConvert(amount, from, flags)
+    return
+  }
+
+  // Atajo: comparadolar 100 usd
+  if (/^\d+([.,]\d+)?$/.test(cmdLower) && rest[0]) {
+    await runConvert(cmd, rest[0], flags)
+    return
+  }
+
+  // Alias legacy: quotes <currency>
+  if (cmdLower === 'quotes' || cmdLower === 'cotizaciones') {
+    const currency = resolveCurrency(rest[0])
+    if (!currency || currency === 'ars' || !CURRENCIES.includes(currency)) {
+      throw new Error('Uso: comparadolar quotes <usd|usdc|usdt|btc|eth>')
+    }
+    printQuotes(await fetchQuotes(currency, flags.casa), { json: Boolean(flags.json) })
+    return
+  }
+
+  // Moneda directa: usd | dolar | usdt | ...
+  const currency = resolveCurrency(cmdLower)
+  if (currency && currency !== 'ars' && CURRENCIES.includes(currency)) {
+    printQuotes(await fetchQuotes(currency, flags.casa), { json: Boolean(flags.json) })
+    return
+  }
+
+  console.error(`Comando desconocido: ${cmd}\n`)
+  console.log(HELP)
+  process.exitCode = 1
+}
+
+main(process.argv.slice(2)).catch((err) => {
+  console.error(err instanceof Error ? err.message : String(err))
+  process.exitCode = 1
+})
