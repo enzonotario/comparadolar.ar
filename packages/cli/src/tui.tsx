@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { createCliRenderer } from '@opentui/core'
 import { createRoot, useKeyboard, useRenderer } from '@opentui/react'
 import {
-  API,
   CURRENCIES,
   type Currency,
   type Mode,
@@ -29,6 +28,59 @@ const SORT_LABELS: Record<SortKey, string> = {
   sell: 'venta↓',
   spread: 'spread↑',
   name: 'nombre',
+}
+
+const CURRENCY_TITLES: Record<Currency, string> = {
+  usd: 'Dólar',
+  usdc: 'USDC',
+  usdt: 'USDT',
+  btc: 'Bitcoin',
+  eth: 'Ethereum',
+}
+
+const COLORS = {
+  bg: '#0f172a',
+  muted: '#94a3b8',
+  text: '#e2e8f0',
+  bright: '#f8fafc',
+  border: '#334155',
+  buy: '#34d399',
+  sell: '#60a5fa',
+  rowA: '#111827',
+  rowB: '#0b1220',
+  danger: '#f87171',
+}
+
+function StatCard({
+  title,
+  house,
+  price,
+  color,
+}: {
+  title: string
+  house: string
+  price: string
+  color: string
+}) {
+  return (
+    <box
+      border
+      borderStyle="rounded"
+      borderColor={color}
+      title={` ${title} `}
+      titleColor={color}
+      flexGrow={1}
+      flexBasis={0}
+      height={4}
+      paddingLeft={1}
+      paddingRight={1}
+      flexDirection="column"
+      backgroundColor={COLORS.bg}
+    >
+      <text fg={COLORS.muted}>{house}</text>
+      <text fg={color}>{price}</text>
+    </box>
+  )
 }
 
 function App({ initialCurrency }: { initialCurrency: Currency }) {
@@ -128,7 +180,6 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
     if (!updatedAt) return Math.floor(REFRESH_MS / 1000)
     const elapsed = Date.now() - updatedAt.getTime()
     return Math.max(0, Math.ceil((REFRESH_MS - elapsed) / 1000))
-    // tick keeps countdown live
   }, [updatedAt, tick])
 
   const currencyTabs = CURRENCIES.map((c, i) => {
@@ -136,61 +187,62 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
     return active ? `[${i + 1}:${c.toUpperCase()}]` : ` ${i + 1}:${c.toUpperCase()} `
   }).join(' ')
 
-  const headerBg = '#0f172a'
-  const accent = mode === 'buy' ? '#34d399' : '#60a5fa'
-  const muted = '#94a3b8'
-  const rowA = '#111827'
-  const rowB = '#0b1220'
+  const accent = mode === 'buy' ? COLORS.buy : COLORS.sell
+  const title = `${CURRENCY_TITLES[currency]} (${currency.toUpperCase()})`
+  const modeLabel = mode === 'buy' ? 'QUIERO COMPRAR' : 'QUIERO VENDER'
+  const status = loading
+    ? 'cargando…'
+    : `${sorted.length} casas · ${SORT_LABELS[sort]} · refresh ${nextRefreshSec}s`
 
   return (
     <box
       width="100%"
       height="100%"
       flexDirection="column"
-      backgroundColor={headerBg}
+      backgroundColor={COLORS.bg}
       padding={1}
       gap={1}
     >
-      <box flexDirection="column" gap={0}>
-        <text fg="#f8fafc">
-          ComparaDólar TUI  ·  {API.replace('https://', '')}
-        </text>
-        <text fg={muted}>{currencyTabs}</text>
+      <box flexDirection="column" gap={0} flexShrink={0}>
+        <text fg={COLORS.muted}>comparadolar.ar</text>
+        <text fg={COLORS.bright}>{title}</text>
+        <text fg={COLORS.muted}>{currencyTabs}</text>
         <text fg={accent}>
-          Modo: {mode === 'buy' ? 'QUIERO COMPRAR (venta/ask)' : 'QUIERO VENDER (compra/bid)'}
+          {modeLabel}
           {'  '}
-          Orden: {SORT_LABELS[sort]}
-          {'  '}
-          {loading ? 'cargando…' : `${sorted.length} casas`}
-          {'  '}
-          refresh {nextRefreshSec}s
-        </text>
-        <text fg={muted}>
-          ←/→ moneda  ·  Tab/m modo  ·  c/v/s/n orden  ·  r refresh  ·  q salir
+          {status}
         </text>
       </box>
 
-      <box flexDirection="row" gap={2}>
-        <text fg="#34d399">
-          Mejor compra:{' '}
-          {buyBest
-            ? `${displayName(buyBest)} ${formatPrice(askOf(buyBest))}`
-            : '—'}
-        </text>
-        <text fg="#60a5fa">
-          Mejor venta:{' '}
-          {sellBest
-            ? `${displayName(sellBest)} ${formatPrice(bidOf(sellBest))}`
-            : '—'}
-        </text>
+      <box flexDirection="row" gap={2} width="100%" flexShrink={0} height={4}>
+        <StatCard
+          title="Mejor compra"
+          house={buyBest ? displayName(buyBest) : '—'}
+          price={buyBest ? `$ ${formatPrice(askOf(buyBest))}` : '—'}
+          color={COLORS.buy}
+        />
+        <StatCard
+          title="Mejor venta"
+          house={sellBest ? displayName(sellBest) : '—'}
+          price={sellBest ? `$ ${formatPrice(bidOf(sellBest))}` : '—'}
+          color={COLORS.sell}
+        />
       </box>
 
-      {error ? <text fg="#f87171">Error: {error}</text> : null}
+      {error ? <text fg={COLORS.danger}>Error: {error}</text> : null}
 
-      <box border borderColor="#334155" title=" Cotizaciones " flexGrow={1} padding={1}>
+      <box
+        border
+        borderColor={COLORS.border}
+        title=" Cotizaciones "
+        titleColor={COLORS.text}
+        flexGrow={1}
+        flexShrink={1}
+        padding={1}
+      >
         <scrollbox focused flexGrow={1}>
           <box flexDirection="column">
-            <text fg="#e2e8f0">
+            <text fg={COLORS.text}>
               {pad('#', 3)}
               {pad('Casa', 22)}
               {padStart('Compra', 12)}
@@ -198,7 +250,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
               {padStart('Spread', 10)}
               {pad(' Tipo', 10)}
             </text>
-            <text fg="#334155">{'─'.repeat(72)}</text>
+            <text fg={COLORS.border}>{'─'.repeat(72)}</text>
             {sorted.map((q, i) => {
               const name = displayName(q)
               const highlight =
@@ -208,7 +260,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
                 <text
                   key={`${q.slug || name}-${i}`}
                   fg={highlight ? accent : '#cbd5e1'}
-                  bg={i % 2 === 0 ? rowA : rowB}
+                  bg={i % 2 === 0 ? COLORS.rowA : COLORS.rowB}
                 >
                   {pad(String(i + 1), 3)}
                   {pad(name, 22)}
@@ -223,14 +275,18 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
         </scrollbox>
       </box>
 
-      <text fg={muted}>
-        Actualizado:{' '}
-        {updatedAt
-          ? updatedAt.toLocaleTimeString('es-AR', { hour12: false })
-          : '—'}
-        {'  '}
-        Auto-refresh cada 5 min
-      </text>
+      <box flexDirection="column" gap={0} flexShrink={0}>
+        <text fg={COLORS.muted}>
+          Actualizado:{' '}
+          {updatedAt
+            ? updatedAt.toLocaleTimeString('es-AR', { hour12: false })
+            : '—'}
+          {'  ·  '}
+          auto-refresh 5 min
+          {'  ·  '}
+          ←/→ moneda  Tab/m modo  c/v/s/n orden  r refresh  q salir
+        </text>
+      </box>
     </box>
   )
 }
