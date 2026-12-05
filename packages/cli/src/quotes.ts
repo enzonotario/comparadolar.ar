@@ -90,42 +90,46 @@ function cmpName(a: Quote, b: Quote): number {
   })
 }
 
+/** Como la web: mismo precio → menor spread → nombre. */
+function cmpSpreadThenName(a: Quote, b: Quote): number {
+  const sa = spreadOf(a)
+  const sb = spreadOf(b)
+  if (sa == null && sb == null) return cmpName(a, b)
+  if (sa == null) return 1
+  if (sb == null) return -1
+  if (sa !== sb) return sa - sb
+  return cmpName(a, b)
+}
+
 export function sortQuotes(rows: Quote[], sort: SortKey, mode: Mode): Quote[] {
   const items = [...rows]
   if (sort === 'name') {
     return items.sort(cmpName)
   }
   if (sort === 'spread') {
-    return items.sort((a, b) => {
-      const sa = spreadOf(a)
-      const sb = spreadOf(b)
-      if (sa == null && sb == null) return cmpName(a, b)
-      if (sa == null) return 1
-      if (sb == null) return -1
-      if (sa !== sb) return sa - sb
-      return cmpName(a, b)
-    })
+    return items.sort(cmpSpreadThenName)
   }
   if (sort === 'buy' || (sort !== 'sell' && mode === 'buy')) {
+    // Compras a: menor ask; empate → menor spread
     return items.sort((a, b) => {
       const aa = askOf(a)
       const ba = askOf(b)
-      if (aa == null && ba == null) return cmpName(a, b)
+      if (aa == null && ba == null) return cmpSpreadThenName(a, b)
       if (aa == null) return 1
       if (ba == null) return -1
       if (aa !== ba) return aa - ba
-      return cmpName(a, b)
+      return cmpSpreadThenName(a, b)
     })
   }
-  // sell: higher bid first
+  // Vendes a: mayor bid; empate → menor spread
   return items.sort((a, b) => {
     const ab = bidOf(a)
     const bb = bidOf(b)
-    if (ab == null && bb == null) return cmpName(a, b)
+    if (ab == null && bb == null) return cmpSpreadThenName(a, b)
     if (ab == null) return 1
     if (bb == null) return -1
     if (ab !== bb) return bb - ab
-    return cmpName(a, b)
+    return cmpSpreadThenName(a, b)
   })
 }
 
