@@ -64,7 +64,7 @@ Modo terminal (live, tabla, ordenar):
   comparadolar tui
   comparadolar terminal usdt
   comparadolar live dolar
-  (requiere Bun ≥1.3.14 — https://bun.sh)
+  (requiere Bun ≥1.3.14 — curl -fsSL https://bun.sh/install | bash)
 
 Otros:
   salud | health | estado     estado de la API
@@ -80,14 +80,34 @@ Env:
   COMPARADOLAR_API_URL        base URL (default ${API})
 `
 
-function findBun() {
-  if (process.versions?.bun) return process.execPath
-  const which = spawnSync('which', ['bun'], { encoding: 'utf8' })
-  if (which.status === 0) {
-    const path = which.stdout.trim().split('\n')[0]
-    if (path) return path
+/** OpenTUI native bindings need a recent Bun (or Node ≥26.4). */
+const MIN_BUN = [1, 3, 14]
+
+function parseSemver(raw) {
+  const m = String(raw || '').trim().match(/(\d+)\.(\d+)\.(\d+)/)
+  if (!m) return null
+  return [Number(m[1]), Number(m[2]), Number(m[3])]
+}
+
+function semverGte(a, b) {
+  for (let i = 0; i < 3; i++) {
+    if (a[i] > b[i]) return true
+    if (a[i] < b[i]) return false
   }
-  return null
+  return true
+}
+
+function findBun() {
+  if (process.versions?.bun) {
+    return { path: process.execPath, version: process.versions.bun }
+  }
+  const which = spawnSync('which', ['bun'], { encoding: 'utf8' })
+  if (which.status !== 0) return null
+  const path = which.stdout.trim().split('\n')[0]
+  if (!path) return null
+  const ver = spawnSync(path, ['--version'], { encoding: 'utf8' })
+  const version = (ver.stdout || ver.stderr || '').trim()
+  return { path, version }
 }
 
 function runTui(args) {
@@ -97,14 +117,27 @@ function runTui(args) {
     throw new Error(`No encontré el TUI en ${tuiPath}`)
   }
   const bun = findBun()
+  const minLabel = MIN_BUN.join('.')
   if (!bun) {
     console.error(
-      'El modo terminal usa OpenTUI y necesita Bun (≥1.3.14).\nInstalá: https://bun.sh  →  después: comparadolar tui',
+      `El modo terminal (OpenTUI) necesita Bun ≥${minLabel}.\n` +
+        `Instalá o actualizá: curl -fsSL https://bun.sh/install | bash\n` +
+        `Después: comparadolar tui`,
     )
     process.exitCode = 1
     return
   }
-  const result = spawnSync(bun, [tuiPath, ...args], {
+  const parsed = parseSemver(bun.version)
+  if (!parsed || !semverGte(parsed, MIN_BUN)) {
+    console.error(
+      `Tu Bun es ${bun.version || 'desconocido'}; OpenTUI requiere ≥${minLabel}.\n` +
+        `Actualizá: curl -fsSL https://bun.sh/install | bash\n` +
+        `Verificá: bun --version`,
+    )
+    process.exitCode = 1
+    return
+  }
+  const result = spawnSync(bun.path, [tuiPath, ...args], {
     stdio: 'inherit',
     env: process.env,
   })

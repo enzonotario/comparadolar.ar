@@ -54,7 +54,7 @@ npx comparadolar terminal usdt
 npx comparadolar live dolar
 ```
 
-Requiere [Bun](https://bun.sh) ≥ 1.3.14 (OpenTUI).
+Requiere [Bun](https://bun.sh) ≥ 1.3.14 (OpenTUI). Bun viejo (p. ej. 1.2.x) crashea: actualizá con `curl -fsSL https://bun.sh/install | bash` y verificá `bun --version`.
 
 Teclas: `←/→` moneda · `Tab`/`m` modo comprar/vender · `c`/`v`/`s`/`n` orden · `r` refresh · `q` salir.
 
