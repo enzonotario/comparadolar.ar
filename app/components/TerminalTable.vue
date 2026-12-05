@@ -12,6 +12,7 @@ import {
   getProviderDisplayName,
   getProviderNameNote,
 } from "@/lib/provider-display";
+import { getProviderConditions } from "@/lib/provider-conditions";
 import { getResizedImageUrl } from "@/lib/image-url";
 import { withoutStaleQuotes } from "@/lib/quote-freshness";
 import { isProviderOffHours } from "@/lib/trading-hours";
@@ -709,6 +710,16 @@ defineExpose({
                   >
                     {{ getProviderNameNote(rate) }}
                   </p>
+                  <p
+                    v-if="getProviderConditions(rate)"
+                    class="mt-0.5 flex items-start gap-1 text-[10px] normal-case tracking-normal text-amber-600 dark:text-amber-400"
+                  >
+                    <UIcon
+                      name="i-heroicons-information-circle"
+                      class="mt-px size-3 shrink-0"
+                    />
+                    <span>{{ getProviderConditions(rate) }}</span>
+                  </p>
                   <div class="mt-1 flex flex-wrap items-center gap-1.5">
                     <UsdTypeBadge
                       :usd-type="rate.usdType"
@@ -869,6 +880,16 @@ defineExpose({
                   class="mt-0.5 block text-[10px] leading-tight normal-case tracking-normal text-gray-500 dark:text-gray-400"
                 >
                   {{ getProviderNameNote(row.original) }}
+                </span>
+                <span
+                  v-if="getProviderConditions(row.original)"
+                  class="mt-0.5 flex items-start gap-1 text-[10px] leading-tight normal-case tracking-normal text-amber-600 dark:text-amber-400"
+                >
+                  <UIcon
+                    name="i-heroicons-information-circle"
+                    class="mt-px size-3 shrink-0"
+                  />
+                  <span>{{ getProviderConditions(row.original) }}</span>
                 </span>
               </span>
               <span class="inline-flex items-center gap-1.5">
