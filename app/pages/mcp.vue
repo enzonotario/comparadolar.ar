@@ -6,6 +6,10 @@ useStaticPage({
 });
 
 const toast = useToast();
+const colorMode = useColorMode();
+
+const SERVER_JSON_URL = "https://comparadolar.ar/mcp/server.json";
+const installChooserUrl = `https://install.apicommons.org/?server=${encodeURIComponent(SERVER_JSON_URL)}`;
 
 const SERVER_NAME = "comparadolar";
 const mcpCommand = "npx";
@@ -27,7 +31,6 @@ const genericJson = JSON.stringify(
 );
 
 const cursorJson = genericJson;
-
 const claudeDesktopJson = genericJson;
 
 const vscodeJson = JSON.stringify(
@@ -45,79 +48,27 @@ const vscodeJson = JSON.stringify(
 
 const claudeCodeCli = `claude mcp add ${SERVER_NAME} -- ${mcpCommand} ${mcpArgs.join(" ")}`;
 
-function toBase64Utf8(value: string): string {
-  // ASCII-only config (npx + package name); btoa is enough in browser and Node.
-  const btoaFn =
-    typeof btoa === "function"
-      ? btoa
-      : (s: string) => Buffer.from(s, "binary").toString("base64");
-  return btoaFn(value);
-}
+const buttonTheme = computed(() =>
+  colorMode.value === "dark" ? "dark" : "light",
+);
 
-const cursorConfigB64 = toBase64Utf8(JSON.stringify(serverConfig));
-const cursorInstallHref = `https://cursor.com/install-mcp?name=${encodeURIComponent(SERVER_NAME)}&config=${encodeURIComponent(cursorConfigB64)}`;
-
-const vscodeInstallConfig = {
-  type: "stdio",
-  ...serverConfig,
-};
-const vscodeInstallHref = `https://vscode.dev/redirect/mcp/install?name=${encodeURIComponent(SERVER_NAME)}&config=${encodeURIComponent(JSON.stringify(vscodeInstallConfig))}`;
-
-const gooseInstallHref = `goose://extension?cmd=${encodeURIComponent(mcpCommand)}&arg=${encodeURIComponent(mcpArgs[0])}&arg=${encodeURIComponent(mcpArgs[1])}&arg=${encodeURIComponent(mcpArgs[2])}&name=${encodeURIComponent("ComparaDólar")}&description=${encodeURIComponent("Cotizaciones de dólar y cripto en Argentina")}`;
-
-const quickInstalls = [
-  {
-    id: "cursor",
-    label: "Add to Cursor",
-    href: cursorInstallHref,
-    external: true,
-    color: "neutral" as const,
-    icon: "i-lucide-mouse-pointer-2",
-    hint: "Abre Cursor y confirma la instalación",
-  },
-  {
-    id: "vscode",
-    label: "Install in VS Code",
-    href: vscodeInstallHref,
-    external: true,
-    color: "primary" as const,
-    icon: "i-lucide-code-2",
-    hint: "Abre VS Code / Copilot MCP",
-  },
-  {
-    id: "goose",
-    label: "Add to Goose",
-    href: gooseInstallHref,
-    external: true,
-    color: "neutral" as const,
-    icon: "i-lucide-bird",
-    hint: "Requiere Goose Desktop instalado",
-  },
-  {
-    id: "claude-code",
-    label: "Copiar Claude Code",
-    copy: claudeCodeCli,
-    color: "neutral" as const,
-    icon: "i-lucide-terminal",
-    hint: "Pegá el comando en la terminal",
-  },
-  {
-    id: "claude-desktop",
-    label: "Copiar Claude Desktop",
-    copy: claudeDesktopJson,
-    color: "neutral" as const,
-    icon: "i-lucide-copy",
-    hint: "Pegá en claude_desktop_config.json",
-  },
-  {
-    id: "generic",
-    label: "Copiar JSON genérico",
-    copy: genericJson,
-    color: "neutral" as const,
-    icon: "i-lucide-braces",
-    hint: "Windsurf y otros clientes MCP",
-  },
-] as const;
+useHead({
+  script: [
+    {
+      src: "https://install.apicommons.org/button.js",
+      async: true,
+      tagPosition: "bodyClose",
+    },
+  ],
+  link: [
+    {
+      rel: "alternate",
+      type: "application/json",
+      href: "/mcp/server.json",
+      title: "MCP server.json",
+    },
+  ],
+});
 
 const copiedId = ref<string | null>(null);
 
@@ -139,12 +90,6 @@ async function copyText(id: string, text: string) {
       description: "Copiá el bloque de abajo manualmente.",
       color: "error",
     });
-  }
-}
-
-async function onQuickInstall(item: (typeof quickInstalls)[number]) {
-  if ("copy" in item && item.copy) {
-    await copyText(item.id, item.copy);
   }
 }
 
@@ -224,51 +169,61 @@ const tools = [
       </template>
       <div class="space-y-4 text-zinc-700 dark:text-zinc-300">
         <p>
-          Un clic para abrir el instalador del cliente, o copiá la config lista
-          para pegar.
+          Un botón para todos los clientes MCP (Cursor, VS Code, Claude Code,
+          Claude Desktop, Windsurf, Goose, Codex, Gemini CLI y más), vía
+          <a
+            class="underline"
+            href="https://install.apicommons.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >API Commons MCP Install</a
+          >.
         </p>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <div
-            v-for="item in quickInstalls"
-            :key="item.id"
-            class="rounded-xl border border-zinc-200 dark:border-zinc-700 p-4 space-y-3"
-          >
-            <div class="space-y-1">
-              <p class="font-medium text-zinc-900 dark:text-zinc-100">
-                {{ item.label }}
-              </p>
-              <p class="text-sm text-zinc-500 dark:text-zinc-400">
-                {{ item.hint }}
-              </p>
-            </div>
-            <UButton
-              v-if="'href' in item && item.href"
-              :to="item.href"
-              :target="item.external ? '_blank' : undefined"
-              :rel="item.external ? 'noopener noreferrer' : undefined"
-              :color="item.color"
-              :icon="item.icon"
-              trailing-icon="i-lucide-external-link"
-              block
-            >
-              {{ item.label }}
-            </UButton>
-            <UButton
-              v-else
-              :color="item.color"
-              :icon="copiedId === item.id ? 'i-lucide-check' : item.icon"
-              variant="soft"
-              block
-              @click="onQuickInstall(item)"
-            >
-              {{ copiedId === item.id ? "Copiado" : item.label }}
-            </UButton>
+
+        <div
+          class="flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 sm:p-5"
+        >
+          <ClientOnly>
+            <mcp-install-button
+              :server="SERVER_JSON_URL"
+              label="Install MCP Server"
+              color="#059669"
+              :theme="buttonTheme"
+            />
+            <template #fallback>
+              <UButton
+                :to="installChooserUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                color="primary"
+                icon="i-lucide-download"
+              >
+                Install MCP Server
+              </UButton>
+            </template>
+          </ClientOnly>
+          <div class="text-sm text-zinc-600 dark:text-zinc-400 space-y-1">
+            <p>
+              Elegí tu cliente en el menú, o abrí el
+              <a
+                class="underline"
+                :href="installChooserUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                >chooser completo</a
+              >.
+            </p>
+            <p>
+              Manifesto:
+              <a class="underline" :href="SERVER_JSON_URL">/mcp/server.json</a>
+            </p>
           </div>
         </div>
+
         <p class="text-sm text-zinc-500 dark:text-zinc-400">
-          Claude.ai (web) solo acepta conectores MCP remotos por URL; ComparaDólar
-          hoy es stdio local (`npx`). Usá Claude Desktop o Claude Code con los
-          botones de copiar.
+          Claude.ai (web) y ChatGPT solo hablan MCP remoto por URL; ComparaDólar
+          hoy es stdio local (<code class="text-xs">npx</code>). Usá Claude
+          Desktop / Claude Code desde el mismo botón.
         </p>
       </div>
     </UCard>
@@ -287,7 +242,18 @@ const tools = [
         >
           <pre class="text-sm text-zinc-100"><code>npx -y comparadolar@1.2.0 mcp</code></pre>
         </div>
-        <p>Equivalente en JSON (formato más común):</p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p>Equivalente en JSON (formato más común):</p>
+          <UButton
+            size="xs"
+            color="neutral"
+            variant="soft"
+            :icon="copiedId === 'generic' ? 'i-lucide-check' : 'i-lucide-copy'"
+            @click="copyText('generic', genericJson)"
+          >
+            {{ copiedId === "generic" ? "Copiado" : "Copiar" }}
+          </UButton>
+        </div>
         <div
           class="bg-zinc-900 dark:bg-zinc-950 rounded-lg p-4 overflow-x-auto"
         >
@@ -325,31 +291,32 @@ const tools = [
       <h2 class="text-2xl font-semibold text-zinc-900 dark:text-white">
         Clientes conocidos
       </h2>
+      <p class="text-zinc-600 dark:text-zinc-400">
+        Preferí el botón de instalación rápida. Acá están los snippets manuales
+        por si preferís pegarlos vos.
+      </p>
 
       <UCard>
         <template #header>
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h3 class="text-xl font-semibold">Cursor</h3>
             <UButton
-              :to="cursorInstallHref"
-              target="_blank"
-              rel="noopener noreferrer"
               size="sm"
               color="neutral"
-              icon="i-lucide-mouse-pointer-2"
-              trailing-icon="i-lucide-external-link"
+              variant="soft"
+              :icon="copiedId === 'cursor' ? 'i-lucide-check' : 'i-lucide-copy'"
+              @click="copyText('cursor', cursorJson)"
             >
-              Add to Cursor
+              {{ copiedId === "cursor" ? "Copiado" : "Copiar JSON" }}
             </UButton>
           </div>
         </template>
         <div class="space-y-3 text-zinc-700 dark:text-zinc-300">
           <p>
-            Preferí el botón de instalación rápida. Alternativa: Settings → MCP,
-            o editá
+            Settings → MCP, o
             <code class="text-sm">~/.cursor/mcp.json</code>
-            (proyecto:
-            <code class="text-sm">.cursor/mcp.json</code>):
+            /
+            <code class="text-sm">.cursor/mcp.json</code>:
           </p>
           <div
             class="bg-zinc-900 dark:bg-zinc-950 rounded-lg p-4 overflow-x-auto"
@@ -367,18 +334,20 @@ const tools = [
               size="sm"
               color="neutral"
               variant="soft"
-              :icon="copiedId === 'claude-desktop-card' ? 'i-lucide-check' : 'i-lucide-copy'"
-              @click="copyText('claude-desktop-card', claudeDesktopJson)"
+              :icon="
+                copiedId === 'claude-desktop' ? 'i-lucide-check' : 'i-lucide-copy'
+              "
+              @click="copyText('claude-desktop', claudeDesktopJson)"
             >
-              {{ copiedId === "claude-desktop-card" ? "Copiado" : "Copiar JSON" }}
+              {{ copiedId === "claude-desktop" ? "Copiado" : "Copiar JSON" }}
             </UButton>
           </div>
         </template>
         <div class="space-y-3 text-zinc-700 dark:text-zinc-300">
           <p>
-            Editá la config de Claude Desktop
-            (<code class="text-sm">claude_desktop_config.json</code>) y
-            reiniciá la app:
+            Editá
+            <code class="text-sm">claude_desktop_config.json</code>
+            y reiniciá la app:
           </p>
           <div
             class="bg-zinc-900 dark:bg-zinc-950 rounded-lg p-4 overflow-x-auto"
@@ -404,10 +373,12 @@ const tools = [
               size="sm"
               color="neutral"
               variant="soft"
-              :icon="copiedId === 'claude-code-card' ? 'i-lucide-check' : 'i-lucide-copy'"
-              @click="copyText('claude-code-card', claudeCodeCli)"
+              :icon="
+                copiedId === 'claude-code' ? 'i-lucide-check' : 'i-lucide-copy'
+              "
+              @click="copyText('claude-code', claudeCodeCli)"
             >
-              {{ copiedId === "claude-code-card" ? "Copiado" : "Copiar comando" }}
+              {{ copiedId === "claude-code" ? "Copiado" : "Copiar comando" }}
             </UButton>
           </div>
         </template>
@@ -426,23 +397,20 @@ const tools = [
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h3 class="text-xl font-semibold">VS Code (Copilot / MCP)</h3>
             <UButton
-              :to="vscodeInstallHref"
-              target="_blank"
-              rel="noopener noreferrer"
               size="sm"
-              color="primary"
-              icon="i-lucide-code-2"
-              trailing-icon="i-lucide-external-link"
+              color="neutral"
+              variant="soft"
+              :icon="copiedId === 'vscode' ? 'i-lucide-check' : 'i-lucide-copy'"
+              @click="copyText('vscode', vscodeJson)"
             >
-              Install in VS Code
+              {{ copiedId === "vscode" ? "Copiado" : "Copiar JSON" }}
             </UButton>
           </div>
         </template>
         <div class="space-y-3 text-zinc-700 dark:text-zinc-300">
           <p>
-            Preferí el botón de instalación. Alternativa: editá
             <code class="text-sm">.vscode/mcp.json</code>
-            del workspace (o la config de usuario MCP):
+            del workspace (o config de usuario MCP):
           </p>
           <div
             class="bg-zinc-900 dark:bg-zinc-950 rounded-lg p-4 overflow-x-auto"
@@ -460,19 +428,19 @@ const tools = [
               size="sm"
               color="neutral"
               variant="soft"
-              :icon="copiedId === 'generic-card' ? 'i-lucide-check' : 'i-lucide-copy'"
-              @click="copyText('generic-card', genericJson)"
+              :icon="copiedId === 'other' ? 'i-lucide-check' : 'i-lucide-copy'"
+              @click="copyText('other', genericJson)"
             >
-              {{ copiedId === "generic-card" ? "Copiado" : "Copiar JSON" }}
+              {{ copiedId === "other" ? "Copiado" : "Copiar JSON" }}
             </UButton>
           </div>
         </template>
         <div class="space-y-3 text-zinc-700 dark:text-zinc-300">
           <p>
-            Buscá “MCP servers” en la config del IDE y usá el
-            <strong>JSON genérico</strong> (
+            Usá el JSON genérico (
             <code class="text-sm">command</code> +
-            <code class="text-sm">args</code> stdio). El protocolo es el mismo.
+            <code class="text-sm">args</code>
+            stdio) o el chooser de API Commons, que ya conoce más clientes.
           </p>
         </div>
       </UCard>
@@ -483,9 +451,7 @@ const tools = [
         <h2 class="text-2xl font-semibold">Sin MCP: API y CLI</h2>
       </template>
       <div class="space-y-3 text-zinc-700 dark:text-zinc-300">
-        <p>
-          Si tu IA no soporta MCP, igual puede usar:
-        </p>
+        <p>Si tu IA no soporta MCP, igual puede usar:</p>
         <ul class="list-disc list-inside space-y-2">
           <li>
             API JSON:

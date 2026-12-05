@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.enzonotario/comparadolar",
+  "title": "ComparaDólar",
+  "description": "Argentine USD and crypto quotes across banks, wallets and exchanges.",
+  "websiteUrl": "https://comparadolar.ar/mcp",
+  "repository": {
+    "url": "https://github.com/enzonotario/comparadolar.ar",
+    "source": "github",
+    "subdirectory": "packages/cli"
+  },
+  "version": "1.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "comparadolar",
+      "version": "1.2.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

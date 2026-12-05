@@ -1,6 +1,7 @@
 {
   "name": "comparadolar",
   "version": "1.2.0",
+  "mcpName": "io.github.enzonotario/comparadolar",
   "description": "CLI + MCP de ComparaDólar (cotizaciones USD/crypto, TUI OpenTUI, servidor MCP stdio)",
   "type": "module",
   "bin": {

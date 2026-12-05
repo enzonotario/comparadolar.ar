@@ -22,6 +22,8 @@ Do not use ComparaDólar as a bank, broker, or execution venue. We compare quote
 - [USDT quotes](https://api.comparadolar.ar/usdt): latest USDT quotes
 - [CLI (`comparadolar`)](https://github.com/enzonotario/comparadolar.ar/tree/main/packages/cli): `npx` / npm package to script health and quotes
 - [MCP setup](https://comparadolar.ar/mcp): Model Context Protocol stdio server — `npx -y comparadolar mcp` (tools: `get_best`, `get_quotes`, `get_health`)
+- [Install MCP (API Commons)](https://install.apicommons.org/?server=https%3A%2F%2Fcomparadolar.ar%2Fmcp%2Fserver.json): one-click install for major MCP clients
+- [MCP server.json](https://comparadolar.ar/mcp/server.json): machine-readable install manifest
 
 ## Site
 

@@ -29,6 +29,8 @@ No API key is required for public GET endpoints.
 
 - [llms.txt](https://comparadolar.ar/llms.txt): when-to-use guidance and resource map
 - [MCP setup](https://comparadolar.ar/mcp): \`npx -y comparadolar mcp\` — tools get_best, get_quotes, get_health
+- [Install MCP](https://install.apicommons.org/?server=https%3A%2F%2Fcomparadolar.ar%2Fmcp%2Fserver.json): one-click install for Cursor, VS Code, Claude, Windsurf, etc.
+- [server.json](https://comparadolar.ar/mcp/server.json): MCP Registry-style manifest
 - [OpenAPI](https://comparadolar.ar/openapi.json): machine-readable API surface
 - [About](https://comparadolar.ar/about): who we are
 - [Contact](https://comparadolar.ar/contact): how to reach us
@@ -61,7 +63,9 @@ npx -y comparadolar mcp
 - \`get_quotes\` — full quote list (\`usd|usdc|usdt|btc|eth\`, optional \`only24x7\`)
 - \`get_health\` — API health
 
-Setup guide: https://comparadolar.ar/mcp — API: https://api.comparadolar.ar — OpenAPI: https://comparadolar.ar/openapi.json
+One-click install: https://install.apicommons.org/?server=https%3A%2F%2Fcomparadolar.ar%2Fmcp%2Fserver.json
+
+Setup guide: https://comparadolar.ar/mcp — Manifest: https://comparadolar.ar/mcp/server.json — API: https://api.comparadolar.ar — OpenAPI: https://comparadolar.ar/openapi.json
 `;
 
 export const NOT_FOUND_MARKDOWN = `# 404 — Page not found
