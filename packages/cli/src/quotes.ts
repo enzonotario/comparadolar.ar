@@ -47,6 +47,22 @@ export function spreadOf(q: Quote): number | null {
   return ask - bid
 }
 
+/** Spread % sobre el ask (compras a), como en la web. */
+export function spreadPctOf(q: Quote): number | null {
+  const ask = askOf(q)
+  const spread = spreadOf(q)
+  if (ask == null || ask <= 0 || spread == null) return null
+  return (spread / ask) * 100
+}
+
+export function formatPct(n: number | null): string {
+  if (n == null) return '—'
+  return `${new Intl.NumberFormat('es-AR', {
+    maximumFractionDigits: 2,
+    minimumFractionDigits: 2,
+  }).format(n)}%`
+}
+
 export function isStale(q: Quote, now = Date.now()): boolean {
   if (q.stale === true) return true
   if (q.stale === false) return false

@@ -15,11 +15,13 @@ import {
   displayName,
   fetchQuotes,
   filterQuotes,
+  formatPct,
   formatPrice,
   pad,
   padStart,
   sortQuotes,
   spreadOf,
+  spreadPctOf,
 } from './quotes.ts'
 import {
   type MarketMode,
@@ -34,8 +36,8 @@ import {
 const REFRESH_MS = 5 * 60 * 1000
 
 const SORT_LABELS: Record<SortKey, string> = {
-  buy: 'compra↑',
-  sell: 'venta↓',
+  buy: 'compras a↑',
+  sell: 'vendes a↓',
   spread: 'spread↑',
   name: 'nombre',
 }
@@ -287,7 +289,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
 
       <box flexDirection="row" gap={2} width="100%" flexShrink={0} height={4}>
         <StatCard
-          title="Mejor compra"
+          title="Mejor compras a"
           house={buyBest ? displayName(buyBest) : '—'}
           price={buyBest ? `$ ${formatPrice(askOf(buyBest))}` : '—'}
           note={
@@ -300,7 +302,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           color={COLORS.buy}
         />
         <StatCard
-          title="Mejor venta"
+          title="Mejor vendes a"
           house={sellBest ? displayName(sellBest) : '—'}
           price={sellBest ? `$ ${formatPrice(bidOf(sellBest))}` : '—'}
           note={
@@ -329,14 +331,15 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           <box flexDirection="column">
             <text fg={COLORS.text}>
               {pad('#', 3)}
-              {pad('Casa', 20)}
-              {padStart('Compra', 12)}
-              {padStart('Venta', 12)}
+              {pad('Proveedor', 18)}
+              {padStart('Compras a', 12)}
+              {padStart('Vendes a', 12)}
               {padStart('Spread', 10)}
-              {pad(' Tipo', 10)}
-              {pad(' Horario', 10)}
+              {padStart('Spread%', 9)}
+              {pad(' Tipo', 9)}
+              {pad(' Horario', 9)}
             </text>
-            <text fg={COLORS.border}>{'─'.repeat(78)}</text>
+            <text fg={COLORS.border}>{'─'.repeat(84)}</text>
             {sorted.map((q, i) => {
               const name = displayName(q)
               const off =
@@ -357,12 +360,13 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
                   bg={i % 2 === 0 ? COLORS.rowA : COLORS.rowB}
                 >
                   {pad(String(i + 1), 3)}
-                  {pad(name, 20)}
-                  {padStart(formatPrice(bidOf(q)), 12)}
+                  {pad(name, 18)}
                   {padStart(formatPrice(askOf(q)), 12)}
+                  {padStart(formatPrice(bidOf(q)), 12)}
                   {padStart(formatPrice(spreadOf(q)), 10)}
-                  {pad(` ${q.usdType || ''}`, 10)}
-                  {pad(` ${scheduleLabel(q, marketMode, showOffHours)}`, 10)}
+                  {padStart(formatPct(spreadPctOf(q)), 9)}
+                  {pad(` ${q.usdType || ''}`, 9)}
+                  {pad(` ${scheduleLabel(q, marketMode, showOffHours)}`, 9)}
                 </text>
               )
             })}
@@ -379,7 +383,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           {'  ·  '}
           auto-refresh 5 min
           {'  ·  '}
-          ←/→ moneda  Tab/m modo  h 24/7  c/v/s/n orden  r refresh  q salir
+          ←/→ moneda  Tab/m modo  h 24/7  c compras  v vendés  s/n orden  r  q
         </text>
       </box>
     </box>
