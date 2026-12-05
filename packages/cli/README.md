@@ -44,6 +44,16 @@ npx comparadolar convertir 100000 ars --a usd
 npx comparadolar convertir 100 usd --casa balanz
 ```
 
+## MCP (Model Context Protocol)
+
+Servidor stdio para Cursor, Claude Desktop, VS Code, etc.:
+
+```bash
+npx -y comparadolar mcp
+```
+
+Herramientas: `get_best`, `get_quotes`, `get_health`. Guía: [comparadolar.ar/mcp](https://comparadolar.ar/mcp).
+
 ## Modo terminal (OpenTUI)
 
 Tabla live estilo web: compra/venta, ordenar, refresh cada 5 minutos.

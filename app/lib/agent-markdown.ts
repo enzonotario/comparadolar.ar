@@ -28,6 +28,7 @@ No API key is required for public GET endpoints.
 ## Agent resources
 
 - [llms.txt](https://comparadolar.ar/llms.txt): when-to-use guidance and resource map
+- [MCP setup](https://comparadolar.ar/mcp): `npx -y comparadolar mcp` — tools get_best, get_quotes, get_health
 - [OpenAPI](https://comparadolar.ar/openapi.json): machine-readable API surface
 - [About](https://comparadolar.ar/about): who we are
 - [Contact](https://comparadolar.ar/contact): how to reach us
@@ -40,7 +41,27 @@ No API key is required for public GET endpoints.
 - Terminal view: https://comparadolar.ar/terminal/usd
 - Charts: https://comparadolar.ar/graficos/usd
 - Remesas: https://comparadolar.ar/remesas
+- MCP / AI: https://comparadolar.ar/mcp
 - Integrate a provider: https://comparadolar.ar/sumarse
+`;
+
+export const MCP_MARKDOWN = `# ComparaDólar MCP
+
+Connect any MCP-capable AI (Cursor, Claude Desktop, Claude Code, VS Code, Windsurf) to Argentine dollar and crypto quotes.
+
+## Run
+
+\`\`\`bash
+npx -y comparadolar mcp
+\`\`\`
+
+## Tools
+
+- \`get_best\` — Mejor para comprar / vender / Menor Spread
+- \`get_quotes\` — full quote list (\`usd|usdc|usdt|btc|eth\`, optional \`only24x7\`)
+- \`get_health\` — API health
+
+Setup guide: https://comparadolar.ar/mcp — API: https://api.comparadolar.ar — OpenAPI: https://comparadolar.ar/openapi.json
 `;
 
 export const NOT_FOUND_MARKDOWN = `# 404 — Page not found
@@ -91,6 +112,7 @@ const KNOWN_MARKDOWN: Record<string, string> = {
   "/about": ABOUT_MARKDOWN,
   "/contact": CONTACT_MARKDOWN,
   "/privacy": PRIVACY_MARKDOWN,
+  "/mcp": MCP_MARKDOWN,
 };
 
 export function markdownForPath(pathname: string): string | null {

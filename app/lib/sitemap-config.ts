@@ -32,6 +32,11 @@ export async function getSitemapUrls() {
     priority: 0.5,
   });
   urls.push({
+    loc: "/mcp",
+    changefreq: "monthly",
+    priority: 0.7,
+  });
+  urls.push({
     loc: "/about",
     changefreq: "monthly",
     priority: 0.6,

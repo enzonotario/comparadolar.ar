@@ -66,6 +66,10 @@ Modo terminal (live, tabla, ordenar):
   comparadolar live dolar
   (requiere Bun ≥1.3.14 — curl -fsSL https://bun.sh/install | bash)
 
+MCP (Model Context Protocol, stdio):
+  comparadolar mcp
+  (para Cursor, Claude Desktop, VS Code, etc. — https://comparadolar.ar/mcp)
+
 Otros:
   salud | health | estado     estado de la API
   openapi                     resumen del OpenAPI
@@ -373,6 +377,12 @@ async function main(argv) {
     console.log(`OpenAPI ${spec.openapi} — ${spec.info?.title} v${spec.info?.version}`)
     console.log(`URL: ${API}/openapi.json`)
     console.log(`Paths: ${Object.keys(spec.paths || {}).length}`)
+    return
+  }
+
+  if (['mcp', 'server'].includes(cmdLower)) {
+    // stdio MCP — no escribir nada más a stdout
+    await import('../src/mcp.mjs')
     return
   }
 

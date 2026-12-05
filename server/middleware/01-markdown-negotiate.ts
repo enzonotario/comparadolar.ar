@@ -11,6 +11,7 @@ const KNOWN_APP_PREFIXES = new Set([
   "graficos",
   "remesas",
   "sumarse",
+  "mcp",
   "mockups",
   "about",
   "contact",

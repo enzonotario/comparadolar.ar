@@ -68,11 +68,31 @@ const { currency } = await useCompareFiatPage({
             <a class="underline" href="/llms.txt">llms.txt</a>
             para descubrir endpoints y cuándo conviene llamar a ComparaDólar.
           </p>
+          <div
+            class="rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/80 dark:bg-emerald-950/30 p-4 sm:p-5 space-y-3"
+          >
+            <h3
+              class="text-lg font-semibold text-zinc-900 dark:text-zinc-100"
+            >
+              Usá ComparaDólar desde tu IA (MCP)
+            </h3>
+            <p class="text-sm sm:text-base">
+              Servidor MCP incluido en el CLI:
+              <code class="text-sm bg-white/70 dark:bg-zinc-900 px-1 rounded"
+                >npx -y comparadolar mcp</code
+              >
+              — cotizaciones en Cursor, Claude, VS Code y otros clientes MCP.
+            </p>
+            <UButton to="/mcp" color="primary" size="sm" trailing-icon="i-lucide-arrow-right">
+              Configurar MCP
+            </UButton>
+          </div>
           <p>
             Más:
             <a class="underline" href="/about">acerca de</a>,
             <a class="underline" href="/contact">contacto</a>,
-            <a class="underline" href="/privacy">privacidad</a>
+            <a class="underline" href="/privacy">privacidad</a>,
+            <a class="underline" href="/mcp">MCP / IA</a>
             y
             <a class="underline" href="/sumarse">sumar un proveedor</a>.
           </p>

@@ -21,10 +21,12 @@ Do not use ComparaDólar as a bank, broker, or execution venue. We compare quote
 - [USD quotes](https://api.comparadolar.ar/usd): latest USD quotes
 - [USDT quotes](https://api.comparadolar.ar/usdt): latest USDT quotes
 - [CLI (`comparadolar`)](https://github.com/enzonotario/comparadolar.ar/tree/main/packages/cli): `npx` / npm package to script health and quotes
+- [MCP setup](https://comparadolar.ar/mcp): Model Context Protocol stdio server — `npx -y comparadolar mcp` (tools: `get_best`, `get_quotes`, `get_health`)
 
 ## Site
 
 - [Home](https://comparadolar.ar/): comparison tables
+- [MCP / AI setup](https://comparadolar.ar/mcp): connect Cursor, Claude, VS Code, Windsurf
 - [About](https://comparadolar.ar/about): product overview
 - [Contact](https://comparadolar.ar/contact): hi@enzonotario.me
 - [Privacy](https://comparadolar.ar/privacy): privacy policy
