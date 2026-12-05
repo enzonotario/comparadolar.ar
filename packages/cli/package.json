@@ -1,13 +1,14 @@
 {
   "name": "comparadolar",
-  "version": "0.1.0",
-  "description": "CLI for the ComparaDólar public API (Argentine USD and crypto quotes)",
+  "version": "1.0.0",
+  "description": "CLI oficial para la API pública de ComparaDólar (cotizaciones USD y crypto en Argentina)",
   "type": "module",
   "bin": {
-    "comparadolar": "./bin/comparadolar.mjs"
+    "comparadolar": "bin/comparadolar.mjs"
   },
   "files": [
-    "bin"
+    "bin",
+    "README.md"
   ],
   "keywords": [
     "comparadolar",
@@ -15,14 +16,18 @@
     "dolar",
     "crypto",
     "fx",
-    "cli"
+    "cli",
+    "usdt",
+    "btc"
   ],
+  "author": "Enzo Notario <hi@enzonotario.me>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/enzonotario/comparadolar.ar.git",
+    "url": "git+https://github.com/enzonotario/comparadolar.ar.git",
     "directory": "packages/cli"
   },
+  "homepage": "https://comparadolar.ar",
   "engines": {
     "node": ">=18"
   }
