@@ -179,13 +179,43 @@ export function formatPrice(n: number | null): string {
 }
 
 export function bestBuy(rows: Quote[]): Quote | null {
-  const sorted = sortQuotes(rows, 'buy', 'buy')
-  return sorted.find((q) => askOf(q) != null) ?? null
+  return tiedBestBuy(rows)[0] ?? null
 }
 
 export function bestSell(rows: Quote[]): Quote | null {
-  const sorted = sortQuotes(rows, 'sell', 'sell')
-  return sorted.find((q) => bidOf(q) != null) ?? null
+  return tiedBestSell(rows)[0] ?? null
+}
+
+/** Como SummaryCards web: todos los empatados al mejor ask. */
+export function tiedBestBuy(rows: Quote[]): Quote[] {
+  const candidates = rows.filter((q) => askOf(q) != null)
+  if (candidates.length === 0) return []
+  const bestAsk = Math.min(...candidates.map((q) => askOf(q)!))
+  return candidates
+    .filter((q) => askOf(q) === bestAsk)
+    .sort((a, b) => cmpSpreadThenName(a, b))
+}
+
+/** Como SummaryCards web: todos los empatados al mejor bid. */
+export function tiedBestSell(rows: Quote[]): Quote[] {
+  const candidates = rows.filter((q) => bidOf(q) != null)
+  if (candidates.length === 0) return []
+  const bestBid = Math.max(...candidates.map((q) => bidOf(q)!))
+  return candidates
+    .filter((q) => bidOf(q) === bestBid)
+    .sort((a, b) => cmpSpreadThenName(a, b))
+}
+
+/** Como SummaryCards web: menor spread absoluto. */
+export function lowestSpread(rows: Quote[]): Quote[] {
+  const candidates = rows.filter(
+    (q) => askOf(q) != null && bidOf(q) != null && spreadOf(q) != null,
+  )
+  if (candidates.length === 0) return []
+  const min = Math.min(...candidates.map((q) => spreadOf(q)!))
+  return candidates
+    .filter((q) => spreadOf(q) === min)
+    .sort(cmpName)
 }
 
 /** Como la web: filtro 24/7 solo aplica a USD. */

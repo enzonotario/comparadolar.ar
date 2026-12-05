@@ -8,19 +8,20 @@ import {
   type Quote,
   type SortKey,
   askOf,
-  bestBuy,
-  bestSell,
   bidOf,
   displayName,
   fetchQuotes,
   filterQuotes,
   formatPct,
   formatPrice,
+  lowestSpread,
   pad,
   padStart,
   sortQuotes,
   spreadOf,
   spreadPctOf,
+  tiedBestBuy,
+  tiedBestSell,
 } from './quotes.ts'
 import {
   type MarketMode,
@@ -56,7 +57,8 @@ const COLORS = {
   bright: '#f8fafc',
   border: '#334155',
   buy: '#34d399',
-  sell: '#60a5fa',
+  sell: '#f87171',
+  spread: '#60a5fa',
   warn: '#fbbf24',
   rowA: '#111827',
   rowB: '#0b1220',
@@ -65,17 +67,21 @@ const COLORS = {
 
 function StatCard({
   title,
-  house,
-  price,
-  note,
+  value,
+  houses,
   color,
 }: {
   title: string
-  house: string
-  price: string
-  note?: string
+  value: string
+  houses: string[]
   color: string
 }) {
+  const names =
+    houses.length === 0
+      ? '—'
+      : houses.length <= 3
+        ? houses.join(' · ')
+        : `${houses.slice(0, 3).join(' · ')} +${houses.length - 3}`
   return (
     <box
       border
@@ -91,11 +97,8 @@ function StatCard({
       flexDirection="column"
       backgroundColor={COLORS.bg}
     >
-      <text fg={COLORS.muted}>
-        {house}
-        {note ? ` · ${note}` : ''}
-      </text>
-      <text fg={color}>{price}</text>
+      <text fg={COLORS.bright}>{value}</text>
+      <text fg={COLORS.muted}>{names}</text>
     </box>
   )
 }
@@ -226,8 +229,11 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
     () => sortQuotes(filtered, sort, sort === 'sell' ? 'sell' : 'buy'),
     [filtered, sort],
   )
-  const buyBest = useMemo(() => bestBuy(filtered), [filtered])
-  const sellBest = useMemo(() => bestSell(filtered), [filtered])
+  const buyBestList = useMemo(() => tiedBestBuy(filtered), [filtered])
+  const sellBestList = useMemo(() => tiedBestSell(filtered), [filtered])
+  const spreadBestList = useMemo(() => lowestSpread(filtered), [filtered])
+  const buyBest = buyBestList[0] ?? null
+  const sellBest = sellBestList[0] ?? null
   const showOffHours = currency === 'usd' && marketMode !== 'normal'
 
   const nextRefreshSec = useMemo(() => {
@@ -275,32 +281,32 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
         </text>
       </box>
 
-      <box flexDirection="row" gap={2} width="100%" flexShrink={0} height={4}>
+      <box flexDirection="row" gap={1} width="100%" flexShrink={0} height={4}>
         <StatCard
-          title="Mejor compras a"
-          house={buyBest ? displayName(buyBest) : '—'}
-          price={buyBest ? `$ ${formatPrice(askOf(buyBest))}` : '—'}
-          note={
-            buyBest && showOffHours && isProviderOffHours(buyBest, { marketMode })
-              ? 'fuera'
-              : buyBest?.is24x7
-                ? '24/7'
-                : undefined
+          title="Mejor para comprar"
+          value={
+            buyBest ? `$ ${formatPrice(askOf(buyBest))}` : '—'
           }
+          houses={buyBestList.map(displayName)}
           color={COLORS.buy}
         />
         <StatCard
-          title="Mejor vendes a"
-          house={sellBest ? displayName(sellBest) : '—'}
-          price={sellBest ? `$ ${formatPrice(bidOf(sellBest))}` : '—'}
-          note={
-            sellBest && showOffHours && isProviderOffHours(sellBest, { marketMode })
-              ? 'fuera'
-              : sellBest?.is24x7
-                ? '24/7'
-                : undefined
+          title="Mejor para vender"
+          value={
+            sellBest ? `$ ${formatPrice(bidOf(sellBest))}` : '—'
           }
+          houses={sellBestList.map(displayName)}
           color={COLORS.sell}
+        />
+        <StatCard
+          title="Menor Spread"
+          value={
+            spreadBestList[0]
+              ? `$ ${formatPrice(spreadOf(spreadBestList[0]!))}`
+              : '—'
+          }
+          houses={spreadBestList.map(displayName)}
+          color={COLORS.spread}
         />
       </box>
 
