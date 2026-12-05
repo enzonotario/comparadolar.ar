@@ -28,7 +28,7 @@ No API key is required for public GET endpoints.
 ## Agent resources
 
 - [llms.txt](https://comparadolar.ar/llms.txt): when-to-use guidance and resource map
-- [MCP setup](https://comparadolar.ar/mcp): `npx -y comparadolar mcp` — tools get_best, get_quotes, get_health
+- [MCP setup](https://comparadolar.ar/mcp): \`npx -y comparadolar mcp\` — tools get_best, get_quotes, get_health
 - [OpenAPI](https://comparadolar.ar/openapi.json): machine-readable API surface
 - [About](https://comparadolar.ar/about): who we are
 - [Contact](https://comparadolar.ar/contact): how to reach us
