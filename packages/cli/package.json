@@ -6,6 +6,12 @@
   "bin": {
     "comparadolar": "bin/comparadolar.mjs"
   },
+  "scripts": {
+    "start": "node ./bin/comparadolar.mjs",
+    "cli": "node ./bin/comparadolar.mjs",
+    "tui": "bun ./src/tui.tsx",
+    "smoke": "node ./scripts/smoke.mjs"
+  },
   "files": [
     "bin",
     "src",

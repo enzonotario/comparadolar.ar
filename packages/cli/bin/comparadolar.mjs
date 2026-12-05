@@ -118,6 +118,8 @@ function parseArgs(argv) {
   const flags = {}
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
+    // pnpm/npm a veces reenvían el separador `--`
+    if (a === '--') continue
     if (a === '--json') {
       flags.json = true
       continue

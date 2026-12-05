@@ -2,6 +2,29 @@
 
 CLI oficial para la API pública de [ComparaDólar](https://comparadolar.ar).
 
+## Probar en local
+
+Desde la raíz del monorepo:
+
+```bash
+pnpm cli ayuda
+pnpm cli usd
+pnpm cli convertir 100 usd
+pnpm cli:tui
+pnpm cli:tui usdt
+pnpm cli:smoke          # smoke no interactivo
+pnpm cli:smoke --tui    # smoke + abre el TUI
+```
+
+Desde `packages/cli`:
+
+```bash
+pnpm start usd
+pnpm tui usdt
+pnpm smoke
+pnpm smoke --tui
+```
+
 ## Cotizaciones
 
 ```bash
