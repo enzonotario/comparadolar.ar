@@ -5,7 +5,6 @@ import { createRoot, useKeyboard, useRenderer } from '@opentui/react'
 import {
   CURRENCIES,
   type Currency,
-  type Mode,
   type Quote,
   type SortKey,
   askOf,
@@ -112,7 +111,6 @@ function scheduleLabel(q: Quote, marketMode: MarketMode, showOffHours: boolean):
 function App({ initialCurrency }: { initialCurrency: Currency }) {
   const renderer = useRenderer()
   const [currency, setCurrency] = useState<Currency>(initialCurrency)
-  const [mode, setMode] = useState<Mode>('buy')
   const [sort, setSort] = useState<SortKey>('buy')
   const [rows, setRows] = useState<Quote[]>([])
   const [error, setError] = useState<string | null>(null)
@@ -168,10 +166,6 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
     return () => clearInterval(id)
   }, [holidays, pinned24x7])
 
-  useEffect(() => {
-    setSort(mode === 'buy' ? 'buy' : 'sell')
-  }, [mode])
-
   useKeyboard((key) => {
     if (key.name === 'escape' || key.name === 'q') {
       renderer.destroy()
@@ -181,8 +175,8 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
       void load()
       return
     }
-    if (key.name === 'tab' || key.name === 'm') {
-      setMode((m) => (m === 'buy' ? 'sell' : 'buy'))
+    if (key.name === 'tab') {
+      setSort((s) => (s === 'buy' ? 'sell' : 'buy'))
       return
     }
     if (key.name === 'h') {
@@ -229,8 +223,8 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
     [rows, currency, only24x7],
   )
   const sorted = useMemo(
-    () => sortQuotes(filtered, sort, mode),
-    [filtered, sort, mode],
+    () => sortQuotes(filtered, sort, sort === 'sell' ? 'sell' : 'buy'),
+    [filtered, sort],
   )
   const buyBest = useMemo(() => bestBuy(filtered), [filtered])
   const sellBest = useMemo(() => bestSell(filtered), [filtered])
@@ -247,9 +241,8 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
     return active ? `[${i + 1}:${c.toUpperCase()}]` : ` ${i + 1}:${c.toUpperCase()} `
   }).join(' ')
 
-  const accent = mode === 'buy' ? COLORS.buy : COLORS.sell
+  const accent = sort === 'sell' ? COLORS.sell : COLORS.buy
   const title = `${CURRENCY_TITLES[currency]} (${currency.toUpperCase()})`
-  const modeLabel = mode === 'buy' ? 'QUIERO COMPRAR' : 'QUIERO VENDER'
   const filterActive = currency === 'usd' && only24x7
   const switchLabel =
     currency === 'usd'
@@ -260,7 +253,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
 
   const tableMeta = loading
     ? 'cargando…'
-    : `${sorted.length} casas · ${modeLabel} · ${SORT_LABELS[sort]} · ${marketModeLabel(marketMode)} · refresh ${nextRefreshSec}s`
+    : `${sorted.length} casas · ${SORT_LABELS[sort]} · ${marketModeLabel(marketMode)} · refresh ${nextRefreshSec}s`
 
   return (
     <box
@@ -340,8 +333,8 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
               const off =
                 showOffHours && isProviderOffHours(q, { marketMode })
               const highlight =
-                (mode === 'buy' && buyBest && displayName(buyBest) === name) ||
-                (mode === 'sell' && sellBest && displayName(sellBest) === name)
+                (sort === 'buy' && buyBest && displayName(buyBest) === name) ||
+                (sort === 'sell' && sellBest && displayName(sellBest) === name)
               return (
                 <text
                   key={`${q.slug || name}-${i}`}
@@ -379,7 +372,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           {'  ·  '}
           auto-refresh 5 min
           {'  ·  '}
-          ←/→ moneda  Tab/m modo  h 24/7  c compras  v vendés  s/n orden  r  q
+          ←/→ moneda  Tab/c/v orden  h 24/7  s spread  n nombre  r refresh  q salir
         </text>
       </box>
     </box>
