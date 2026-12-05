@@ -1,13 +1,14 @@
 {
   "name": "comparadolar",
-  "version": "1.0.0",
-  "description": "CLI oficial para la API pública de ComparaDólar (cotizaciones USD y crypto en Argentina)",
+  "version": "1.1.0",
+  "description": "CLI oficial para la API pública de ComparaDólar (cotizaciones USD/crypto + modo terminal OpenTUI)",
   "type": "module",
   "bin": {
     "comparadolar": "bin/comparadolar.mjs"
   },
   "files": [
     "bin",
+    "src",
     "README.md"
   ],
   "keywords": [
@@ -17,6 +18,8 @@
     "crypto",
     "fx",
     "cli",
+    "tui",
+    "opentui",
     "usdt",
     "btc"
   ],
@@ -30,5 +33,10 @@
   "homepage": "https://comparadolar.ar",
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "@opentui/core": "0.9.13",
+    "@opentui/react": "0.9.13",
+    "react": "^19.2.0"
   }
 }

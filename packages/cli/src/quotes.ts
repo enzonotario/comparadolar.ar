@@ -1,0 +1,139 @@
+export const API =
+  process.env.COMPARADOLAR_API_URL?.replace(/\/$/, '') ||
+  'https://api.comparadolar.ar'
+
+export const CURRENCIES = ['usd', 'usdc', 'usdt', 'btc', 'eth'] as const
+export type Currency = (typeof CURRENCIES)[number]
+
+export type Quote = {
+  slug?: string
+  name?: string
+  prettyName?: string
+  bid?: number | null
+  ask?: number | null
+  totalBid?: number | null
+  totalAsk?: number | null
+  usdType?: string | null
+  stale?: boolean
+  lastSeenAt?: string | null
+  is24x7?: boolean
+  isBank?: boolean
+}
+
+export type SortKey = 'buy' | 'sell' | 'spread' | 'name'
+export type Mode = 'buy' | 'sell'
+
+export function displayName(q: Quote): string {
+  return q.prettyName || q.name || q.slug || '?'
+}
+
+export function bidOf(q: Quote): number | null {
+  const n = q.bid ?? q.totalBid
+  return typeof n === 'number' && n > 0 ? n : null
+}
+
+export function askOf(q: Quote): number | null {
+  const n = q.ask ?? q.totalAsk
+  return typeof n === 'number' && n > 0 ? n : null
+}
+
+export function spreadOf(q: Quote): number | null {
+  const bid = bidOf(q)
+  const ask = askOf(q)
+  if (bid == null || ask == null) return null
+  return ask - bid
+}
+
+export function isStale(q: Quote, now = Date.now()): boolean {
+  if (q.stale === true) return true
+  if (q.stale === false) return false
+  if (!q.lastSeenAt) return false
+  const ms = Date.parse(q.lastSeenAt)
+  if (Number.isNaN(ms)) return false
+  return now - ms >= 12 * 60 * 60 * 1000
+}
+
+export async function fetchQuotes(currency: Currency): Promise<Quote[]> {
+  const res = await fetch(`${API}/${currency}`, {
+    headers: { Accept: 'application/json' },
+  })
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText} for ${API}/${currency}`)
+  }
+  const data = await res.json()
+  if (!Array.isArray(data)) return []
+  return data.filter((q) => !isStale(q))
+}
+
+function cmpName(a: Quote, b: Quote): number {
+  return displayName(a).localeCompare(displayName(b), 'es', {
+    sensitivity: 'base',
+  })
+}
+
+export function sortQuotes(rows: Quote[], sort: SortKey, mode: Mode): Quote[] {
+  const items = [...rows]
+  if (sort === 'name') {
+    return items.sort(cmpName)
+  }
+  if (sort === 'spread') {
+    return items.sort((a, b) => {
+      const sa = spreadOf(a)
+      const sb = spreadOf(b)
+      if (sa == null && sb == null) return cmpName(a, b)
+      if (sa == null) return 1
+      if (sb == null) return -1
+      if (sa !== sb) return sa - sb
+      return cmpName(a, b)
+    })
+  }
+  if (sort === 'buy' || (sort !== 'sell' && mode === 'buy')) {
+    return items.sort((a, b) => {
+      const aa = askOf(a)
+      const ba = askOf(b)
+      if (aa == null && ba == null) return cmpName(a, b)
+      if (aa == null) return 1
+      if (ba == null) return -1
+      if (aa !== ba) return aa - ba
+      return cmpName(a, b)
+    })
+  }
+  // sell: higher bid first
+  return items.sort((a, b) => {
+    const ab = bidOf(a)
+    const bb = bidOf(b)
+    if (ab == null && bb == null) return cmpName(a, b)
+    if (ab == null) return 1
+    if (bb == null) return -1
+    if (ab !== bb) return bb - ab
+    return cmpName(a, b)
+  })
+}
+
+export function formatPrice(n: number | null): string {
+  if (n == null) return '—'
+  return new Intl.NumberFormat('es-AR', {
+    maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
+  }).format(n)
+}
+
+export function bestBuy(rows: Quote[]): Quote | null {
+  const sorted = sortQuotes(rows, 'buy', 'buy')
+  return sorted.find((q) => askOf(q) != null) ?? null
+}
+
+export function bestSell(rows: Quote[]): Quote | null {
+  const sorted = sortQuotes(rows, 'sell', 'sell')
+  return sorted.find((q) => bidOf(q) != null) ?? null
+}
+
+export function pad(str: string, width: number): string {
+  const s = str.length > width ? `${str.slice(0, width - 1)}…` : str
+  return s.padEnd(width, ' ')
+}
+
+export function padStart(str: string, width: number): string {
+  const s = str.length > width ? `${str.slice(0, width - 1)}…` : str
+  return s.padStart(width, ' ')
+}

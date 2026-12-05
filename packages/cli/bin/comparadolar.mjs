@@ -11,11 +11,19 @@
  *   comparadolar convert 50 usdt --a ars
  *   comparadolar 100 usd
  *
+ * Terminal (OpenTUI):
+ *   comparadolar tui | terminal | live [usd|usdt|…]
+ *
  * Otros:
  *   comparadolar salud | health | estado
  *   comparadolar ayuda | help
  *   comparadolar openapi
  */
+
+import { spawnSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const API =
   process.env.COMPARADOLAR_API_URL?.replace(/\/$/, '') ||
@@ -52,6 +60,12 @@ Conversor (por defecto a ARS):
   comparadolar convertir 100000 ars --a usd
   comparadolar convertir 100 usd --casa balanz
 
+Modo terminal (live, tabla, ordenar):
+  comparadolar tui
+  comparadolar terminal usdt
+  comparadolar live dolar
+  (requiere Bun ≥1.3.14 — https://bun.sh)
+
 Otros:
   salud | health | estado     estado de la API
   openapi                     resumen del OpenAPI
@@ -65,6 +79,38 @@ Flags:
 Env:
   COMPARADOLAR_API_URL        base URL (default ${API})
 `
+
+function findBun() {
+  if (process.versions?.bun) return process.execPath
+  const which = spawnSync('which', ['bun'], { encoding: 'utf8' })
+  if (which.status === 0) {
+    const path = which.stdout.trim().split('\n')[0]
+    if (path) return path
+  }
+  return null
+}
+
+function runTui(args) {
+  const here = dirname(fileURLToPath(import.meta.url))
+  const tuiPath = join(here, '../src/tui.tsx')
+  if (!existsSync(tuiPath)) {
+    throw new Error(`No encontré el TUI en ${tuiPath}`)
+  }
+  const bun = findBun()
+  if (!bun) {
+    console.error(
+      'El modo terminal usa OpenTUI y necesita Bun (≥1.3.14).\nInstalá: https://bun.sh  →  después: comparadolar tui',
+    )
+    process.exitCode = 1
+    return
+  }
+  const result = spawnSync(bun, [tuiPath, ...args], {
+    stdio: 'inherit',
+    env: process.env,
+  })
+  if (result.error) throw result.error
+  process.exitCode = result.status ?? 1
+}
 
 function parseArgs(argv) {
   const positionals = []
@@ -292,6 +338,11 @@ async function main(argv) {
     console.log(`OpenAPI ${spec.openapi} — ${spec.info?.title} v${spec.info?.version}`)
     console.log(`URL: ${API}/openapi.json`)
     console.log(`Paths: ${Object.keys(spec.paths || {}).length}`)
+    return
+  }
+
+  if (['tui', 'terminal', 'live', 'ui'].includes(cmdLower)) {
+    runTui(rest)
     return
   }
 
