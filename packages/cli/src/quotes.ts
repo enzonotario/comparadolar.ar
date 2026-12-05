@@ -1,3 +1,5 @@
+import type { TradingHours } from './trading-hours.ts'
+
 export const API =
   process.env.COMPARADOLAR_API_URL?.replace(/\/$/, '') ||
   'https://api.comparadolar.ar'
@@ -18,6 +20,7 @@ export type Quote = {
   lastSeenAt?: string | null
   is24x7?: boolean
   isBank?: boolean
+  hours?: TradingHours
 }
 
 export type SortKey = 'buy' | 'sell' | 'spread' | 'name'
@@ -126,6 +129,15 @@ export function bestBuy(rows: Quote[]): Quote | null {
 export function bestSell(rows: Quote[]): Quote | null {
   const sorted = sortQuotes(rows, 'sell', 'sell')
   return sorted.find((q) => bidOf(q) != null) ?? null
+}
+
+/** Como la web: filtro 24/7 solo aplica a USD. */
+export function filterQuotes(
+  rows: Quote[],
+  options: { currency: Currency; only24x7: boolean },
+): Quote[] {
+  if (!options.only24x7 || options.currency !== 'usd') return rows
+  return rows.filter((q) => q.is24x7 === true)
 }
 
 export function pad(str: string, width: number): string {

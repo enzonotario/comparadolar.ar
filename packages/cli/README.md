@@ -56,7 +56,9 @@ npx comparadolar live dolar
 
 Requiere [Bun](https://bun.sh) ≥ 1.3.14 (OpenTUI). Bun viejo (p. ej. 1.2.x) crashea: actualizá con `curl -fsSL https://bun.sh/install | bash` y verificá `bun --version`.
 
-Teclas: `←/→` moneda · `Tab`/`m` modo comprar/vender · `c`/`v`/`s`/`n` orden · `r` refresh · `q` salir.
+Teclas: `←/→` moneda · `Tab`/`m` modo comprar/vender · `h` solo 24/7 (USD) · `c`/`v`/`s`/`n` orden · `r` refresh · `q` salir.
+
+En USD respeta horario bancario (badge `fuera` / `24/7`). Fuera de mercado el switch “Solo 24/7” se enciende solo, como en la web.
 
 ## Otros
 

@@ -14,12 +14,22 @@ import {
   bidOf,
   displayName,
   fetchQuotes,
+  filterQuotes,
   formatPrice,
   pad,
   padStart,
   sortQuotes,
   spreadOf,
 } from './quotes.ts'
+import {
+  type MarketMode,
+  determineMarketMode,
+  fetchHolidayDates,
+  formatTradingHoursCompact,
+  isProviderOffHours,
+  marketModeLabel,
+  resolveTradingHours,
+} from './trading-hours.ts'
 
 const REFRESH_MS = 5 * 60 * 1000
 
@@ -46,6 +56,7 @@ const COLORS = {
   border: '#334155',
   buy: '#34d399',
   sell: '#60a5fa',
+  warn: '#fbbf24',
   rowA: '#111827',
   rowB: '#0b1220',
   danger: '#f87171',
@@ -55,11 +66,13 @@ function StatCard({
   title,
   house,
   price,
+  note,
   color,
 }: {
   title: string
   house: string
   price: string
+  note?: string
   color: string
 }) {
   return (
@@ -77,10 +90,21 @@ function StatCard({
       flexDirection="column"
       backgroundColor={COLORS.bg}
     >
-      <text fg={COLORS.muted}>{house}</text>
+      <text fg={COLORS.muted}>
+        {house}
+        {note ? ` · ${note}` : ''}
+      </text>
       <text fg={color}>{price}</text>
     </box>
   )
+}
+
+function scheduleLabel(q: Quote, marketMode: MarketMode, showOffHours: boolean): string {
+  if (q.is24x7) return '24/7'
+  if (showOffHours && isProviderOffHours(q, { marketMode })) return 'fuera'
+  const hours = resolveTradingHours(q)
+  if (hours) return formatTradingHoursCompact(hours)
+  return q.usdType || ''
 }
 
 function App({ initialCurrency }: { initialCurrency: Currency }) {
@@ -93,6 +117,12 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
   const [loading, setLoading] = useState(true)
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null)
   const [tick, setTick] = useState(0)
+  const [holidays, setHolidays] = useState<string[]>([])
+  const [marketMode, setMarketMode] = useState<MarketMode>(() =>
+    determineMarketMode(),
+  )
+  const [only24x7, setOnly24x7] = useState(false)
+  const [pinned24x7, setPinned24x7] = useState(false)
 
   const load = async (silent = false) => {
     if (!silent) setLoading(true)
@@ -109,15 +139,32 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
   }
 
   useEffect(() => {
+    void (async () => {
+      const dates = await fetchHolidayDates()
+      setHolidays(dates)
+      const next = determineMarketMode(new Date(), dates)
+      setMarketMode(next)
+      if (!pinned24x7) setOnly24x7(next !== 'normal')
+    })()
+  }, [])
+
+  useEffect(() => {
     void load()
     const id = setInterval(() => void load(true), REFRESH_MS)
     return () => clearInterval(id)
   }, [currency])
 
   useEffect(() => {
-    const id = setInterval(() => setTick((t) => t + 1), 1000)
+    const id = setInterval(() => {
+      setTick((t) => t + 1)
+      const next = determineMarketMode(new Date(), holidays)
+      setMarketMode((prev) => (prev === next ? prev : next))
+      if (!pinned24x7) {
+        setOnly24x7(next !== 'normal')
+      }
+    }, 1000)
     return () => clearInterval(id)
-  }, [])
+  }, [holidays, pinned24x7])
 
   useEffect(() => {
     setSort(mode === 'buy' ? 'buy' : 'sell')
@@ -134,6 +181,13 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
     }
     if (key.name === 'tab' || key.name === 'm') {
       setMode((m) => (m === 'buy' ? 'sell' : 'buy'))
+      return
+    }
+    if (key.name === 'h') {
+      // Solo tiene sentido en USD (como la web)
+      if (currency !== 'usd') return
+      setPinned24x7(true)
+      setOnly24x7((v) => !v)
       return
     }
     if (key.name === 'c') {
@@ -169,12 +223,17 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
     }
   })
 
-  const sorted = useMemo(
-    () => sortQuotes(rows, sort, mode),
-    [rows, sort, mode],
+  const filtered = useMemo(
+    () => filterQuotes(rows, { currency, only24x7 }),
+    [rows, currency, only24x7],
   )
-  const buyBest = useMemo(() => bestBuy(rows), [rows])
-  const sellBest = useMemo(() => bestSell(rows), [rows])
+  const sorted = useMemo(
+    () => sortQuotes(filtered, sort, mode),
+    [filtered, sort, mode],
+  )
+  const buyBest = useMemo(() => bestBuy(filtered), [filtered])
+  const sellBest = useMemo(() => bestSell(filtered), [filtered])
+  const showOffHours = currency === 'usd' && marketMode !== 'normal'
 
   const nextRefreshSec = useMemo(() => {
     if (!updatedAt) return Math.floor(REFRESH_MS / 1000)
@@ -190,9 +249,16 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
   const accent = mode === 'buy' ? COLORS.buy : COLORS.sell
   const title = `${CURRENCY_TITLES[currency]} (${currency.toUpperCase()})`
   const modeLabel = mode === 'buy' ? 'QUIERO COMPRAR' : 'QUIERO VENDER'
+  const filterActive = currency === 'usd' && only24x7
+  const switchLabel =
+    currency === 'usd'
+      ? only24x7
+        ? '[●] Solo 24/7'
+        : '[○] Solo 24/7'
+      : '24/7 n/a'
   const status = loading
     ? 'cargando…'
-    : `${sorted.length} casas · ${SORT_LABELS[sort]} · refresh ${nextRefreshSec}s`
+    : `${sorted.length} casas · ${SORT_LABELS[sort]} · ${marketModeLabel(marketMode)} · refresh ${nextRefreshSec}s`
 
   return (
     <box
@@ -212,6 +278,11 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           {'  '}
           {status}
         </text>
+        <text fg={filterActive ? COLORS.buy : COLORS.muted}>
+          {switchLabel}
+          {currency === 'usd' ? '  (h)' : ''}
+          {showOffHours ? '  ·  fuera de horario bancario' : ''}
+        </text>
       </box>
 
       <box flexDirection="row" gap={2} width="100%" flexShrink={0} height={4}>
@@ -219,12 +290,26 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           title="Mejor compra"
           house={buyBest ? displayName(buyBest) : '—'}
           price={buyBest ? `$ ${formatPrice(askOf(buyBest))}` : '—'}
+          note={
+            buyBest && showOffHours && isProviderOffHours(buyBest, { marketMode })
+              ? 'fuera'
+              : buyBest?.is24x7
+                ? '24/7'
+                : undefined
+          }
           color={COLORS.buy}
         />
         <StatCard
           title="Mejor venta"
           house={sellBest ? displayName(sellBest) : '—'}
           price={sellBest ? `$ ${formatPrice(bidOf(sellBest))}` : '—'}
+          note={
+            sellBest && showOffHours && isProviderOffHours(sellBest, { marketMode })
+              ? 'fuera'
+              : sellBest?.is24x7
+                ? '24/7'
+                : undefined
+          }
           color={COLORS.sell}
         />
       </box>
@@ -244,30 +329,40 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           <box flexDirection="column">
             <text fg={COLORS.text}>
               {pad('#', 3)}
-              {pad('Casa', 22)}
+              {pad('Casa', 20)}
               {padStart('Compra', 12)}
               {padStart('Venta', 12)}
               {padStart('Spread', 10)}
               {pad(' Tipo', 10)}
+              {pad(' Horario', 10)}
             </text>
-            <text fg={COLORS.border}>{'─'.repeat(72)}</text>
+            <text fg={COLORS.border}>{'─'.repeat(78)}</text>
             {sorted.map((q, i) => {
               const name = displayName(q)
+              const off =
+                showOffHours && isProviderOffHours(q, { marketMode })
               const highlight =
                 (mode === 'buy' && buyBest && displayName(buyBest) === name) ||
                 (mode === 'sell' && sellBest && displayName(sellBest) === name)
               return (
                 <text
                   key={`${q.slug || name}-${i}`}
-                  fg={highlight ? accent : '#cbd5e1'}
+                  fg={
+                    highlight
+                      ? accent
+                      : off
+                        ? COLORS.warn
+                        : '#cbd5e1'
+                  }
                   bg={i % 2 === 0 ? COLORS.rowA : COLORS.rowB}
                 >
                   {pad(String(i + 1), 3)}
-                  {pad(name, 22)}
+                  {pad(name, 20)}
                   {padStart(formatPrice(bidOf(q)), 12)}
                   {padStart(formatPrice(askOf(q)), 12)}
                   {padStart(formatPrice(spreadOf(q)), 10)}
-                  {pad(` ${q.usdType || (q.is24x7 ? '24/7' : '')}`, 10)}
+                  {pad(` ${q.usdType || ''}`, 10)}
+                  {pad(` ${scheduleLabel(q, marketMode, showOffHours)}`, 10)}
                 </text>
               )
             })}
@@ -284,7 +379,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           {'  ·  '}
           auto-refresh 5 min
           {'  ·  '}
-          ←/→ moneda  Tab/m modo  c/v/s/n orden  r refresh  q salir
+          ←/→ moneda  Tab/m modo  h 24/7  c/v/s/n orden  r refresh  q salir
         </text>
       </box>
     </box>
