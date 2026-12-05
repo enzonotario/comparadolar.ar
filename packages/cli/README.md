@@ -56,7 +56,7 @@ npx comparadolar live dolar
 
 Requiere [Bun](https://bun.sh) ≥ 1.3.14 (OpenTUI). Bun viejo (p. ej. 1.2.x) crashea: actualizá con `curl -fsSL https://bun.sh/install | bash` y verificá `bun --version`.
 
-Columnas al punto de vista del usuario (como la web): `Compras a` (ask) · `Vendes a` (bid) · Spread · Spread%.
+Columnas al punto de vista del usuario (como la web): `Compras a` (ask) · `Vendes a` (bid) · Spread · Spread%. Logos vía OpenTUI (Kitty/Sixel; SVG rasterizado con wsrv.nl).
 
 Teclas: `←/→` moneda · `Tab`/`m` modo comprar/vender · `h` solo 24/7 (USD) · `c`/`v`/`s`/`n` orden · `r` refresh · `q` salir.
 

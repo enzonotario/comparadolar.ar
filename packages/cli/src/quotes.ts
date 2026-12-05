@@ -21,6 +21,7 @@ export type Quote = {
   is24x7?: boolean
   isBank?: boolean
   hours?: TradingHours
+  logoUrl?: string | null
 }
 
 export type SortKey = 'buy' | 'sell' | 'spread' | 'name'
@@ -61,6 +62,42 @@ export function formatPct(n: number | null): string {
     maximumFractionDigits: 2,
     minimumFractionDigits: 2,
   }).format(n)}%`
+}
+
+/** PNG/JPEG/WebP directos; SVG (y resto) vía wsrv.nl → PNG, como la web. */
+export function logoSrc(
+  url: string | null | undefined,
+  width = 32,
+): string | null {
+  if (!url) return null
+  if (url.startsWith('data:') || url.startsWith('/')) return url
+  try {
+    const parsed = new URL(url)
+    if (parsed.hostname === 'wsrv.nl' || parsed.hostname === 'images.weserv.nl') {
+      return url
+    }
+    const path = parsed.pathname.toLowerCase()
+    if (
+      path.endsWith('.png') ||
+      path.endsWith('.jpg') ||
+      path.endsWith('.jpeg') ||
+      path.endsWith('.webp') ||
+      path.endsWith('.gif')
+    ) {
+      return url
+    }
+  } catch {
+    return url
+  }
+  const params = new URLSearchParams({
+    url,
+    w: String(Math.ceil(width * 2)),
+    output: 'png',
+    q: '80',
+    fit: 'cover',
+    a: 'attention',
+  })
+  return `https://wsrv.nl/?${params.toString()}`
 }
 
 export function isStale(q: Quote, now = Date.now()): boolean {

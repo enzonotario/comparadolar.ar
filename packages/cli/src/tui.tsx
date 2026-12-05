@@ -17,6 +17,7 @@ import {
   filterQuotes,
   formatPct,
   formatPrice,
+  logoSrc,
   pad,
   padStart,
   sortQuotes,
@@ -70,13 +71,16 @@ function StatCard({
   price,
   note,
   color,
+  logo,
 }: {
   title: string
   house: string
   price: string
   note?: string
   color: string
+  logo?: string | null
 }) {
+  const src = logoSrc(logo, 32)
   return (
     <box
       border
@@ -92,10 +96,20 @@ function StatCard({
       flexDirection="column"
       backgroundColor={COLORS.bg}
     >
-      <text fg={COLORS.muted}>
-        {house}
-        {note ? ` · ${note}` : ''}
-      </text>
+      <box flexDirection="row" gap={1} height={1}>
+        {src ? (
+          <image
+            source={src}
+            fit="cover"
+            protocol="auto"
+            style={{ width: 2, height: 1 }}
+          />
+        ) : null}
+        <text fg={COLORS.muted}>
+          {house}
+          {note ? ` · ${note}` : ''}
+        </text>
+      </box>
       <text fg={color}>{price}</text>
     </box>
   )
@@ -292,6 +306,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           title="Mejor compras a"
           house={buyBest ? displayName(buyBest) : '—'}
           price={buyBest ? `$ ${formatPrice(askOf(buyBest))}` : '—'}
+          logo={buyBest?.logoUrl}
           note={
             buyBest && showOffHours && isProviderOffHours(buyBest, { marketMode })
               ? 'fuera'
@@ -305,6 +320,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           title="Mejor vendes a"
           house={sellBest ? displayName(sellBest) : '—'}
           price={sellBest ? `$ ${formatPrice(bidOf(sellBest))}` : '—'}
+          logo={sellBest?.logoUrl}
           note={
             sellBest && showOffHours && isProviderOffHours(sellBest, { marketMode })
               ? 'fuera'
@@ -331,6 +347,7 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
           <box flexDirection="column">
             <text fg={COLORS.text}>
               {pad('#', 3)}
+              {'  '}
               {pad('Proveedor', 18)}
               {padStart('Compras a', 12)}
               {padStart('Vendes a', 12)}
@@ -339,35 +356,53 @@ function App({ initialCurrency }: { initialCurrency: Currency }) {
               {pad(' Tipo', 9)}
               {pad(' Horario', 9)}
             </text>
-            <text fg={COLORS.border}>{'─'.repeat(84)}</text>
+            <text fg={COLORS.border}>{'─'.repeat(86)}</text>
             {sorted.map((q, i) => {
               const name = displayName(q)
+              const src = logoSrc(q.logoUrl, 24)
               const off =
                 showOffHours && isProviderOffHours(q, { marketMode })
               const highlight =
                 (mode === 'buy' && buyBest && displayName(buyBest) === name) ||
                 (mode === 'sell' && sellBest && displayName(sellBest) === name)
+              const fg = highlight
+                ? accent
+                : off
+                  ? COLORS.warn
+                  : '#cbd5e1'
+              const bg = i % 2 === 0 ? COLORS.rowA : COLORS.rowB
               return (
-                <text
+                <box
                   key={`${q.slug || name}-${i}`}
-                  fg={
-                    highlight
-                      ? accent
-                      : off
-                        ? COLORS.warn
-                        : '#cbd5e1'
-                  }
-                  bg={i % 2 === 0 ? COLORS.rowA : COLORS.rowB}
+                  flexDirection="row"
+                  height={1}
+                  backgroundColor={bg}
                 >
-                  {pad(String(i + 1), 3)}
-                  {pad(name, 18)}
-                  {padStart(formatPrice(askOf(q)), 12)}
-                  {padStart(formatPrice(bidOf(q)), 12)}
-                  {padStart(formatPrice(spreadOf(q)), 10)}
-                  {padStart(formatPct(spreadPctOf(q)), 9)}
-                  {pad(` ${q.usdType || ''}`, 9)}
-                  {pad(` ${scheduleLabel(q, marketMode, showOffHours)}`, 9)}
-                </text>
+                  <text fg={fg} bg={bg}>
+                    {pad(String(i + 1), 3)}
+                  </text>
+                  {src ? (
+                    <image
+                      source={src}
+                      fit="cover"
+                      protocol="auto"
+                      style={{ width: 2, height: 1 }}
+                    />
+                  ) : (
+                    <text fg={fg} bg={bg}>
+                      {'  '}
+                    </text>
+                  )}
+                  <text fg={fg} bg={bg}>
+                    {pad(name, 18)}
+                    {padStart(formatPrice(askOf(q)), 12)}
+                    {padStart(formatPrice(bidOf(q)), 12)}
+                    {padStart(formatPrice(spreadOf(q)), 10)}
+                    {padStart(formatPct(spreadPctOf(q)), 9)}
+                    {pad(` ${q.usdType || ''}`, 9)}
+                    {pad(` ${scheduleLabel(q, marketMode, showOffHours)}`, 9)}
+                  </text>
+                </box>
               )
             })}
           </box>
