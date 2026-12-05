@@ -163,11 +163,14 @@ const tools = [
       </div>
     </div>
 
-    <UCard>
-      <template #header>
+    <!-- No UCard here: Card uses overflow-hidden and clips the MCP Install dropdown. -->
+    <section
+      class="relative z-20 rounded-lg border border-default bg-default shadow-sm overflow-visible"
+    >
+      <div class="border-b border-default p-4 sm:px-6">
         <h2 class="text-2xl font-semibold">Instalación rápida</h2>
-      </template>
-      <div class="space-y-4 text-zinc-700 dark:text-zinc-300">
+      </div>
+      <div class="space-y-4 p-4 sm:p-6 text-zinc-700 dark:text-zinc-300 overflow-visible">
         <p>
           Un botón para todos los clientes MCP (Cursor, VS Code, Claude Code,
           Claude Desktop, Windsurf, Goose, Codex, Gemini CLI y más), vía
@@ -181,28 +184,30 @@ const tools = [
         </p>
 
         <div
-          class="flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 sm:p-5"
+          class="relative z-30 flex flex-col sm:flex-row sm:items-start gap-4 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 sm:p-5 overflow-visible"
         >
-          <ClientOnly>
-            <mcp-install-button
-              :server="SERVER_JSON_URL"
-              label="Install MCP Server"
-              color="#059669"
-              :theme="buttonTheme"
-            />
-            <template #fallback>
-              <UButton
-                :to="installChooserUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                color="primary"
-                icon="i-lucide-download"
-              >
-                Install MCP Server
-              </UButton>
-            </template>
-          </ClientOnly>
-          <div class="text-sm text-zinc-600 dark:text-zinc-400 space-y-1">
+          <div class="relative z-40 shrink-0 pb-2">
+            <ClientOnly>
+              <mcp-install-button
+                :server="SERVER_JSON_URL"
+                label="Install MCP Server"
+                color="#059669"
+                :theme="buttonTheme"
+              />
+              <template #fallback>
+                <UButton
+                  :to="installChooserUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  color="primary"
+                  icon="i-lucide-download"
+                >
+                  Install MCP Server
+                </UButton>
+              </template>
+            </ClientOnly>
+          </div>
+          <div class="text-sm text-zinc-600 dark:text-zinc-400 space-y-1 min-w-0">
             <p>
               Elegí tu cliente en el menú, o abrí el
               <a
@@ -226,7 +231,7 @@ const tools = [
           Desktop / Claude Code desde el mismo botón.
         </p>
       </div>
-    </UCard>
+    </section>
 
     <UCard>
       <template #header>
