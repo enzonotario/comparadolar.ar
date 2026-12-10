@@ -68,11 +68,13 @@ npx comparadolar terminal usdt
 npx comparadolar live dolar
 ```
 
-Requiere Node.js ≥ 24 (ya no hace falta Bun). Hecho con [tui](https://tui-sdk.dev).
+Requiere Node.js ≥ 24; con Node más viejo usa [Bun](https://bun.sh) si está en el PATH. Hecho con [tui](https://tui-sdk.dev).
 
 Columnas al punto de vista del usuario (como la web): `Compras a` (ask) · `Vendes a` (bid) · Spread · Spread%.
 
-Teclas: `←/→` o `1`–`5` moneda · `↑/↓`/`PgUp`/`PgDn` scroll · `Tab`/`c`/`v` orden compras/vendés · `h` solo 24/7 (USD) · `s`/`n` spread/nombre · `r` refresh · `q` salir.
+Teclas: `←/→` o `1`–`5` moneda · `↑/↓`/`PgUp`/`PgDn`/rueda scroll · `Tab`/`c`/`v` orden compras/vendés · `h` solo 24/7 (USD) · `s`/`n` spread/nombre · `r` refresh · `q` salir.
+
+Mouse: clic en las monedas, en “Solo 24/7”, en las tarjetas o en las cabeceras (`Proveedor`, `Compras a`, `Vendes a`, `Spread`) para ordenar. Para seleccionar texto, Shift+arrastrar.
 
 En USD respeta horario bancario (badge `fuera` / `24/7`). Fuera de mercado el switch “Solo 24/7” se enciende solo, como en la web.
 

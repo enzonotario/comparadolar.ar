@@ -70,6 +70,10 @@ function style(fg: Hex, bg: Hex = COLORS.bg): StyleInput {
   return { fg, bg }
 }
 
+type Hit = { x: number; y: number; columns: number; rows: number; action: () => void }
+
+const WHEEL_ROWS = 3
+
 export type TuiDeps = {
   fetchQuotes?: (currency: Currency) => Promise<Quote[]>
   fetchHolidayDates?: () => Promise<string[]>
@@ -132,6 +136,8 @@ export function createTui(options: TuiOptions) {
   let scroll = 0
   let loadSeq = 0
   const timers: ReturnType<typeof setInterval>[] = []
+  /** Clickable cells drawn in the last frame. */
+  let hits: Hit[] = []
 
   async function load(silent = false) {
     const seq = ++loadSeq
@@ -191,7 +197,39 @@ export function createTui(options: TuiOptions) {
     for (const id of timers.splice(0)) clearInterval(id)
   }
 
+  function sortBy(next: SortKey) {
+    sort = next
+  }
+
+  function toggle24x7() {
+    if (currency !== 'usd') return
+    pinned24x7 = true
+    only24x7 = !only24x7
+    scroll = 0
+  }
+
+  function mouse(key: Key): boolean {
+    const m = key.mouse
+    if (!m) return false
+    if (m.action === 'scroll-up') {
+      scroll -= WHEEL_ROWS
+      return true
+    }
+    if (m.action === 'scroll-down') {
+      scroll += WHEEL_ROWS
+      return true
+    }
+    if (m.action !== 'press' || m.button !== 'left') return false
+    const hit = hits.find(
+      (h) => m.x >= h.x && m.x < h.x + h.columns && m.y >= h.y && m.y < h.y + h.rows,
+    )
+    if (!hit) return false
+    hit.action()
+    return true
+  }
+
   function keys(key: Key): boolean {
+    if (key.name === 'mouse') return mouse(key)
     if (key.ctrl || key.alt) return false
     const name = key.name === 'char' ? key.text.toLowerCase() : key.name
 
@@ -207,10 +245,7 @@ export function createTui(options: TuiOptions) {
         sort = sort === 'buy' ? 'sell' : 'buy'
         return true
       case 'h':
-        if (currency !== 'usd') return true
-        pinned24x7 = true
-        only24x7 = !only24x7
-        scroll = 0
+        toggle24x7()
         return true
       case 'c':
         sort = 'buy'
@@ -282,7 +317,12 @@ export function createTui(options: TuiOptions) {
     text(frame, body.x, body.y + 1, houseNames(houses), style(COLORS.muted), body)
   }
 
+  function hit(rect: Frame['rect'], action: () => void) {
+    if (rect.columns > 0 && rect.rows > 0) hits.push({ ...rect, action })
+  }
+
   function view(frame: Frame) {
+    hits = []
     paint(frame, frame.rect, style(COLORS.text))
 
     const filtered = filterQuotes(rows, { currency, only24x7 })
@@ -306,9 +346,17 @@ export function createTui(options: TuiOptions) {
     const [table, footer] = parts.slice(-2)
 
     // Header
-    const currencyTabs = CURRENCIES.map((c, i) =>
+    const tabLabels = CURRENCIES.map((c, i) =>
       c === currency ? `[${i + 1}:${c.toUpperCase()}]` : ` ${i + 1}:${c.toUpperCase()} `,
-    ).join(' ')
+    )
+    const currencyTabs = tabLabels.join(' ')
+    let tabX = header.x
+    tabLabels.forEach((label, i) => {
+      hit({ x: tabX, y: header.y + 2, columns: label.length, rows: 1 }, () =>
+        setCurrency(CURRENCIES[i]!),
+      )
+      tabX += label.length + 1
+    })
     const filterActive = currency === 'usd' && only24x7
     const switchLabel =
       currency === 'usd' ? (only24x7 ? '[●] Solo 24/7  (h)' : '[○] Solo 24/7  (h)') : '24/7 n/a'
@@ -322,6 +370,9 @@ export function createTui(options: TuiOptions) {
       header,
     )
     text(frame, header.x, header.y + 2, currencyTabs, style(COLORS.muted), header)
+    if (currency === 'usd') {
+      hit({ x: header.x, y: header.y + 3, columns: switchLabel.length, rows: 1 }, toggle24x7)
+    }
     text(
       frame,
       header.x,
@@ -333,6 +384,9 @@ export function createTui(options: TuiOptions) {
 
     // Stat cards
     const [buyCard, sellCard, spreadCard] = split(cards, 'columns', [-1, -1, -1], 1)
+    hit(buyCard!, () => sortBy('buy'))
+    hit(sellCard!, () => sortBy('sell'))
+    hit(spreadCard!, () => sortBy('spread'))
     drawCard(
       frame,
       buyCard!,
@@ -371,6 +425,15 @@ export function createTui(options: TuiOptions) {
     })
     const body = inset(boxInner, [0, 1])
     if (body.rows > 0) {
+      const headerHits: [number, number, SortKey][] = [
+        [3, 20, 'name'],
+        [23, 12, 'buy'],
+        [35, 12, 'sell'],
+        [47, 19, 'spread'],
+      ]
+      for (const [dx, columns, key] of headerHits) {
+        hit({ x: body.x + dx, y: body.y, columns, rows: 1 }, () => sortBy(key))
+      }
       text(
         frame,
         body.x,
@@ -435,7 +498,7 @@ export function createTui(options: TuiOptions) {
       frame,
       footer!.x,
       footer!.y + 1,
-      `Actualizado: ${updated}  ·  auto-refresh 5 min  ·  ←/→ moneda  ↑/↓ scroll  Tab/c/v orden  h 24/7  s spread  n nombre  r refresh  q salir`,
+      `Actualizado: ${updated}  ·  auto-refresh 5 min  ·  ←/→ moneda  ↑/↓/rueda scroll  clic/Tab/c/v orden  h 24/7  s spread  n nombre  r refresh  q salir`,
       style(COLORS.muted),
       footer,
     )

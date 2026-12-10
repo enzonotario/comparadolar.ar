@@ -30,7 +30,7 @@ function setup(t: TestContext, initialCurrency: Currency = 'usd') {
     redraw: () => app?.frame.redraw(),
     quit: () => quitCalls++,
   })
-  app = createTestApp({ columns: 120, rows: 30, view: tui.view, keys: (key) => tui.keys(key) })
+  app = createTestApp({ columns: 120, rows: 30, view: tui.view, keys: (key) => tui.keys(key), mouse: { motion: false } })
   tui.start()
   t.after(() => tui.dispose())
   return { app, tui, fetched, quits: () => quitCalls }
@@ -75,6 +75,32 @@ test('toggles the 24/7 filter on USD', async (t) => {
   assert.match(screen, /\[●\] Solo 24\/7/)
   assert.match(screen, /1 casas/)
   assert.doesNotMatch(screen, /Banco Nación/)
+})
+
+test('clicks switch currency, sort and the 24/7 filter', async (t) => {
+  const { app, fetched } = setup(t)
+  await flush()
+  app.settle()
+
+  const vendes = app.find('Vendes a')
+  assert.ok(vendes)
+  app.click(vendes.x, vendes.y)
+  app.settle()
+  assert.match(app.screen().join('\n'), /vendes a↓/)
+
+  const toggle = app.find('Solo 24/7')
+  assert.ok(toggle)
+  app.click(toggle.x, toggle.y)
+  app.settle()
+  assert.match(app.screen().join('\n'), /\[●\] Solo 24\/7/)
+
+  const tab = app.find('3:USDT')
+  assert.ok(tab)
+  app.click(tab.x, tab.y)
+  await flush()
+  app.settle()
+  assert.match(app.screen().join('\n'), /Binance P2P/)
+  assert.deepEqual(fetched, ['usd', 'usdt'])
 })
 
 test('q quits', (t) => {

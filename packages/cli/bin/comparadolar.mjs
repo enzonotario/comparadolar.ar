@@ -20,8 +20,9 @@
  *   comparadolar openapi
  */
 
+import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const API =
@@ -63,7 +64,7 @@ Modo terminal (live, tabla, ordenar):
   comparadolar tui
   comparadolar terminal usdt
   comparadolar live dolar
-  (requiere Node.js ≥24)
+  (requiere Node.js ≥24 o Bun)
 
 MCP (Model Context Protocol, stdio):
   comparadolar mcp
@@ -83,23 +84,36 @@ Env:
   COMPARADOLAR_API_URL        base URL (default ${API})
 `
 
-/** tui (https://tui-sdk.dev) needs Node.js ≥24. */
+/** tui (https://tui-sdk.dev) needs Node.js ≥24 (or Bun). */
 const MIN_NODE_MAJOR = 24
 
 async function runTui(args) {
   const nodeMajor = Number(process.versions.node.split('.')[0])
   if (!process.versions.bun && nodeMajor < MIN_NODE_MAJOR) {
+    // Older Node: re-run this CLI under Bun when it's on PATH.
+    const bun = spawnSync('bun', [fileURLToPath(import.meta.url), 'tui', ...args], {
+      stdio: 'inherit',
+      env: process.env,
+    })
+    if (!bun.error) {
+      process.exitCode = bun.status ?? 1
+      return
+    }
     console.error(
-      `El modo terminal necesita Node.js ≥${MIN_NODE_MAJOR} (tenés ${process.versions.node}).\n` +
+      `El modo terminal necesita Node.js ≥${MIN_NODE_MAJOR} o Bun (tenés Node ${process.versions.node}).\n` +
         `Actualizá Node (https://nodejs.org) y probá de nuevo: comparadolar tui`,
     )
     process.exitCode = 1
     return
   }
   const here = dirname(fileURLToPath(import.meta.url))
-  // Published package ships dist/*.js; in the repo, Node runs src/*.ts directly.
+  // Node won't strip TS types under node_modules, so installed copies run the
+  // prebuilt dist/*.js; in the repo (or under Bun) run src/*.ts so edits apply.
+  const source = join(here, '../src/tui.ts')
   const built = join(here, '../dist/tui.js')
-  const entry = existsSync(built) ? built : join(here, '../src/tui.ts')
+  const installed = here.split(sep).includes('node_modules')
+  const entry =
+    (installed && !process.versions.bun) || !existsSync(source) ? built : source
   const { runTui: run } = await import(pathToFileURL(entry).href)
   process.exitCode = await run(args)
 }

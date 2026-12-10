@@ -15,6 +15,8 @@ export async function runTui(argv: string[]): Promise<number> {
     view: tui.view,
     keys: (key) => tui.keys(key),
     surfaces: false,
+    // Clicks and the wheel only; Shift+drag still selects text in most terminals.
+    mouse: { motion: false },
   })
   quit = () => app.stop()
   redraw = () => app.redraw()
