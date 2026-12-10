@@ -15,7 +15,7 @@
     "docs:dev": "pnpm --filter @comparadolar/docs run docs:dev",
     "pwa:version": "node scripts/write-pwa-version.mjs",
     "cli": "node packages/cli/bin/comparadolar.mjs",
-    "cli:tui": "bun packages/cli/src/tui.tsx",
+    "cli:tui": "node packages/cli/bin/comparadolar.mjs tui",
     "cli:smoke": "node packages/cli/scripts/smoke.mjs",
     "start": "bun run .output/server/index.mjs"
   },

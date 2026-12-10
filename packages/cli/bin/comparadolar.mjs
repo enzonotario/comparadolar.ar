@@ -11,7 +11,7 @@
  *   comparadolar convert 50 usdt --a ars
  *   comparadolar 100 usd
  *
- * Terminal (OpenTUI):
+ * Terminal (tui — https://tui-sdk.dev):
  *   comparadolar tui | terminal | live [usd|usdt|…]
  *
  * Otros:
@@ -20,10 +20,9 @@
  *   comparadolar openapi
  */
 
-import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const API =
   process.env.COMPARADOLAR_API_URL?.replace(/\/$/, '') ||
@@ -64,7 +63,7 @@ Modo terminal (live, tabla, ordenar):
   comparadolar tui
   comparadolar terminal usdt
   comparadolar live dolar
-  (requiere Bun ≥1.3.14 — curl -fsSL https://bun.sh/install | bash)
+  (requiere Node.js ≥24)
 
 MCP (Model Context Protocol, stdio):
   comparadolar mcp
@@ -84,69 +83,25 @@ Env:
   COMPARADOLAR_API_URL        base URL (default ${API})
 `
 
-/** OpenTUI native bindings need a recent Bun (or Node ≥26.4). */
-const MIN_BUN = [1, 3, 14]
+/** tui (https://tui-sdk.dev) needs Node.js ≥24. */
+const MIN_NODE_MAJOR = 24
 
-function parseSemver(raw) {
-  const m = String(raw || '').trim().match(/(\d+)\.(\d+)\.(\d+)/)
-  if (!m) return null
-  return [Number(m[1]), Number(m[2]), Number(m[3])]
-}
-
-function semverGte(a, b) {
-  for (let i = 0; i < 3; i++) {
-    if (a[i] > b[i]) return true
-    if (a[i] < b[i]) return false
+async function runTui(args) {
+  const nodeMajor = Number(process.versions.node.split('.')[0])
+  if (!process.versions.bun && nodeMajor < MIN_NODE_MAJOR) {
+    console.error(
+      `El modo terminal necesita Node.js ≥${MIN_NODE_MAJOR} (tenés ${process.versions.node}).\n` +
+        `Actualizá Node (https://nodejs.org) y probá de nuevo: comparadolar tui`,
+    )
+    process.exitCode = 1
+    return
   }
-  return true
-}
-
-function findBun() {
-  if (process.versions?.bun) {
-    return { path: process.execPath, version: process.versions.bun }
-  }
-  const which = spawnSync('which', ['bun'], { encoding: 'utf8' })
-  if (which.status !== 0) return null
-  const path = which.stdout.trim().split('\n')[0]
-  if (!path) return null
-  const ver = spawnSync(path, ['--version'], { encoding: 'utf8' })
-  const version = (ver.stdout || ver.stderr || '').trim()
-  return { path, version }
-}
-
-function runTui(args) {
   const here = dirname(fileURLToPath(import.meta.url))
-  const tuiPath = join(here, '../src/tui.tsx')
-  if (!existsSync(tuiPath)) {
-    throw new Error(`No encontré el TUI en ${tuiPath}`)
-  }
-  const bun = findBun()
-  const minLabel = MIN_BUN.join('.')
-  if (!bun) {
-    console.error(
-      `El modo terminal (OpenTUI) necesita Bun ≥${minLabel}.\n` +
-        `Instalá o actualizá: curl -fsSL https://bun.sh/install | bash\n` +
-        `Después: comparadolar tui`,
-    )
-    process.exitCode = 1
-    return
-  }
-  const parsed = parseSemver(bun.version)
-  if (!parsed || !semverGte(parsed, MIN_BUN)) {
-    console.error(
-      `Tu Bun es ${bun.version || 'desconocido'}; OpenTUI requiere ≥${minLabel}.\n` +
-        `Actualizá: curl -fsSL https://bun.sh/install | bash\n` +
-        `Verificá: bun --version`,
-    )
-    process.exitCode = 1
-    return
-  }
-  const result = spawnSync(bun.path, [tuiPath, ...args], {
-    stdio: 'inherit',
-    env: process.env,
-  })
-  if (result.error) throw result.error
-  process.exitCode = result.status ?? 1
+  // Published package ships dist/*.js; in the repo, Node runs src/*.ts directly.
+  const built = join(here, '../dist/tui.js')
+  const entry = existsSync(built) ? built : join(here, '../src/tui.ts')
+  const { runTui: run } = await import(pathToFileURL(entry).href)
+  process.exitCode = await run(args)
 }
 
 function parseArgs(argv) {
@@ -387,7 +342,7 @@ async function main(argv) {
   }
 
   if (['tui', 'terminal', 'live', 'ui'].includes(cmdLower)) {
-    runTui(rest)
+    await runTui(rest)
     return
   }
 
