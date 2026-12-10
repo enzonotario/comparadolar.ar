@@ -23,6 +23,8 @@ pnpm start usd
 pnpm tui usdt
 pnpm smoke
 pnpm smoke --tui
+pnpm test           # tests del TUI (createTestApp)
+pnpm build          # compila src/*.ts → dist/*.js (corre solo en prepack)
 ```
 
 ## Cotizaciones
@@ -56,7 +58,7 @@ Instalación en un clic (todos los clientes): [comparadolar.ar/mcp](https://comp
 
 Herramientas: `get_best`, `get_quotes`, `get_health`. Guía: [comparadolar.ar/mcp](https://comparadolar.ar/mcp).
 
-## Modo terminal (OpenTUI)
+## Modo terminal ([tui](https://tui-sdk.dev))
 
 Tabla live estilo web: compra/venta, ordenar, refresh cada 5 minutos.
 
@@ -66,11 +68,11 @@ npx comparadolar terminal usdt
 npx comparadolar live dolar
 ```
 
-Requiere [Bun](https://bun.sh) ≥ 1.3.14 (OpenTUI). Bun viejo (p. ej. 1.2.x) crashea: actualizá con `curl -fsSL https://bun.sh/install | bash` y verificá `bun --version`.
+Requiere Node.js ≥ 24 (ya no hace falta Bun). Hecho con [tui](https://tui-sdk.dev).
 
 Columnas al punto de vista del usuario (como la web): `Compras a` (ask) · `Vendes a` (bid) · Spread · Spread%.
 
-Teclas: `←/→` moneda · `Tab`/`c`/`v` orden compras/vendés · `h` solo 24/7 (USD) · `s`/`n` spread/nombre · `r` refresh · `q` salir.
+Teclas: `←/→` o `1`–`5` moneda · `↑/↓`/`PgUp`/`PgDn` scroll · `Tab`/`c`/`v` orden compras/vendés · `h` solo 24/7 (USD) · `s`/`n` spread/nombre · `r` refresh · `q` salir.
 
 En USD respeta horario bancario (badge `fuera` / `24/7`). Fuera de mercado el switch “Solo 24/7” se enciende solo, como en la web.
 
