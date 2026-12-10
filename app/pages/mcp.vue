@@ -16,7 +16,7 @@ const installConfig = {
     "Argentine USD and crypto quotes across banks, wallets and exchanges.",
   package: {
     command: "npx",
-    args: ["-y", "comparadolar@1.2.0", "mcp"],
+    args: ["-y", "comparadolar@1.3.0", "mcp"],
   },
 };
 
@@ -163,7 +163,7 @@ const tools = [
               Manifesto:
               <a class="underline" :href="SERVER_JSON_URL">/mcp/server.json</a>
               · comando:
-              <code class="text-xs">npx -y comparadolar@1.2.0 mcp</code>
+              <code class="text-xs">npx -y comparadolar@1.3.0 mcp</code>
             </p>
           </div>
         </div>

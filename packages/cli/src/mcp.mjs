@@ -111,7 +111,7 @@ function summarizeBest(rows) {
 
 const server = new McpServer({
   name: 'comparadolar',
-  version: '1.2.0',
+  version: '1.3.0',
 })
 
 server.tool(
