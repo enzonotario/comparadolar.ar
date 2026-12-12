@@ -238,6 +238,10 @@ export default defineNuxtConfig({
   },
 
   gtag: {
+    // Dev builds get the module's no-op mocks (`useGtag().initialize/gtag`), so the deferred
+    // init plugin and every tracking call stay harmless locally. Preview deploys are
+    // production builds: the analytics generator filters them out by hostname.
+    enabled: process.env.NODE_ENV === "production",
     id: "G-YY8KZ56EWT",
     initMode: "manual",
     loadingStrategy: "defer",
