@@ -1,0 +1,202 @@
+[
+  {
+    "section": "dolar",
+    "label": "Dólar",
+    "total_clicks": 6391,
+    "provider_count": 34,
+    "categories": [
+      {
+        "category": "Dólar",
+        "total_clicks": 6391
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "Cocos Bank",
+        "clicks": 1361
+      },
+      {
+        "provider": "Balanz",
+        "clicks": 914
+      },
+      {
+        "provider": "Global 66",
+        "clicks": 621
+      },
+      {
+        "provider": "Reba",
+        "clicks": 520
+      },
+      {
+        "provider": "Takenos",
+        "clicks": 428
+      }
+    ]
+  },
+  {
+    "section": "paginas-amigas",
+    "label": "Páginas amigas",
+    "total_clicks": 1849,
+    "provider_count": 10,
+    "categories": [
+      {
+        "category": "Página Amiga",
+        "total_clicks": 1849
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "betece.app",
+        "clicks": 728
+      },
+      {
+        "provider": "comparatasas.ar",
+        "clicks": 544
+      },
+      {
+        "provider": "comparapix.ar",
+        "clicks": 108
+      },
+      {
+        "provider": "argentinadatos.com",
+        "clicks": 88
+      },
+      {
+        "provider": "dolarito.ar",
+        "clicks": 86
+      }
+    ]
+  },
+  {
+    "section": "cripto",
+    "label": "Cripto y stablecoins",
+    "total_clicks": 1291,
+    "provider_count": 22,
+    "categories": [
+      {
+        "category": "USDT",
+        "total_clicks": 748
+      },
+      {
+        "category": "USDC",
+        "total_clicks": 373
+      },
+      {
+        "category": "Bitcoin",
+        "total_clicks": 126
+      },
+      {
+        "category": "Ethereum",
+        "total_clicks": 44
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "Plus Crypto",
+        "clicks": 675
+      },
+      {
+        "provider": "Satoshi Tango",
+        "clicks": 148
+      },
+      {
+        "provider": "ARQ",
+        "clicks": 75
+      },
+      {
+        "provider": "Cocos",
+        "clicks": 74
+      },
+      {
+        "provider": "P2P.me",
+        "clicks": 53
+      }
+    ]
+  },
+  {
+    "section": "sponsors",
+    "label": "Sponsors y recursos externos",
+    "total_clicks": 999,
+    "provider_count": 5,
+    "categories": [
+      {
+        "category": "Sponsors y recursos externos",
+        "total_clicks": 999
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "ARQ",
+        "clicks": 892
+      },
+      {
+        "provider": "GitHub",
+        "clicks": 48
+      },
+      {
+        "provider": "Cafecito",
+        "clicks": 45
+      },
+      {
+        "provider": "X (Twitter)",
+        "clicks": 13
+      },
+      {
+        "provider": "npm",
+        "clicks": 1
+      }
+    ]
+  },
+  {
+    "section": "remesas",
+    "label": "Remesas",
+    "total_clicks": 70,
+    "provider_count": 10,
+    "categories": [
+      {
+        "category": "Remesas",
+        "total_clicks": 70
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "ARQ",
+        "clicks": 16
+      },
+      {
+        "provider": "Global 66",
+        "clicks": 14
+      },
+      {
+        "provider": "Cocos",
+        "clicks": 14
+      },
+      {
+        "provider": "Takenos",
+        "clicks": 8
+      },
+      {
+        "provider": "Wallbit",
+        "clicks": 5
+      }
+    ]
+  },
+  {
+    "section": "otros-enlaces",
+    "label": "Otros enlaces",
+    "total_clicks": 4,
+    "provider_count": 1,
+    "categories": [
+      {
+        "category": "Otros enlaces",
+        "total_clicks": 4
+      }
+    ],
+    "top_providers": [
+      {
+        "provider": "Install.apicommons.org",
+        "clicks": 4
+      }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "legacy": [
+    {
+      "event_name": "click",
+      "has_category": "sin_categoria",
+      "total_clicks": 10098,
+      "unique_providers": 60,
+      "days_tracked": 120
+    }
+  ],
+  "new_events": [
+    {
+      "event_name": "provider_click",
+      "has_category": "sin_categoria",
+      "total_clicks": 7712,
+      "unique_providers": 44,
+      "days_tracked": 120
+    },
+    {
+      "event_name": "sponsor_click",
+      "has_category": "sin_categoria",
+      "total_clicks": 885,
+      "unique_providers": 1,
+      "days_tracked": 113
+    }
+  ],
+  "summary": {
+    "total_legacy": 10098,
+    "total_new": 8597,
+    "total_events": 18695,
+    "deduplicated_total": 10604,
+    "with_category": 0,
+    "without_category": 18695
+  }
+}

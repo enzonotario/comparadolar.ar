@@ -1,0 +1,91 @@
+{
+  "windows": [
+    {
+      "key": "7d",
+      "label": "Últimos 7 días",
+      "start_date": "20261205",
+      "end_date": "20261211",
+      "active_users": 7518,
+      "new_users": 3815,
+      "sessions": 30237,
+      "page_views": 63085,
+      "engaged_sessions": 15138,
+      "avg_session_duration": 289.9,
+      "engagement_rate": 0.501,
+      "pages_per_session": 2.09,
+      "previous": {
+        "key": "7d",
+        "label": "Últimos 7 días",
+        "start_date": "20261128",
+        "end_date": "20261204",
+        "active_users": 9164,
+        "new_users": 4905,
+        "sessions": 41601,
+        "page_views": 91199,
+        "engaged_sessions": 20958,
+        "avg_session_duration": 375.2,
+        "engagement_rate": 0.504,
+        "pages_per_session": 2.19
+      }
+    },
+    {
+      "key": "30d",
+      "label": "Últimos 30 días",
+      "start_date": "20261112",
+      "end_date": "20261211",
+      "active_users": 24665,
+      "new_users": 19509,
+      "sessions": 155368,
+      "page_views": 317915,
+      "engaged_sessions": 75114,
+      "avg_session_duration": 345,
+      "engagement_rate": 0.483,
+      "pages_per_session": 2.05,
+      "previous": {
+        "key": "30d",
+        "label": "Últimos 30 días",
+        "start_date": "20261013",
+        "end_date": "20261111",
+        "active_users": 16145,
+        "new_users": 12207,
+        "sessions": 81582,
+        "page_views": 149751,
+        "engaged_sessions": 38005,
+        "avg_session_duration": 286.7,
+        "engagement_rate": 0.466,
+        "pages_per_session": 1.84
+      }
+    },
+    {
+      "key": "90d",
+      "label": "Últimos 90 días",
+      "start_date": "20260913",
+      "end_date": "20261211",
+      "active_users": 46041,
+      "new_users": 42204,
+      "sessions": 301362,
+      "page_views": 596411,
+      "engaged_sessions": 145468,
+      "avg_session_duration": 319.8,
+      "engagement_rate": 0.483,
+      "pages_per_session": 1.98,
+      "previous": null
+    },
+    {
+      "key": "all",
+      "label": "Desde el inicio",
+      "start_date": "20260814",
+      "end_date": "20261211",
+      "active_users": 56024,
+      "new_users": 56893,
+      "sessions": 370888,
+      "page_views": 725731,
+      "engaged_sessions": 176606,
+      "avg_session_duration": 310.6,
+      "engagement_rate": 0.476,
+      "pages_per_session": 1.96,
+      "previous": null
+    }
+  ],
+  "generated_at": "2026-12-12T20:11:07.789Z"
+}

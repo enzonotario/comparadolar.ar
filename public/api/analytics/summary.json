@@ -1,0 +1,51 @@
+{
+  "total_records": 5293,
+  "total_clicks": 10604,
+  "total_events": 18695,
+  "unique_providers": 60,
+  "days_tracked": 120,
+  "first_date": "20260814",
+  "last_date": "20261211",
+  "by_event_type": [
+    {
+      "event_type": "click",
+      "total_clicks": 10098
+    },
+    {
+      "event_type": "provider_click",
+      "total_clicks": 7712
+    },
+    {
+      "event_type": "sponsor_click",
+      "total_clicks": 885
+    }
+  ],
+  "top_providers": [
+    {
+      "provider": "Cocos Bank",
+      "total_clicks": 1361,
+      "days_active": 77
+    },
+    {
+      "provider": "ARQ",
+      "total_clicks": 987,
+      "days_active": 115
+    },
+    {
+      "provider": "Balanz",
+      "total_clicks": 915,
+      "days_active": 69
+    },
+    {
+      "provider": "Plus Crypto",
+      "total_clicks": 734,
+      "days_active": 89
+    },
+    {
+      "provider": "betece.app",
+      "total_clicks": 728,
+      "days_active": 46
+    }
+  ],
+  "generated_at": "2026-12-12T20:11:07.236Z"
+}

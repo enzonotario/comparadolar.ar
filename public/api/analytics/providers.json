@@ -1,0 +1,629 @@
+{
+  "providers": [
+    {
+      "name": "Airtm",
+      "urls": [
+        "https://www.airtm.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Remesas"
+      ],
+      "slug": "airtm",
+      "logo": "https://api.argentinadatos.com/static/logos/airtm.svg"
+    },
+    {
+      "name": "ARQ",
+      "urls": [
+        "https://arqfinance.com/",
+        "https://arqfinance.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "USDC",
+        "Remesas"
+      ],
+      "slug": "arq",
+      "logo": "https://api.argentinadatos.com/static/logos/arq.png"
+    },
+    {
+      "name": "Astropay",
+      "urls": [
+        "https://www.astropay.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar",
+        "USDT",
+        "Remesas"
+      ],
+      "slug": "astropay",
+      "logo": "https://api.argentinadatos.com/static/logos/astropay.png"
+    },
+    {
+      "name": "Balanz",
+      "urls": [
+        "https://dolarbalanz.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "balanz",
+      "logo": "https://api.argentinadatos.com/static/logos/balanz.png"
+    },
+    {
+      "name": "Banco Bica",
+      "urls": [
+        "https://www.bancobica.com.ar/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "banco-bica",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-bica.svg"
+    },
+    {
+      "name": "Banco Ciudad",
+      "urls": [
+        "https://bancociudad.com.ar/institucional/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "banco-ciudad",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-ciudad.png"
+    },
+    {
+      "name": "Banco Columbia",
+      "urls": [
+        "https://secure.bancocolumbia.com.ar/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "banco-columbia",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-columbia.svg"
+    },
+    {
+      "name": "Banco del Sol",
+      "urls": [
+        "https://www.bancodelsol.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "banco-del-sol",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-del-sol.svg"
+    },
+    {
+      "name": "Banco Hipotecario",
+      "urls": [
+        "https://www.hipotecario.com.ar/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "banco-hipotecario",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-hipotecario.png"
+    },
+    {
+      "name": "Banco Masventas",
+      "urls": [
+        "https://www.bancomasventas.com.ar/cotizaciones?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "banco-masventas",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-masventas.jpeg"
+    },
+    {
+      "name": "Banco Nación",
+      "urls": [
+        "https://bna.com.ar/Personas?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "banco-nacion",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-nacion.png"
+    },
+    {
+      "name": "Banco Provincia",
+      "urls": [
+        "https://www.bancoprovincia.com.ar/home/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "banco-provincia",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-provincia.png"
+    },
+    {
+      "name": "Banco Santa Cruz",
+      "urls": [
+        "https://www.bancosantacruz.com/atencion-al-usuario-de-servicios-financieros?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "banco-santa-cruz",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-santa-cruz.png"
+    },
+    {
+      "name": "Banco Supervielle",
+      "urls": [
+        "https://www.supervielle.com.ar/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "banco-supervielle",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-supervielle.png"
+    },
+    {
+      "name": "Bancor",
+      "urls": [
+        "https://www.bancor.com.ar/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "bancor",
+      "logo": "https://api.argentinadatos.com/static/logos/bancor.svg"
+    },
+    {
+      "name": "Belo",
+      "urls": [
+        "https://www.belo.app/en?ref=comparadolar",
+        "https://simple.belo.app/app/referral?referralCode=FERMINR1&useMarket=true&ref=comparadolar"
+      ],
+      "categories": [
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum",
+        "Remesas"
+      ],
+      "slug": "belo",
+      "logo": "https://api.argentinadatos.com/static/logos/belo.png"
+    },
+    {
+      "name": "Berry",
+      "urls": [
+        "https://berryinvesting.com/"
+      ],
+      "categories": [
+        "USDC"
+      ],
+      "slug": "berry",
+      "logo": "https://api.argentinadatos.com/static/logos/berry.png"
+    },
+    {
+      "name": "Binance",
+      "urls": [
+        "https://www.binance.com/en?ref=comparadolar"
+      ],
+      "categories": [
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum"
+      ],
+      "slug": "binance",
+      "logo": "https://api.argentinadatos.com/static/logos/binance.png"
+    },
+    {
+      "name": "Brubank",
+      "urls": [
+        "https://www.brubank.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "brubank-ultra",
+      "logo": "https://api.argentinadatos.com/static/logos/brubank.png"
+    },
+    {
+      "name": "Caipi",
+      "urls": [
+        "https://caipi.app/?ref=comparadolar"
+      ],
+      "categories": [
+        "USDT"
+      ],
+      "slug": "caipi",
+      "logo": "https://api.argentinadatos.com/static/logos/caipi.png"
+    },
+    {
+      "name": "Cocos",
+      "urls": [
+        "https://cocos.capital/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar",
+        "Remesas"
+      ],
+      "slug": "cocos",
+      "logo": "https://api.argentinadatos.com/static/logos/cocos.png"
+    },
+    {
+      "name": "Cocos Bank",
+      "urls": [
+        "https://www.voii.com.ar/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "cocos-bank",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-voii.jpg"
+    },
+    {
+      "name": "Cocos Crypto",
+      "urls": [
+        "https://cocos.capital/?ref=comparadolar"
+      ],
+      "categories": [
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum"
+      ],
+      "slug": "cocoscrypto",
+      "logo": "https://api.argentinadatos.com/static/logos/cocos-crypto.png"
+    },
+    {
+      "name": "Decrypto",
+      "urls": [
+        "https://www.decrypto.la/?ref=comparadolar"
+      ],
+      "categories": [
+        "USDT",
+        "Bitcoin"
+      ],
+      "slug": "decrypto",
+      "logo": "https://api.argentinadatos.com/static/logos/decrypto.png"
+    },
+    {
+      "name": "Eluter",
+      "urls": [
+        "https://www.eluter.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar",
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum"
+      ],
+      "slug": "eluter",
+      "logo": "https://www.eluter.com/brand/elutericon.svg"
+    },
+    {
+      "name": "Fiwind",
+      "urls": [
+        "https://www.fiwind.io/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar",
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum"
+      ],
+      "slug": "fiwind-cripto",
+      "logo": "https://api.argentinadatos.com/static/logos/fiwind.png"
+    },
+    {
+      "name": "Global 66",
+      "urls": [
+        "https://share.global66.com/COMPARADOLAR",
+        "https://share.global66.com/COMPARADOLAR?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar",
+        "Remesas"
+      ],
+      "slug": "global66",
+      "logo": "https://api.argentinadatos.com/static/logos/global66.svg"
+    },
+    {
+      "name": "GrabrFi",
+      "urls": [
+        "https://grabrfi.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar",
+        "Remesas"
+      ],
+      "slug": "grabrfi",
+      "logo": "https://api.argentinadatos.com/static/logos/grabr.svg"
+    },
+    {
+      "name": "ICBC",
+      "urls": [
+        "https://www.icbc.com.ar/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "icbc",
+      "logo": "https://api.argentinadatos.com/static/logos/banco-icbc.png"
+    },
+    {
+      "name": "LB",
+      "urls": [
+        "https://lbfinanzas.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "letsbit",
+      "logo": "https://api.argentinadatos.com/static/logos/letsbit.png"
+    },
+    {
+      "name": "LB Finanzas",
+      "urls": [
+        "https://lbfinanzas.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum",
+        "Remesas"
+      ],
+      "slug": "letsbit",
+      "logo": "https://api.argentinadatos.com/static/logos/letsbit.png"
+    },
+    {
+      "name": "Lemon",
+      "urls": [
+        "https://lemon.me/en/?ref=comparadolar",
+        "https://lemon.me/?ref=comparadolar"
+      ],
+      "categories": [
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum",
+        "Remesas"
+      ],
+      "slug": "lemoncash",
+      "logo": "https://api.argentinadatos.com/static/logos/lemon.png"
+    },
+    {
+      "name": "Nexo",
+      "urls": [
+        "https://nexo.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar",
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum"
+      ],
+      "slug": "nexo",
+      "logo": "https://api.argentinadatos.com/static/logos/nexo.png"
+    },
+    {
+      "name": "P2P.me",
+      "urls": [
+        "https://app.p2p.me/?ref=comparadolar.ar"
+      ],
+      "categories": [
+        "USDC"
+      ],
+      "slug": "p2pme",
+      "logo": "https://api.argentinadatos.com/static/logos/p2pme.svg"
+    },
+    {
+      "name": "Payoneer",
+      "urls": [
+        "https://www.payoneer.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Remesas"
+      ],
+      "slug": "payoneer",
+      "logo": "https://api.argentinadatos.com/static/logos/payoneer.svg"
+    },
+    {
+      "name": "Peanut",
+      "urls": [
+        "https://peanut.me/?ref=comparadolar"
+      ],
+      "categories": [
+        "USDC",
+        "Remesas"
+      ],
+      "slug": "peanut",
+      "logo": "https://api.argentinadatos.com/static/logos/peanut.svg"
+    },
+    {
+      "name": "Plus",
+      "urls": [
+        "https://plus.com.ar/home?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "plus",
+      "logo": "https://api.argentinadatos.com/static/logos/plus.png"
+    },
+    {
+      "name": "Plus Crypto",
+      "urls": [
+        "https://pluscrypto.com.ar/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar",
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum"
+      ],
+      "slug": "plus-crypto",
+      "logo": "https://api.argentinadatos.com/static/logos/plus-crypto.png"
+    },
+    {
+      "name": "Plus Inversiones",
+      "urls": [
+        "https://plus.com.ar/inversiones/home?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "plus-inversiones",
+      "logo": "https://api.argentinadatos.com/static/logos/plus-inversiones.png"
+    },
+    {
+      "name": "Reba",
+      "urls": [
+        "https://www.reba.com.ar/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "reba",
+      "logo": "https://api.argentinadatos.com/static/logos/reba.png"
+    },
+    {
+      "name": "Ripio",
+      "urls": [
+        "https://auth.ripio.com/?ref=comparadolar#/register/"
+      ],
+      "categories": [
+        "Dólar",
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum",
+        "Remesas"
+      ],
+      "slug": "ripio",
+      "logo": "https://api.argentinadatos.com/static/logos/ripio.png"
+    },
+    {
+      "name": "Saldoar",
+      "urls": [
+        "https://saldoar.com/"
+      ],
+      "categories": [
+        "USDC",
+        "USDT",
+        "Bitcoin"
+      ],
+      "slug": "saldoar",
+      "logo": "https://api.argentinadatos.com/static/logos/saldoar.png"
+    },
+    {
+      "name": "Satoshi Tango",
+      "urls": [
+        "https://www.satoshitango.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum"
+      ],
+      "slug": "satoshitango",
+      "logo": "https://api.argentinadatos.com/static/logos/satoshi-tango.png"
+    },
+    {
+      "name": "Takenos",
+      "urls": [
+        "https://takenos.com/?ref=comparadolar",
+        "https://www.takenos.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar",
+        "USDT",
+        "Remesas"
+      ],
+      "slug": "takenos",
+      "logo": "https://api.argentinadatos.com/static/logos/takenos.svg"
+    },
+    {
+      "name": "Tienda Crypto",
+      "urls": [
+        "https://tiendacrypto.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "USDC",
+        "USDT",
+        "Bitcoin",
+        "Ethereum"
+      ],
+      "slug": "tiendacrypto",
+      "logo": "https://api.argentinadatos.com/static/logos/tiendacrypto.png"
+    },
+    {
+      "name": "Tienda Dólar",
+      "urls": [
+        "https://tiendadolar.com.ar/?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "tiendadolar",
+      "logo": "https://api.argentinadatos.com/static/logos/tiendadolar.png"
+    },
+    {
+      "name": "Ualá",
+      "urls": [
+        "https://www.uala.com.ar/inversiones/comprar-vender-dolares?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "uala",
+      "logo": "https://api.argentinadatos.com/static/logos/uala.png"
+    },
+    {
+      "name": "Vesseo",
+      "urls": [
+        "https://vesseoapp.com/"
+      ],
+      "categories": [
+        "USDC"
+      ],
+      "slug": "vesseo",
+      "logo": "https://api.argentinadatos.com/static/logos/vesseo.svg"
+    },
+    {
+      "name": "Wallbit",
+      "urls": [
+        "https://www.wallbit.io/en?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar",
+        "Remesas"
+      ],
+      "slug": "wallbit",
+      "logo": "https://api.argentinadatos.com/static/logos/wallbit.png"
+    },
+    {
+      "name": "Wallbit Pro",
+      "urls": [
+        "https://www.wallbit.io/en?ref=comparadolar"
+      ],
+      "categories": [
+        "Dólar"
+      ],
+      "slug": "wallbit-pro",
+      "logo": "https://api.argentinadatos.com/static/logos/wallbit.png"
+    },
+    {
+      "name": "Wise",
+      "urls": [
+        "https://wise.com/?ref=comparadolar"
+      ],
+      "categories": [
+        "Remesas"
+      ],
+      "slug": "wise",
+      "logo": "https://api.argentinadatos.com/static/logos/wise.svg"
+    }
+  ],
+  "generated_at": "2026-12-12T20:11:07.290Z"
+}
