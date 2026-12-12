@@ -93,10 +93,13 @@ const socialLinks = [
 
 const opinaCsatId = String(useRuntimeConfig().public.opinaCsatSurveyId || '').trim() || undefined
 
-function openOpinaFeedback() {
-  const w = window as Window & { Opina?: { show: (id?: string) => void } }
+function openOpinaFeedback(ev?: MouseEvent) {
+  const w = window as Window & {
+    Opina?: { show: (id?: string, opts?: { anchor?: Element | Event | string | null }) => void }
+  }
+  const opts = ev ? { anchor: ev as Event } : undefined
   if (w.Opina?.show) {
-    w.Opina.show(opinaCsatId)
+    w.Opina.show(opinaCsatId, opts)
     return
   }
   // Widget still loading (deferred script) — retry briefly.
@@ -105,7 +108,7 @@ function openOpinaFeedback() {
     tries += 1
     if (w.Opina?.show) {
       window.clearInterval(timer)
-      w.Opina.show(opinaCsatId)
+      w.Opina.show(opinaCsatId, opts)
     }
     else if (tries >= 20) {
       window.clearInterval(timer)
