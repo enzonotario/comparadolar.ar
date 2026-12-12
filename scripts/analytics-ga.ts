@@ -137,6 +137,17 @@ export async function runReportRows(
   return rows;
 }
 
+/**
+ * GA rejected a dimension: custom dimensions (`customEvent:…`) are only valid once registered
+ * in the property.
+ */
+export function isInvalidDimensionError(error: unknown): boolean {
+  // gRPC INVALID_ARGUMENT (code 3) sometimes arrives with an empty message.
+  if ((error as { code?: number } | null)?.code === 3) return true;
+  const message = error instanceof Error ? error.message : String(error);
+  return /customEvent|not a valid dimension|Did you mean/i.test(message);
+}
+
 /** GA reports `(not set)` for missing dimension values. */
 export function dimensionValue(row: ReportRow, index: number): string {
   const value = row.dimensionValues?.[index]?.value ?? "";

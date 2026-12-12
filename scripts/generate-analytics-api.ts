@@ -36,11 +36,13 @@ import {
   createAnalyticsClient,
   dimensionValue,
   gaProperty,
+  isInvalidDimensionError,
   metricNumber,
   runReportRows,
   type ReportClient,
   type ReportRequest,
 } from "./analytics-ga";
+import type { DateWindow } from "./traffic-report";
 import {
   catalogEntriesFromPublished,
   createProviderDirectory,
@@ -49,12 +51,19 @@ import {
   type ProviderDirectory,
 } from "./analytics-providers";
 import {
+  createDimensionProbe,
+  fetchInteractionWindow,
+} from "./analytics-interactions";
+import {
+  buildHours,
+  buildLandingPages,
   buildSections,
   buildTopPages,
   fetchBreakdown,
   fetchDailyTraffic,
   fetchMonthlyTraffic,
   fetchPages,
+  fetchRegions,
   fetchTrafficWindows,
   GA4_EARLIEST_DATE,
   previousTrafficWindows,
@@ -82,13 +91,6 @@ async function readPublished(filename: string): Promise<unknown> {
 }
 
 const OUTBOUND_EVENTS = ["click", "provider_click", "sponsor_click"];
-
-function isInvalidDimensionError(error: unknown): boolean {
-  // gRPC INVALID_ARGUMENT (code 3) sometimes arrives with an empty message.
-  if ((error as { code?: number } | null)?.code === 3) return true;
-  const message = error instanceof Error ? error.message : String(error);
-  return /customEvent|not a valid dimension|Did you mean/i.test(message);
-}
 
 /**
  * Outbound-click events since the property's first day. `customEvent:section` and
@@ -230,6 +232,11 @@ async function generateTraffic(
   const pages = [];
   const devices = [];
   const channels = [];
+  const geo = [];
+  const newReturning = [];
+  const landingPages = [];
+  const hours = [];
+  const os = [];
   for (const window of windows) {
     const pageRows = await fetchPages(client, property, window);
     sections.push({ window, payload: { sections: buildSections(pageRows) } });
@@ -251,11 +258,99 @@ async function generateTraffic(
         ),
       },
     });
+    geo.push({
+      window,
+      payload: {
+        countries: await fetchBreakdown(
+          client,
+          property,
+          "countryId",
+          window,
+          30,
+        ),
+        regions: await fetchRegions(client, property, window, 30),
+      },
+    });
+    newReturning.push({
+      window,
+      payload: {
+        rows: await fetchBreakdown(client, property, "newVsReturning", window),
+      },
+    });
+    landingPages.push({
+      window,
+      payload: {
+        pages: buildLandingPages(
+          await fetchBreakdown(client, property, "landingPage", window, 100),
+          20,
+        ),
+      },
+    });
+    hours.push({
+      window,
+      payload: {
+        hours: buildHours(
+          await fetchBreakdown(client, property, "hour", window, 24),
+        ),
+      },
+    });
+    os.push({
+      window,
+      payload: {
+        rows: await fetchBreakdown(
+          client,
+          property,
+          "operatingSystem",
+          window,
+          20,
+        ),
+      },
+    });
   }
   await writeJson("traffic-sections.json", windowedPayload(sections));
   await writeJson("traffic-pages.json", windowedPayload(pages));
   await writeJson("traffic-devices.json", windowedPayload(devices));
   await writeJson("traffic-channels.json", windowedPayload(channels));
+  await writeJson("traffic-geo.json", windowedPayload(geo));
+  await writeJson("traffic-new-returning.json", windowedPayload(newReturning));
+  await writeJson("traffic-landing-pages.json", windowedPayload(landingPages));
+  await writeJson("traffic-hours.json", windowedPayload(hours));
+  await writeJson("traffic-os.json", windowedPayload(os));
+
+  await generateInteractions(client, property, windows);
+}
+
+/**
+ * `interactions.json`: per-window counts of the interaction events, with breakdowns by
+ * parameter once the parameters are registered as custom dimensions.
+ */
+async function generateInteractions(
+  client: ReportClient,
+  property: string,
+  windows: DateWindow[],
+) {
+  const probe = createDimensionProbe();
+  const entries = [];
+  for (const window of windows) {
+    entries.push({
+      window,
+      payload: await fetchInteractionWindow(client, property, window, probe),
+    });
+  }
+  const dimensions = probe.status();
+  const missing = Object.entries(dimensions)
+    .filter(([, registered]) => !registered)
+    .map(([param]) => param);
+  if (missing.length) {
+    console.warn(
+      `Interaction parameters not registered as GA4 custom dimensions: ${missing.join(", ")}; publishing counts only.`,
+    );
+  }
+  await writeJson("interactions.json", {
+    ...windowedPayload(entries),
+    dimensions,
+    generated_at: new Date().toISOString(),
+  });
 }
 
 async function main() {
