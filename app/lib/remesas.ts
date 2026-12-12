@@ -87,7 +87,7 @@ export const REMESA_QUOTE_MAP: Record<string, RemesaQuoteMapping> = {
   peanut: { asset: "usdc", slug: "peanut" },
 };
 
-const REMESA_INSTITUTIONS: Record<string, RemesaInstitutionMeta> = {
+export const REMESA_INSTITUTIONS: Record<string, RemesaInstitutionMeta> = {
   wallbit: {
     displayName: "Wallbit",
     logo: "https://api.argentinadatos.com/static/logos/wallbit.png",

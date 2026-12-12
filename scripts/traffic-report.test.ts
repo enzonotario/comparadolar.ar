@@ -1,0 +1,111 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import {
+  buildSections,
+  buildTopPages,
+  fetchTrafficWindows,
+  previousTrafficWindows,
+  trafficWindows,
+  windowedPayload,
+} from "./traffic-report";
+
+describe("traffic windows", () => {
+  const windows = trafficWindows(
+    new Date("2026-12-12T10:00:00Z"),
+    "2026-04-12",
+  );
+
+  it("end yesterday and start the all-time window on the first day", () => {
+    assert.deepEqual(
+      windows.map((w) => [w.key, w.startDate, w.endDate]),
+      [
+        ["7d", "2026-12-05", "2026-12-11"],
+        ["30d", "2026-11-12", "2026-12-11"],
+        ["90d", "2026-09-13", "2026-12-11"],
+        ["all", "2026-04-12", "2026-12-11"],
+      ],
+    );
+  });
+
+  it("only publish previous periods covered by the data", () => {
+    const previous = previousTrafficWindows(windows, "2026-09-01");
+    assert.deepEqual(
+      previous.map((w) => [w.key, w.startDate, w.endDate]),
+      [
+        ["7d", "2026-11-28", "2026-12-04"],
+        ["30d", "2026-10-13", "2026-11-11"],
+      ],
+    );
+  });
+
+  it("query unique users per window with one named date range each", async () => {
+    let request: any;
+    const client = {
+      async runReport(req: unknown) {
+        request = req;
+        return [
+          {
+            rows: [
+              {
+                dimensionValues: [{ value: "7d" }],
+                metricValues: [
+                  "10",
+                  "4",
+                  "20",
+                  "50",
+                  "15",
+                  "61.234",
+                  "0.75",
+                ].map((value) => ({ value })),
+              },
+            ],
+          },
+        ];
+      },
+    };
+    const result = await fetchTrafficWindows(client, "properties/1", windows);
+    assert.equal(request.dateRanges.length, 4);
+    assert.equal(result[0]!.active_users, 10);
+    assert.equal(result[0]!.pages_per_session, 2.5);
+    assert.equal(result[0]!.avg_session_duration, 61.2);
+    assert.equal(result[1]!.sessions, 0);
+  });
+});
+
+describe("pages and sections", () => {
+  const pages = [
+    { path: "/", pageViews: 50, activeUsers: 30 },
+    { path: "/usd/belo", pageViews: 10, activeUsers: 8 },
+    { path: "/remesas", pageViews: 20, activeUsers: 9 },
+    { path: "/wp-admin", pageViews: 20, activeUsers: 1 },
+  ];
+
+  it("aggregate views per section", () => {
+    const sections = buildSections(pages);
+    assert.deepEqual(
+      sections.map((s) => [s.section, s.page_views, s.share]),
+      [
+        ["usd", 60, 0.6],
+        ["remesas", 20, 0.2],
+        ["otras", 20, 0.2],
+      ],
+    );
+  });
+
+  it("leave unknown paths out of the top pages", () => {
+    assert.deepEqual(
+      buildTopPages(pages).map((p) => p.path),
+      ["/", "/remesas", "/usd/belo"],
+    );
+  });
+
+  it("keep the 30-day payload at the top level", () => {
+    const [w7, w30] = trafficWindows(new Date("2026-12-12T00:00:00Z"));
+    const payload = windowedPayload([
+      { window: w7!, payload: { rows: [1] } },
+      { window: w30!, payload: { rows: [2] } },
+    ]);
+    assert.deepEqual((payload as any).rows, [2]);
+    assert.deepEqual(Object.keys(payload.windows), ["7d", "30d"]);
+  });
+});
