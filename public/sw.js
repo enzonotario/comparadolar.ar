@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 
-const CACHE_NAME = "comparadolar-pwa-v6";
+const CACHE_NAME = "comparadolar-pwa-v7";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
@@ -10,231 +10,20 @@ const APP_SHELL = [
   "/assets/icons/icon-512.png",
   "/assets/favicon.png",
 ];
-const API_BASE_URL = "https://api.comparadolar.ar";
-const DEFAULT_PREFERENCES = {
-  enabled: false,
-  currencies: [],
-  notifyOn: "both",
-};
-let marketConstantsPromise;
-const DB_NAME = "comparadolar-pwa";
-const DB_VERSION = 1;
-const STORE_NAME = "kv";
 
-let preferences = { ...DEFAULT_PREFERENCES };
-let top3Interval;
+/** IndexedDB used by the removed client-side Top 3 polling. */
+const LEGACY_TOP3_DB_NAME = "comparadolar-pwa";
 
-function openDb() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
-    request.onupgradeneeded = () => {
-      request.result.createObjectStore(STORE_NAME);
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+function deleteLegacyTop3Db() {
+  return new Promise((resolve) => {
+    try {
+      const request = indexedDB.deleteDatabase(LEGACY_TOP3_DB_NAME);
+      request.onsuccess = request.onerror = request.onblocked = () =>
+        resolve();
+    } catch {
+      resolve();
+    }
   });
-}
-
-async function dbGet(key) {
-  const db = await openDb();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, "readonly");
-    const request = tx.objectStore(STORE_NAME).get(key);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function dbSet(key, value) {
-  const db = await openDb();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).put(value, key);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
-
-async function getMarketConstants() {
-  if (!marketConstantsPromise) {
-    marketConstantsPromise = fetch("/market-constants.json", {
-      cache: "no-store",
-    })
-      .then((response) => response.json())
-      .catch((error) => {
-        marketConstantsPromise = undefined;
-        throw error;
-      });
-  }
-
-  return marketConstantsPromise;
-}
-
-function toApiCurrency(currency, constants) {
-  return constants.apiCurrencyAliases?.[currency] || currency;
-}
-
-function isBlacklistedRate(rate, constants) {
-  const blacklistedProviders = new Set(constants.blacklistedProviders || []);
-  return (
-    blacklistedProviders.has(rate.slug.toLowerCase()) ||
-    blacklistedProviders.has(rate.name.toLowerCase())
-  );
-}
-
-function normalizeRate(raw) {
-  return {
-    slug: raw?.slug || raw?.name || raw?.prettyName || "",
-    name: raw?.prettyName || raw?.name || raw?.slug || "Proveedor",
-    ask: Number(raw?.ask ?? raw?.totalAsk ?? 0),
-    bid: Number(raw?.bid ?? raw?.totalBid ?? 0),
-  };
-}
-
-function asRateList(payload) {
-  if (Array.isArray(payload)) return payload.map(normalizeRate);
-  if (payload && typeof payload === "object") {
-    return Object.entries(payload).map(([name, raw]) => {
-      const value = raw && typeof raw === "object" ? raw : {};
-      return normalizeRate({ name, ...value });
-    });
-  }
-  return [];
-}
-
-function top3For(payload) {
-  const rates = asRateList(payload).filter(
-    (rate) => rate.slug && rate.ask && rate.bid,
-  );
-  const buy = [...rates]
-    .sort((a, b) => a.ask - b.ask)
-    .slice(0, 3)
-    .map((rate) => ({ slug: rate.slug, name: rate.name, value: rate.ask }));
-  const sell = [...rates]
-    .sort((a, b) => b.bid - a.bid)
-    .slice(0, 3)
-    .map((rate) => ({ slug: rate.slug, name: rate.name, value: rate.bid }));
-
-  return { buy, sell };
-}
-
-function top3Slugs(entries) {
-  return entries.map((entry) =>
-    typeof entry === "string" ? entry : entry.slug,
-  );
-}
-
-function signature(top3) {
-  return `buy:${top3Slugs(top3.buy).join(",")}|sell:${top3Slugs(top3.sell).join(",")}`;
-}
-
-function describeChange(previous, next, notifyOn) {
-  const changedBuy =
-    top3Slugs(previous.buy).join(",") !== top3Slugs(next.buy).join(",");
-  const changedSell =
-    top3Slugs(previous.sell).join(",") !== top3Slugs(next.sell).join(",");
-
-  if (notifyOn === "buy" && !changedBuy) return null;
-  if (notifyOn === "sell" && !changedSell) return null;
-  if (notifyOn === "both" && !changedBuy && !changedSell) return null;
-
-  if (changedBuy && changedSell) return "cambió el top 3 de compra y venta";
-  if (changedBuy) return "cambió el top 3 de compra";
-  return "cambió el top 3 de venta";
-}
-
-async function fetchTop3(currency) {
-  const constants = await getMarketConstants();
-  const apiCurrency = toApiCurrency(currency, constants);
-  const response = await fetch(`${API_BASE_URL}/${apiCurrency}`, {
-    cache: "no-store",
-  });
-  const payload = await response.json();
-
-  const filtered = asRateList(payload).filter((rate) => {
-    if (isBlacklistedRate(rate, constants)) return false;
-    return true;
-  });
-
-  return top3For(filtered);
-}
-
-function formatQuote(value) {
-  return value.toLocaleString("es-AR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-}
-
-function formatTop3Rows(top3) {
-  const buyRows = top3.buy.map(
-    (entry, index) =>
-      `${index + 1}. ${entry.name || entry.slug}: $${formatQuote(entry.value)}`,
-  );
-  const sellRows = top3.sell.map(
-    (entry, index) =>
-      `${index + 1}. ${entry.name || entry.slug}: $${formatQuote(entry.value)}`,
-  );
-
-  return [`Compras a:`, ...buyRows, `Vendes a:`, ...sellRows].join("\n");
-}
-
-async function notifyTop3Change(currency, message, top3) {
-  if (Notification.permission !== "granted") return;
-
-  const constants = await getMarketConstants();
-  const label = constants.currencyLabels?.[currency] || currency.toUpperCase();
-  await self.registration.showNotification(`Top 3 ${label} actualizado`, {
-    body: `${label}: ${message}.\n${formatTop3Rows(top3)}`,
-    icon: "/assets/icons/icon-192.png",
-    badge: "/assets/favicon.png",
-    tag: `top3-${currency}`,
-    renotify: true,
-    data: {
-      url: currency === "usd" ? "/" : `/${currency}`,
-    },
-  });
-}
-
-async function checkTop3Changes({ notify = true } = {}) {
-  const currentPreferences = (await dbGet("preferences")) || preferences;
-  preferences = { ...DEFAULT_PREFERENCES, ...currentPreferences };
-
-  if (!preferences.enabled || Notification.permission !== "granted") return;
-
-  await Promise.all(
-    preferences.currencies.map(async (currency) => {
-      try {
-        const nextTop3 = await fetchTop3(currency);
-        const previousTop3 = await dbGet(`top3:${currency}`);
-        await dbSet(`top3:${currency}`, nextTop3);
-
-        if (!previousTop3 || signature(previousTop3) === signature(nextTop3))
-          return;
-
-        const message = describeChange(
-          previousTop3,
-          nextTop3,
-          preferences.notifyOn || "both",
-        );
-        if (notify && message)
-          await notifyTop3Change(currency, message, nextTop3);
-      } catch (error) {
-        console.error("Error checking top 3 changes", currency, error);
-      }
-    }),
-  );
-}
-
-function scheduleTop3Checks() {
-  if (top3Interval) clearInterval(top3Interval);
-  if (!preferences.enabled) return;
-  top3Interval = setInterval(
-    () => {
-      void checkTop3Changes();
-    },
-    5 * 60 * 1000,
-  );
 }
 
 self.addEventListener("install", (event) => {
@@ -256,10 +45,8 @@ self.addEventListener("activate", (event) => {
           ),
         ),
       self.clients.claim(),
-      dbGet("preferences").then((saved) => {
-        preferences = { ...DEFAULT_PREFERENCES, ...(saved || {}) };
-        scheduleTop3Checks();
-      }),
+      // Top 3 alerts now arrive via Web Push; drop the old polling state.
+      deleteLegacyTop3Db(),
     ]),
   );
 });
@@ -315,20 +102,32 @@ self.addEventListener("message", (event) => {
     return;
   }
 
-  if (message.type === "COMPARADOLAR_UPDATE_TOP3_PREFERENCES") {
-    preferences = { ...DEFAULT_PREFERENCES, ...(message.preferences || {}) };
-    event.waitUntil(dbSet("preferences", preferences).then(scheduleTop3Checks));
-  }
-
-  if (message.type === "COMPARADOLAR_CHECK_TOP3") {
-    event.waitUntil(checkTop3Changes({ notify: message.notify !== false }));
-  }
 });
 
-self.addEventListener("periodicsync", (event) => {
-  if (event.tag === "comparadolar-top3") {
-    event.waitUntil(checkTop3Changes());
+function parsePushPayload(event) {
+  if (!event.data) return {};
+  try {
+    return event.data.json() || {};
+  } catch {
+    return { body: event.data.text() };
   }
+}
+
+// Top 3 alerts sent by api.comparadolar.ar: { title, body, url, tag }.
+self.addEventListener("push", (event) => {
+  const payload = parsePushPayload(event);
+  const tag = payload.tag || "comparadolar";
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title || "ComparaDólar", {
+      body: payload.body || "",
+      icon: "/assets/icons/icon-192.png",
+      badge: "/assets/favicon.png",
+      tag,
+      renotify: true,
+      data: { url: payload.url || "/" },
+    }),
+  );
 });
 
 self.addEventListener("notificationclick", (event) => {
@@ -342,8 +141,18 @@ self.addEventListener("notificationclick", (event) => {
     self.clients
       .matchAll({ type: "window", includeUncontrolled: true })
       .then((clients) => {
-        const existing = clients.find((client) => client.url === targetUrl);
-        if (existing) return existing.focus();
+        const exact = clients.find((client) => client.url === targetUrl);
+        if (exact) return exact.focus();
+
+        const sameOrigin = clients.find(
+          (client) => new URL(client.url).origin === self.location.origin,
+        );
+        if (sameOrigin && "navigate" in sameOrigin) {
+          return sameOrigin
+            .navigate(targetUrl)
+            .then((client) => (client || sameOrigin).focus());
+        }
+
         return self.clients.openWindow(targetUrl);
       }),
   );

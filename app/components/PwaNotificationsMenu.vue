@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { currencies } from "~/lib/currencies-config";
-import type { Top3NotificationMode } from "~/composables/useTop3Notifications";
+import type {
+  Top3EnableResult,
+  Top3NotificationMode,
+} from "~/composables/useTop3Notifications";
 
 const {
   canInstall,
@@ -16,12 +19,11 @@ const {
   permission,
   supportsNotifications,
   enabledCurrencies,
-  isChecking,
+  isSyncing,
   requestPermission,
   setEnabled,
   toggleCurrency,
   setNotifyOn,
-  checkNow,
   sendTestNotification,
 } = useTop3Notifications();
 
@@ -52,24 +54,59 @@ const iconName = computed(() =>
   preferences.value.enabled ? "i-lucide-bell-ring" : "i-lucide-bell",
 );
 
+const notifyEnableResult = (result: Top3EnableResult) => {
+  if (result === "unavailable") {
+    toast.add({
+      title: "Alertas no disponibles",
+      description:
+        "Tu navegador o el servicio de alertas no admiten notificaciones push en este momento.",
+      color: "warning",
+      icon: "i-lucide-bell-off",
+    });
+  } else if (result === "error") {
+    toast.add({
+      title: "No se pudieron activar las alertas",
+      description: "Intenta de nuevo en unos minutos.",
+      color: "error",
+      icon: "i-lucide-bell-off",
+    });
+  }
+};
+
+const notifySyncResult = (ok: boolean) => {
+  if (ok) return;
+  toast.add({
+    title: "No se pudieron guardar los cambios",
+    description: "Intenta de nuevo en unos minutos.",
+    color: "error",
+    icon: "i-lucide-bell-off",
+  });
+};
+
 const handleEnableClick = async () => {
-  if (permission.value !== "granted") {
-    await requestPermission();
+  if (preferences.value.enabled && permission.value === "granted") {
+    await setEnabled(false);
     return;
   }
 
-  await setEnabled(!preferences.value.enabled);
+  notifyEnableResult(await requestPermission());
 };
 
-const handleModeChange = (event: Event) => {
+const handleModeChange = async (event: Event) => {
   const value = (event.target as HTMLSelectElement)
     .value as Top3NotificationMode;
-  void setNotifyOn(value);
+  notifySyncResult(await setNotifyOn(value));
+};
+
+const handleCurrencyChange = async (
+  currency: (typeof currencies)[number]["value"],
+) => {
+  notifySyncResult(await toggleCurrency(currency));
 };
 
 const handleTestClick = async () => {
   if (permission.value === "default") {
-    await requestPermission();
+    notifyEnableResult(await requestPermission());
   }
 
   if (permission.value === "denied") {
@@ -83,20 +120,15 @@ const handleTestClick = async () => {
     return;
   }
 
-  const result = await checkNow({
-    ignoreEnabled: true,
-    notify: false,
-  });
+  if (permission.value !== "granted") return;
 
-  if (permission.value === "granted") {
-    await sendTestNotification();
-  }
+  await sendTestNotification();
 
   toast.add({
-    title: "Prueba ejecutada",
-    description: result?.checked
-      ? `Se revisaron ${result.checked} moneda(s). Cambios detectados: ${result.changed}.`
-      : "Se inicializó la prueba de alertas.",
+    title: "Prueba enviada",
+    description: preferences.value.enabled
+      ? "Las alertas llegan aunque tengas la app cerrada."
+      : "Activa las alertas para recibir los cambios del Top 3.",
     color: "success",
     icon: "i-lucide-check",
   });
@@ -194,13 +226,14 @@ const handleTestClick = async () => {
             <div>
               <p class="font-medium">Notificaciones</p>
               <p class="text-xs text-zinc-500 dark:text-zinc-400">
-                Se comparan contra el último Top 3 visto.
+                Te avisamos aunque tengas la app cerrada.
               </p>
             </div>
             <UButton
               size="xs"
               :color="preferences.enabled ? 'error' : 'primary'"
               variant="soft"
+              :loading="isSyncing"
               :disabled="!supportsNotifications || permission === 'denied'"
               @click.stop="handleEnableClick"
             >
@@ -249,7 +282,7 @@ const handleTestClick = async () => {
                   type="checkbox"
                   class="size-3.5 accent-teal-500"
                   :checked="enabledCurrencies.has(currency.value)"
-                  @change="toggleCurrency(currency.value)"
+                  @change="handleCurrencyChange(currency.value)"
                 />
                 <UIcon :name="currency.icon" class="size-4" />
                 <span>{{ currency.label }}</span>
@@ -272,7 +305,6 @@ const handleTestClick = async () => {
               size="xs"
               color="neutral"
               variant="outline"
-              :loading="isChecking"
               :disabled="
                 enabledCurrencies.size === 0 || permission === 'denied'
               "

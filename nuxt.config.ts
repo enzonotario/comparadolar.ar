@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "./app/lib/types";
+import { API_BASE_URL, SITE_CONFIG } from "./app/lib/types";
 import { currenciesConfig } from "./app/lib/currencies-config";
 import { getSitemapUrls } from "./app/lib/sitemap-config";
 
@@ -152,6 +152,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       baseUrl: process.env.NUXT_PUBLIC_BASE_URL || SITE_CONFIG.baseUrl,
+      /** API used for Web Push subscriptions (override for local backend dev). */
+      pushApiBaseUrl: process.env.NUXT_PUBLIC_PUSH_API_BASE_URL || API_BASE_URL,
       siteUrl: SITE_CONFIG.baseUrl,
       siteName: SITE_CONFIG.name,
       siteDescription: currenciesConfig.usd.description,

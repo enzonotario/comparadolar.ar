@@ -5,6 +5,7 @@ interface AppVersionPayload {
 }
 
 const APP_VERSION_STORAGE_KEY = "comparadolar:app-version";
+const LEGACY_PERIODIC_SYNC_TAG = "comparadolar-top3";
 
 export default defineNuxtPlugin(() => {
   const canInstall = useState("pwa:can-install", () => false);
@@ -62,17 +63,20 @@ export default defineNuxtPlugin(() => {
     }
   };
 
-  const registerPeriodicSync = async (
+  // Top 3 alerts moved to Web Push: drop the periodic sync older versions registered.
+  const unregisterLegacyPeriodicSync = async (
     registration: ServiceWorkerRegistration,
   ) => {
     if (!("periodicSync" in registration)) return;
 
     try {
-      await (registration as any).periodicSync.register("comparadolar-top3", {
-        minInterval: 5 * 60 * 1000,
-      });
+      const periodicSync = (registration as any).periodicSync;
+      const tags: string[] = await periodicSync.getTags();
+      if (tags.includes(LEGACY_PERIODIC_SYNC_TAG)) {
+        await periodicSync.unregister(LEGACY_PERIODIC_SYNC_TAG);
+      }
     } catch {
-      // Periodic Background Sync no está disponible o aún no fue concedido.
+      // Periodic Background Sync is not available.
     }
   };
 
@@ -123,10 +127,8 @@ export default defineNuxtPlugin(() => {
       void navigator.serviceWorker.ready.then((readyRegistration) => {
         serviceWorkerReady.value = true;
         rememberWaitingWorker(readyRegistration);
-        void registerPeriodicSync(readyRegistration);
+        void unregisterLegacyPeriodicSync(readyRegistration);
       });
-
-      await registerPeriodicSync(registration);
     } catch (error) {
       console.error("Error registering service worker", error);
     }
