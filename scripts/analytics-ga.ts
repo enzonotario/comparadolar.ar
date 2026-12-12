@@ -74,17 +74,47 @@ export async function createAnalyticsClient(
   return new BetaAnalyticsDataClient({ credentials });
 }
 
+/**
+ * Hostnames of the production site. Preview deploys and local builds that loaded the tag are
+ * left out of every report.
+ */
+export const PRODUCTION_HOSTNAMES = ["comparadolar.ar", "www.comparadolar.ar"];
+
+type DimensionFilter = NonNullable<
+  NonNullable<ReportRequest>["dimensionFilter"]
+>;
+
+export const PRODUCTION_HOST_FILTER: DimensionFilter = {
+  filter: {
+    fieldName: "hostName",
+    inListFilter: { values: PRODUCTION_HOSTNAMES },
+  },
+};
+
+/** The request restricted to production hostnames, AND-ed with its own dimension filter. */
+export function withProductionHosts(request: ReportRequest): ReportRequest {
+  const own = request?.dimensionFilter;
+  return {
+    ...request,
+    dimensionFilter: own
+      ? { andGroup: { expressions: [own, PRODUCTION_HOST_FILTER] } }
+      : PRODUCTION_HOST_FILTER,
+  };
+}
+
 /** GA4 allows up to 250k rows per request; 100k keeps responses reasonable. */
 export const PAGE_SIZE = 100_000;
 
 /**
  * All rows of a report, following `offset` pages until `rowCount` is reached. Requests that set
- * their own `limit` are sent once (they ask for a top-N).
+ * their own `limit` are sent once (they ask for a top-N). Every request is restricted to
+ * production hostnames (`withProductionHosts`).
  */
 export async function runReportRows(
   client: ReportClient,
-  request: ReportRequest,
+  baseRequest: ReportRequest,
 ): Promise<ReportRow[]> {
+  const request = withProductionHosts(baseRequest);
   if (request?.limit != null) {
     const response = (await client.runReport(request)) as [
       { rows?: ReportRow[] | null },

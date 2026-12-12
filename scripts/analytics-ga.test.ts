@@ -6,7 +6,9 @@ import {
   gaProperty,
   missingGaEnv,
   PAGE_SIZE,
+  PRODUCTION_HOST_FILTER,
   runReportRows,
+  withProductionHosts,
   type ReportClient,
 } from "./analytics-ga";
 
@@ -62,5 +64,45 @@ describe("runReportRows", () => {
     const rows = await runReportRows(client, { property: "p", limit: 10 });
     assert.equal(calls, 1);
     assert.equal(dimensionValue(rows[0]!, 0), "");
+  });
+});
+
+describe("withProductionHosts", () => {
+  it("adds the hostname filter to requests without one", () => {
+    assert.deepEqual(withProductionHosts({ property: "p" }), {
+      property: "p",
+      dimensionFilter: PRODUCTION_HOST_FILTER,
+    });
+  });
+
+  it("AND-s the hostname filter with an existing filter", () => {
+    const own = {
+      filter: { fieldName: "eventName", stringFilter: { value: "click" } },
+    };
+    assert.deepEqual(
+      withProductionHosts({ property: "p", dimensionFilter: own })
+        ?.dimensionFilter,
+      { andGroup: { expressions: [own, PRODUCTION_HOST_FILTER] } },
+    );
+  });
+
+  it("is applied to every request sent by runReportRows", async () => {
+    const sent: unknown[] = [];
+    const client: ReportClient = {
+      async runReport(request) {
+        sent.push(request?.dimensionFilter);
+        return [{ rows: [] }];
+      },
+    };
+    await runReportRows(client, { property: "p", limit: 5 });
+    await runReportRows(client, { property: "p" });
+    assert.deepEqual(sent, [PRODUCTION_HOST_FILTER, PRODUCTION_HOST_FILTER]);
+  });
+
+  it("filters comparadolar.ar and www.comparadolar.ar", () => {
+    assert.deepEqual(PRODUCTION_HOST_FILTER.filter?.inListFilter?.values, [
+      "comparadolar.ar",
+      "www.comparadolar.ar",
+    ]);
   });
 });
