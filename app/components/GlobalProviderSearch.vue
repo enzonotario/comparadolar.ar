@@ -69,6 +69,13 @@ const SITE_PAGES = [
     icon: "i-heroicons-plus-circle",
   },
   {
+    id: "datos-abiertos",
+    label: "Datos abiertos",
+    description: "estadísticas / visitas / clics / analytics / transparencia",
+    to: "/datos-abiertos",
+    icon: "i-lucide-chart-pie",
+  },
+  {
     id: "api-docs",
     label: "API Docs",
     description: "api / openapi / documentación / developers",

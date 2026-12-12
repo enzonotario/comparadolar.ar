@@ -19,6 +19,8 @@
 }
 
 @theme {
+  /* `max-w-8xl`: dashboards (Datos Abiertos) stop growing at 1920px. */
+  --container-8xl: 120rem;
   --font-terminal: "Ioskeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", "Courier New", monospace;
 }

@@ -30,6 +30,7 @@ const columns: FooterColumn[] = [
       { label: "Privacidad", to: "/privacy" },
       { label: "Sumarse", to: "/sumarse" },
       { label: "MCP / IA", to: "/mcp" },
+      { label: "Datos abiertos", to: "/datos-abiertos" },
       {
         label: "API Docs",
         to: "https://comparadolar.ar/docs/",

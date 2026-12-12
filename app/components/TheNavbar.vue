@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { getFaviconUrl } from "@/lib/favicon-config";
 
+const props = defineProps<{
+  /** Dashboard pages: the header spans `max-w-8xl` like the dashboard below it. */
+  wide?: boolean;
+}>();
+
 const route = useRoute();
 const isSumarsePage = computed(() => route.path === "/sumarse");
 const { navigationItems } = useNavigationItems();
@@ -24,7 +29,7 @@ function toggleProviderSearch() {
       title="ComparaDolar.ar"
       to="/"
       :ui="{
-        container: 'max-w-7xl mx-auto',
+        container: props.wide ? 'max-w-8xl mx-auto' : 'max-w-7xl mx-auto',
         center: 'hidden md:flex h-full min-w-0 max-w-full justify-center',
         right:
           'flex h-full shrink-0 items-center justify-end gap-1.5 lg:flex-1',
