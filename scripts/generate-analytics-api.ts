@@ -84,6 +84,8 @@ async function readPublished(filename: string): Promise<unknown> {
 const OUTBOUND_EVENTS = ["click", "provider_click", "sponsor_click"];
 
 function isInvalidDimensionError(error: unknown): boolean {
+  // gRPC INVALID_ARGUMENT (code 3) sometimes arrives with an empty message.
+  if ((error as { code?: number } | null)?.code === 3) return true;
   const message = error instanceof Error ? error.message : String(error);
   return /customEvent|not a valid dimension|Did you mean/i.test(message);
 }
