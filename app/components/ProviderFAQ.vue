@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { outboundClickHandlers } from "~/lib/outbound-click";
 import type { ExchangeRate, ProviderInfo } from "@/lib/types";
 import { useAnalytics } from "@/composables/useAnalytics";
 import { analyticsCategoryForCurrency } from "@/lib/analytics-categories";
@@ -124,7 +125,7 @@ const faqItems = computed(() => [
         rel="noopener noreferrer"
         color="neutral"
         size="lg"
-        @click="handleProviderClick"
+        v-bind="outboundClickHandlers(handleProviderClick)"
       >
         <UIcon
           name="i-heroicons-arrow-top-right-on-square"

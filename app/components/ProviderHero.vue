@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { outboundClickHandlers } from "~/lib/outbound-click";
 import { calculateSpread, formatCurrency } from "@/lib/utils";
 import type { ExchangeRate, ProviderInfo } from "@/lib/types";
 import { useAnalytics } from "@/composables/useAnalytics";
@@ -170,7 +171,7 @@ const bidIconClass = `w-5 h-5 ${RATE_DISPLAY.bid.textClass} ${RATE_DISPLAY.bid.d
       color="neutral"
       size="lg"
       class="flex items-center justify-center"
-      @click="handleProviderClick"
+      v-bind="outboundClickHandlers(handleProviderClick)"
     >
       <UIcon
         name="i-heroicons-arrow-top-right-on-square"

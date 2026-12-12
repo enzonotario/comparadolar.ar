@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { outboundClickHandlers } from "~/lib/outbound-click";
 import { useAnalytics } from "~/composables/useAnalytics";
 
 interface Banner {
@@ -96,7 +97,7 @@ const handleSponsorClick = () => {
       target="_blank"
       rel="noopener noreferrer"
       class="block w-full h-full"
-      @click="handleSponsorClick"
+      v-bind="outboundClickHandlers(handleSponsorClick)"
     >
       <picture>
         <source media="(max-width: 767px)" :srcset="mobileSrc" />

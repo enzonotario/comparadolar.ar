@@ -5,6 +5,7 @@ import { useMediaQuery } from "@vueuse/core";
 import { useRouteQuery } from "@vueuse/router";
 import { RATE_DISPLAY } from "~/lib/rate-labels";
 import { ANALYTICS_CATEGORY } from "~/lib/analytics-categories";
+import { outboundClickHandlers } from "~/lib/outbound-click";
 import {
   formatArsAmount,
   hasPositiveNumericValue,
@@ -262,7 +263,7 @@ function renderProviderCell(row: RemesaRow) {
         rel: "noopener noreferrer",
         class:
           "group -m-1 flex max-w-40 items-center gap-2 rounded-lg p-1 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50 xl:max-w-52",
-        onClick: () => handleProviderClick(row),
+        ...outboundClickHandlers(() => handleProviderClick(row)),
       },
       [avatar, content],
     );
@@ -818,7 +819,7 @@ const columns = computed<TableColumn<SimulatedRemesaRow>[]>(() => [
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group -m-1 flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50"
-                @click="handleProviderClick(row)"
+                v-bind="outboundClickHandlers(() => handleProviderClick(row))"
               >
                 <img
                   v-if="row.logo"
