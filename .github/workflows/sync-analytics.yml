@@ -1,0 +1,51 @@
+name: Sync Analytics
+
+# Regenerates public/api/analytics ("Datos Abiertos") from the GA4 Data API and commits
+# the files when they change. Deploys are built by Coolify from the Dockerfile on push.
+
+on:
+  schedule:
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-analytics
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Generate analytics JSON from GA4
+        run: pnpm generate-analytics-api
+        env:
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON }}
+
+      - name: Commit and push analytics data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/api/analytics/
+          if git diff --staged --quiet; then
+            echo "No analytics changes"
+          else
+            git commit -m "chore: update analytics data [skip ci]"
+            git push
+          fi
