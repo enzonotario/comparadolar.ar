@@ -1,7 +1,7 @@
 {
-  "total_records": 5293,
-  "total_clicks": 10604,
-  "total_events": 18695,
+  "total_records": 5280,
+  "total_clicks": 10517,
+  "total_events": 18604,
   "unique_providers": 60,
   "days_tracked": 120,
   "first_date": "20260814",
@@ -9,26 +9,26 @@
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 10098
+      "total_clicks": 10011
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 7712
+      "total_clicks": 7709
     },
     {
       "event_type": "sponsor_click",
-      "total_clicks": 885
+      "total_clicks": 884
     }
   ],
   "top_providers": [
     {
       "provider": "Cocos Bank",
-      "total_clicks": 1361,
+      "total_clicks": 1360,
       "days_active": 77
     },
     {
       "provider": "ARQ",
-      "total_clicks": 987,
+      "total_clicks": 984,
       "days_active": 115
     },
     {
@@ -43,9 +43,9 @@
     },
     {
       "provider": "betece.app",
-      "total_clicks": 728,
-      "days_active": 46
+      "total_clicks": 652,
+      "days_active": 45
     }
   ],
-  "generated_at": "2026-12-12T20:11:07.236Z"
+  "generated_at": "2026-12-12T22:20:58.177Z"
 }

@@ -2,12 +2,12 @@
   {
     "category": "Dólar",
     "section": "dolar",
-    "total_clicks": 6391,
+    "total_clicks": 6390,
     "provider_count": 34,
     "top_providers": [
       {
         "provider": "Cocos Bank",
-        "clicks": 1361
+        "clicks": 1360
       },
       {
         "provider": "Balanz",
@@ -30,12 +30,12 @@
   {
     "category": "Página Amiga",
     "section": "paginas-amigas",
-    "total_clicks": 1849,
+    "total_clicks": 1771,
     "provider_count": 10,
     "top_providers": [
       {
         "provider": "betece.app",
-        "clicks": 728
+        "clicks": 652
       },
       {
         "provider": "comparatasas.ar",
@@ -47,35 +47,35 @@
       },
       {
         "provider": "argentinadatos.com",
-        "clicks": 88
+        "clicks": 87
       },
       {
         "provider": "dolarito.ar",
-        "clicks": 86
+        "clicks": 85
       }
     ]
   },
   {
     "category": "Sponsors y recursos externos",
     "section": "sponsors",
-    "total_clicks": 999,
+    "total_clicks": 994,
     "provider_count": 5,
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 892
+        "clicks": 891
       },
       {
         "provider": "GitHub",
-        "clicks": 48
+        "clicks": 47
       },
       {
         "provider": "Cafecito",
-        "clicks": 45
+        "clicks": 43
       },
       {
         "provider": "X (Twitter)",
-        "clicks": 13
+        "clicks": 12
       },
       {
         "provider": "npm",
@@ -170,20 +170,20 @@
   {
     "category": "Remesas",
     "section": "remesas",
-    "total_clicks": 70,
+    "total_clicks": 67,
     "provider_count": 10,
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 16
-      },
-      {
-        "provider": "Global 66",
         "clicks": 14
       },
       {
         "provider": "Cocos",
         "clicks": 14
+      },
+      {
+        "provider": "Global 66",
+        "clicks": 13
       },
       {
         "provider": "Takenos",

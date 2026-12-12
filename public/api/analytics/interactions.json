@@ -1,0 +1,293 @@
+{
+  "start_date": "20261112",
+  "end_date": "20261211",
+  "events": [
+    {
+      "event": "pwa_install",
+      "count": 0,
+      "users": 0,
+      "param": "outcome",
+      "breakdown": null
+    },
+    {
+      "event": "notification_subscribe",
+      "count": 0,
+      "users": 0,
+      "param": "currency",
+      "breakdown": null
+    },
+    {
+      "event": "notification_unsubscribe",
+      "count": 0,
+      "users": 0,
+      "param": "currency",
+      "breakdown": null
+    },
+    {
+      "event": "notification_test",
+      "count": 0,
+      "users": 0,
+      "param": "outcome",
+      "breakdown": null
+    },
+    {
+      "event": "section_select",
+      "count": 0,
+      "users": 0,
+      "param": "section",
+      "breakdown": null
+    },
+    {
+      "event": "currency_select",
+      "count": 0,
+      "users": 0,
+      "param": "currency",
+      "breakdown": null
+    },
+    {
+      "event": "search_select",
+      "count": 0,
+      "users": 0,
+      "param": "result_id",
+      "breakdown": null
+    }
+  ],
+  "windows": {
+    "7d": {
+      "key": "7d",
+      "label": "Últimos 7 días",
+      "start_date": "20261205",
+      "end_date": "20261211",
+      "events": [
+        {
+          "event": "pwa_install",
+          "count": 0,
+          "users": 0,
+          "param": "outcome",
+          "breakdown": null
+        },
+        {
+          "event": "notification_subscribe",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "notification_unsubscribe",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "notification_test",
+          "count": 0,
+          "users": 0,
+          "param": "outcome",
+          "breakdown": null
+        },
+        {
+          "event": "section_select",
+          "count": 0,
+          "users": 0,
+          "param": "section",
+          "breakdown": null
+        },
+        {
+          "event": "currency_select",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "search_select",
+          "count": 0,
+          "users": 0,
+          "param": "result_id",
+          "breakdown": null
+        }
+      ]
+    },
+    "30d": {
+      "key": "30d",
+      "label": "Últimos 30 días",
+      "start_date": "20261112",
+      "end_date": "20261211",
+      "events": [
+        {
+          "event": "pwa_install",
+          "count": 0,
+          "users": 0,
+          "param": "outcome",
+          "breakdown": null
+        },
+        {
+          "event": "notification_subscribe",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "notification_unsubscribe",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "notification_test",
+          "count": 0,
+          "users": 0,
+          "param": "outcome",
+          "breakdown": null
+        },
+        {
+          "event": "section_select",
+          "count": 0,
+          "users": 0,
+          "param": "section",
+          "breakdown": null
+        },
+        {
+          "event": "currency_select",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "search_select",
+          "count": 0,
+          "users": 0,
+          "param": "result_id",
+          "breakdown": null
+        }
+      ]
+    },
+    "90d": {
+      "key": "90d",
+      "label": "Últimos 90 días",
+      "start_date": "20260913",
+      "end_date": "20261211",
+      "events": [
+        {
+          "event": "pwa_install",
+          "count": 0,
+          "users": 0,
+          "param": "outcome",
+          "breakdown": null
+        },
+        {
+          "event": "notification_subscribe",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "notification_unsubscribe",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "notification_test",
+          "count": 0,
+          "users": 0,
+          "param": "outcome",
+          "breakdown": null
+        },
+        {
+          "event": "section_select",
+          "count": 0,
+          "users": 0,
+          "param": "section",
+          "breakdown": null
+        },
+        {
+          "event": "currency_select",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "search_select",
+          "count": 0,
+          "users": 0,
+          "param": "result_id",
+          "breakdown": null
+        }
+      ]
+    },
+    "all": {
+      "key": "all",
+      "label": "Desde el inicio",
+      "start_date": "20260814",
+      "end_date": "20261211",
+      "events": [
+        {
+          "event": "pwa_install",
+          "count": 0,
+          "users": 0,
+          "param": "outcome",
+          "breakdown": null
+        },
+        {
+          "event": "notification_subscribe",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "notification_unsubscribe",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "notification_test",
+          "count": 0,
+          "users": 0,
+          "param": "outcome",
+          "breakdown": null
+        },
+        {
+          "event": "section_select",
+          "count": 0,
+          "users": 0,
+          "param": "section",
+          "breakdown": null
+        },
+        {
+          "event": "currency_select",
+          "count": 0,
+          "users": 0,
+          "param": "currency",
+          "breakdown": null
+        },
+        {
+          "event": "search_select",
+          "count": 0,
+          "users": 0,
+          "param": "result_id",
+          "breakdown": null
+        }
+      ]
+    }
+  },
+  "dimensions": {
+    "outcome": false,
+    "currency": false,
+    "section": false,
+    "result_id": false,
+    "result_type": false
+  },
+  "generated_at": "2026-12-12T22:21:13.454Z"
+}

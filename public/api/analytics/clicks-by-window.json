@@ -5,8 +5,8 @@
       "label": "Últimos 7 días",
       "start_date": "20261205",
       "end_date": "20261211",
-      "total_clicks": 975,
-      "total_events": 1586,
+      "total_clicks": 899,
+      "total_events": 1510,
       "unique_providers": 52,
       "days_tracked": 7,
       "previous": {
@@ -18,7 +18,7 @@
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 920
+          "total_clicks": 844
         },
         {
           "event_type": "provider_click",
@@ -61,12 +61,12 @@
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 299,
+          "total_clicks": 223,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "betece.app",
-              "clicks": 255
+              "clicks": 179
             },
             {
               "provider": "comparatasas.ar",
@@ -234,8 +234,8 @@
       "top_providers": [
         {
           "provider": "betece.app",
-          "total_clicks": 255,
-          "days_active": 5
+          "total_clicks": 179,
+          "days_active": 4
         },
         {
           "provider": "Balanz",
@@ -287,8 +287,8 @@
         "Página Amiga": [
           {
             "provider": "betece.app",
-            "total_clicks": 255,
-            "days_active": 5
+            "total_clicks": 179,
+            "days_active": 4
           },
           {
             "provider": "comparatasas.ar",
@@ -622,8 +622,8 @@
         {
           "provider": "betece.app",
           "event_type": "click",
-          "total_clicks": 255,
-          "avg_daily_clicks": 51
+          "total_clicks": 179,
+          "avg_daily_clicks": 44.75
         },
         {
           "provider": "Balanz",
@@ -938,8 +938,8 @@
       "label": "Últimos 30 días",
       "start_date": "20261112",
       "end_date": "20261211",
-      "total_clicks": 4176,
-      "total_events": 7334,
+      "total_clicks": 4100,
+      "total_events": 7258,
       "unique_providers": 60,
       "days_tracked": 30,
       "previous": {
@@ -951,7 +951,7 @@
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 3935
+          "total_clicks": 3859
         },
         {
           "event_type": "provider_click",
@@ -994,12 +994,12 @@
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 725,
+          "total_clicks": 649,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "betece.app",
-              "clicks": 465
+              "clicks": 389
             },
             {
               "provider": "comparatasas.ar",
@@ -1191,14 +1191,14 @@
           "days_active": 25
         },
         {
-          "provider": "betece.app",
-          "total_clicks": 465,
-          "days_active": 17
-        },
-        {
           "provider": "Cocos Bank",
           "total_clicks": 446,
           "days_active": 30
+        },
+        {
+          "provider": "betece.app",
+          "total_clicks": 389,
+          "days_active": 16
         },
         {
           "provider": "ARQ",
@@ -1240,8 +1240,8 @@
         "Página Amiga": [
           {
             "provider": "betece.app",
-            "total_clicks": 465,
-            "days_active": 17
+            "total_clicks": 389,
+            "days_active": 16
           },
           {
             "provider": "comparatasas.ar",
@@ -1669,16 +1669,16 @@
           "avg_daily_clicks": 29.8
         },
         {
-          "provider": "betece.app",
-          "event_type": "click",
-          "total_clicks": 465,
-          "avg_daily_clicks": 27.35
-        },
-        {
           "provider": "Cocos Bank",
           "event_type": "provider_click",
           "total_clicks": 446,
           "avg_daily_clicks": 14.87
+        },
+        {
+          "provider": "betece.app",
+          "event_type": "click",
+          "total_clicks": 389,
+          "avg_daily_clicks": 24.31
         },
         {
           "provider": "Global 66",
@@ -2035,19 +2035,19 @@
       "label": "Últimos 90 días",
       "start_date": "20260913",
       "end_date": "20261211",
-      "total_clicks": 8597,
-      "total_events": 15152,
+      "total_clicks": 8515,
+      "total_events": 15069,
       "unique_providers": 60,
       "days_tracked": 90,
       "previous": null,
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 8174
+          "total_clicks": 8092
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 6448
+          "total_clicks": 6447
         },
         {
           "event_type": "sponsor_click",
@@ -2058,12 +2058,12 @@
         {
           "category": "Dólar",
           "section": "dolar",
-          "total_clicks": 5422,
+          "total_clicks": 5421,
           "provider_count": 33,
           "top_providers": [
             {
               "provider": "Cocos Bank",
-              "clicks": 1361
+              "clicks": 1360
             },
             {
               "provider": "Balanz",
@@ -2086,12 +2086,12 @@
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 1495,
+          "total_clicks": 1419,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "betece.app",
-              "clicks": 719
+              "clicks": 643
             },
             {
               "provider": "comparatasas.ar",
@@ -2114,7 +2114,7 @@
         {
           "category": "Sponsors y recursos externos",
           "section": "sponsors",
-          "total_clicks": 625,
+          "total_clicks": 621,
           "provider_count": 5,
           "top_providers": [
             {
@@ -2123,15 +2123,15 @@
             },
             {
               "provider": "Cafecito",
-              "clicks": 40
+              "clicks": 38
             },
             {
               "provider": "GitHub",
-              "clicks": 34
+              "clicks": 33
             },
             {
               "provider": "X (Twitter)",
-              "clicks": 13
+              "clicks": 12
             },
             {
               "provider": "npm",
@@ -2198,12 +2198,12 @@
         {
           "category": "Remesas",
           "section": "remesas",
-          "total_clicks": 56,
+          "total_clicks": 55,
           "provider_count": 9,
           "top_providers": [
             {
               "provider": "Global 66",
-              "clicks": 14
+              "clicks": 13
             },
             {
               "provider": "ARQ",
@@ -2283,7 +2283,7 @@
       "top_providers": [
         {
           "provider": "Cocos Bank",
-          "total_clicks": 1361,
+          "total_clicks": 1360,
           "days_active": 77
         },
         {
@@ -2293,8 +2293,8 @@
         },
         {
           "provider": "betece.app",
-          "total_clicks": 719,
-          "days_active": 40
+          "total_clicks": 643,
+          "days_active": 39
         },
         {
           "provider": "ARQ",
@@ -2303,7 +2303,7 @@
         },
         {
           "provider": "Global 66",
-          "total_clicks": 513,
+          "total_clicks": 512,
           "days_active": 81
         },
         {
@@ -2336,7 +2336,7 @@
         "Dólar": [
           {
             "provider": "Cocos Bank",
-            "total_clicks": 1361,
+            "total_clicks": 1360,
             "days_active": 77
           },
           {
@@ -2463,8 +2463,8 @@
         "Página Amiga": [
           {
             "provider": "betece.app",
-            "total_clicks": 719,
-            "days_active": 40
+            "total_clicks": 643,
+            "days_active": 39
           },
           {
             "provider": "comparatasas.ar",
@@ -2612,18 +2612,18 @@
           },
           {
             "provider": "Cafecito",
-            "total_clicks": 40,
-            "days_active": 29
-          },
-          {
-            "provider": "GitHub",
-            "total_clicks": 34,
+            "total_clicks": 38,
             "days_active": 27
           },
           {
+            "provider": "GitHub",
+            "total_clicks": 33,
+            "days_active": 26
+          },
+          {
             "provider": "X (Twitter)",
-            "total_clicks": 13,
-            "days_active": 12
+            "total_clicks": 12,
+            "days_active": 11
           },
           {
             "provider": "npm",
@@ -2634,8 +2634,8 @@
         "Remesas": [
           {
             "provider": "Global 66",
-            "total_clicks": 14,
-            "days_active": 10
+            "total_clicks": 13,
+            "days_active": 9
           },
           {
             "provider": "ARQ",
@@ -2826,8 +2826,8 @@
         {
           "provider": "Cocos Bank",
           "event_type": "provider_click",
-          "total_clicks": 1360,
-          "avg_daily_clicks": 17.66
+          "total_clicks": 1359,
+          "avg_daily_clicks": 17.65
         },
         {
           "provider": "Balanz",
@@ -2838,8 +2838,8 @@
         {
           "provider": "betece.app",
           "event_type": "click",
-          "total_clicks": 719,
-          "avg_daily_clicks": 17.98
+          "total_clicks": 643,
+          "avg_daily_clicks": 16.49
         },
         {
           "provider": "ARQ",
@@ -3024,8 +3024,8 @@
         {
           "provider": "Cafecito",
           "event_type": "click",
-          "total_clicks": 40,
-          "avg_daily_clicks": 1.38
+          "total_clicks": 38,
+          "avg_daily_clicks": 1.41
         },
         {
           "provider": "Saldoar",
@@ -3036,8 +3036,8 @@
         {
           "provider": "GitHub",
           "event_type": "click",
-          "total_clicks": 34,
-          "avg_daily_clicks": 1.26
+          "total_clicks": 33,
+          "avg_daily_clicks": 1.27
         },
         {
           "provider": "impuestito.org",
@@ -3108,8 +3108,8 @@
         {
           "provider": "X (Twitter)",
           "event_type": "click",
-          "total_clicks": 13,
-          "avg_daily_clicks": 1.08
+          "total_clicks": 12,
+          "avg_daily_clicks": 1.09
         },
         {
           "provider": "ARQ",
@@ -3130,12 +3130,6 @@
           "avg_daily_clicks": 1.2
         },
         {
-          "provider": "Global 66",
-          "event_type": "click",
-          "total_clicks": 4,
-          "avg_daily_clicks": 1.33
-        },
-        {
           "provider": "Banco Provincia",
           "event_type": "provider_click",
           "total_clicks": 4,
@@ -3146,6 +3140,12 @@
           "event_type": "click",
           "total_clicks": 3,
           "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Global 66",
+          "event_type": "click",
+          "total_clicks": 3,
+          "avg_daily_clicks": 1.5
         },
         {
           "provider": "Plus Crypto",
@@ -3238,35 +3238,35 @@
       "label": "Desde el inicio",
       "start_date": "20260814",
       "end_date": "20261211",
-      "total_clicks": 10604,
-      "total_events": 18695,
+      "total_clicks": 10517,
+      "total_events": 18604,
       "unique_providers": 60,
       "days_tracked": 120,
       "previous": null,
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 10098
+          "total_clicks": 10011
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 7712
+          "total_clicks": 7709
         },
         {
           "event_type": "sponsor_click",
-          "total_clicks": 885
+          "total_clicks": 884
         }
       ],
       "clicks_by_category": [
         {
           "category": "Dólar",
           "section": "dolar",
-          "total_clicks": 6391,
+          "total_clicks": 6390,
           "provider_count": 34,
           "top_providers": [
             {
               "provider": "Cocos Bank",
-              "clicks": 1361
+              "clicks": 1360
             },
             {
               "provider": "Balanz",
@@ -3289,12 +3289,12 @@
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 1849,
+          "total_clicks": 1771,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "betece.app",
-              "clicks": 728
+              "clicks": 652
             },
             {
               "provider": "comparatasas.ar",
@@ -3306,35 +3306,35 @@
             },
             {
               "provider": "argentinadatos.com",
-              "clicks": 88
+              "clicks": 87
             },
             {
               "provider": "dolarito.ar",
-              "clicks": 86
+              "clicks": 85
             }
           ]
         },
         {
           "category": "Sponsors y recursos externos",
           "section": "sponsors",
-          "total_clicks": 999,
+          "total_clicks": 994,
           "provider_count": 5,
           "top_providers": [
             {
               "provider": "ARQ",
-              "clicks": 892
+              "clicks": 891
             },
             {
               "provider": "GitHub",
-              "clicks": 48
+              "clicks": 47
             },
             {
               "provider": "Cafecito",
-              "clicks": 45
+              "clicks": 43
             },
             {
               "provider": "X (Twitter)",
-              "clicks": 13
+              "clicks": 12
             },
             {
               "provider": "npm",
@@ -3429,20 +3429,20 @@
         {
           "category": "Remesas",
           "section": "remesas",
-          "total_clicks": 70,
+          "total_clicks": 67,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "ARQ",
-              "clicks": 16
-            },
-            {
-              "provider": "Global 66",
               "clicks": 14
             },
             {
               "provider": "Cocos",
               "clicks": 14
+            },
+            {
+              "provider": "Global 66",
+              "clicks": 13
             },
             {
               "provider": "Takenos",
@@ -3486,12 +3486,12 @@
       "top_providers": [
         {
           "provider": "Cocos Bank",
-          "total_clicks": 1361,
+          "total_clicks": 1360,
           "days_active": 77
         },
         {
           "provider": "ARQ",
-          "total_clicks": 987,
+          "total_clicks": 984,
           "days_active": 115
         },
         {
@@ -3506,12 +3506,12 @@
         },
         {
           "provider": "betece.app",
-          "total_clicks": 728,
-          "days_active": 46
+          "total_clicks": 652,
+          "days_active": 45
         },
         {
           "provider": "Global 66",
-          "total_clicks": 635,
+          "total_clicks": 634,
           "days_active": 108
         },
         {
@@ -3539,7 +3539,7 @@
         "Dólar": [
           {
             "provider": "Cocos Bank",
-            "total_clicks": 1361,
+            "total_clicks": 1360,
             "days_active": 77
           },
           {
@@ -3666,8 +3666,8 @@
         "Página Amiga": [
           {
             "provider": "betece.app",
-            "total_clicks": 728,
-            "days_active": 46
+            "total_clicks": 652,
+            "days_active": 45
           },
           {
             "provider": "comparatasas.ar",
@@ -3681,12 +3681,12 @@
           },
           {
             "provider": "argentinadatos.com",
-            "total_clicks": 88,
-            "days_active": 63
+            "total_clicks": 87,
+            "days_active": 62
           },
           {
             "provider": "dolarito.ar",
-            "total_clicks": 86,
+            "total_clicks": 85,
             "days_active": 56
           },
           {
@@ -3718,23 +3718,23 @@
         "Sponsors y recursos externos": [
           {
             "provider": "ARQ",
-            "total_clicks": 892,
+            "total_clicks": 891,
             "days_active": 114
           },
           {
             "provider": "GitHub",
-            "total_clicks": 48,
-            "days_active": 35
-          },
-          {
-            "provider": "Cafecito",
-            "total_clicks": 45,
+            "total_clicks": 47,
             "days_active": 34
           },
           {
+            "provider": "Cafecito",
+            "total_clicks": 43,
+            "days_active": 32
+          },
+          {
             "provider": "X (Twitter)",
-            "total_clicks": 13,
-            "days_active": 12
+            "total_clicks": 12,
+            "days_active": 11
           },
           {
             "provider": "npm",
@@ -3837,8 +3837,8 @@
         "Remesas": [
           {
             "provider": "ARQ",
-            "total_clicks": 16,
-            "days_active": 12
+            "total_clicks": 14,
+            "days_active": 11
           },
           {
             "provider": "Cocos",
@@ -3847,8 +3847,8 @@
           },
           {
             "provider": "Global 66",
-            "total_clicks": 14,
-            "days_active": 10
+            "total_clicks": 13,
+            "days_active": 9
           },
           {
             "provider": "Takenos",
@@ -4034,8 +4034,8 @@
         {
           "provider": "Cocos Bank",
           "event_type": "provider_click",
-          "total_clicks": 1360,
-          "avg_daily_clicks": 17.66
+          "total_clicks": 1359,
+          "avg_daily_clicks": 17.65
         },
         {
           "provider": "Balanz",
@@ -4046,8 +4046,8 @@
         {
           "provider": "ARQ",
           "event_type": "sponsor_click",
-          "total_clicks": 885,
-          "avg_daily_clicks": 7.83
+          "total_clicks": 884,
+          "avg_daily_clicks": 7.82
         },
         {
           "provider": "Plus Crypto",
@@ -4058,8 +4058,8 @@
         {
           "provider": "betece.app",
           "event_type": "click",
-          "total_clicks": 728,
-          "avg_daily_clicks": 15.83
+          "total_clicks": 652,
+          "avg_daily_clicks": 14.49
         },
         {
           "provider": "Global 66",
@@ -4184,20 +4184,20 @@
         {
           "provider": "ARQ",
           "event_type": "provider_click",
-          "total_clicks": 91,
-          "avg_daily_clicks": 1.72
+          "total_clicks": 89,
+          "avg_daily_clicks": 1.71
         },
         {
           "provider": "argentinadatos.com",
           "event_type": "click",
-          "total_clicks": 88,
+          "total_clicks": 87,
           "avg_daily_clicks": 1.4
         },
         {
           "provider": "dolarito.ar",
           "event_type": "click",
-          "total_clicks": 86,
-          "avg_daily_clicks": 1.54
+          "total_clicks": 85,
+          "avg_daily_clicks": 1.52
         },
         {
           "provider": "Banco del Sol",
@@ -4244,14 +4244,14 @@
         {
           "provider": "GitHub",
           "event_type": "click",
-          "total_clicks": 48,
-          "avg_daily_clicks": 1.37
+          "total_clicks": 47,
+          "avg_daily_clicks": 1.38
         },
         {
           "provider": "Cafecito",
           "event_type": "click",
-          "total_clicks": 45,
-          "avg_daily_clicks": 1.32
+          "total_clicks": 43,
+          "avg_daily_clicks": 1.34
         },
         {
           "provider": "Banco Ciudad",
@@ -4328,8 +4328,8 @@
         {
           "provider": "X (Twitter)",
           "event_type": "click",
-          "total_clicks": 13,
-          "avg_daily_clicks": 1.08
+          "total_clicks": 12,
+          "avg_daily_clicks": 1.09
         },
         {
           "provider": "ARQ",
@@ -4350,16 +4350,16 @@
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Global 66",
-          "event_type": "click",
-          "total_clicks": 4,
-          "avg_daily_clicks": 1.33
-        },
-        {
           "provider": "Fiwind",
           "event_type": "click",
           "total_clicks": 3,
           "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Global 66",
+          "event_type": "click",
+          "total_clicks": 3,
+          "avg_daily_clicks": 1.5
         },
         {
           "provider": "Banco Ciudad",
@@ -4596,10 +4596,10 @@
     },
     {
       "date": "20260920",
-      "total": 25,
+      "total": 22,
       "sources": {
         "provider_click": 16,
-        "click": 7,
+        "click": 4,
         "sponsor_click": 2
       },
       "categories": {
@@ -4608,9 +4608,9 @@
         "USDT": 2,
         "Ethereum": 1,
         "USDC": 1,
-        "Sponsors y recursos externos": 5
+        "Sponsors y recursos externos": 2
       },
-      "providers": 12
+      "providers": 9
     },
     {
       "date": "20260921",
@@ -4943,22 +4943,22 @@
     },
     {
       "date": "20261009",
-      "total": 85,
+      "total": 82,
       "sources": {
-        "provider_click": 66,
-        "click": 18,
+        "provider_click": 65,
+        "click": 16,
         "sponsor_click": 1
       },
       "categories": {
-        "Dólar": 49,
+        "Dólar": 48,
         "USDT": 10,
         "USDC": 5,
         "Bitcoin": 1,
-        "Remesas": 2,
         "Página Amiga": 16,
-        "Sponsors y recursos externos": 2
+        "Remesas": 1,
+        "Sponsors y recursos externos": 1
       },
-      "providers": 25
+      "providers": 24
     },
     {
       "date": "20261010",
@@ -5919,23 +5919,23 @@
     },
     {
       "date": "20261205",
-      "total": 156,
+      "total": 80,
       "sources": {
-        "click": 86,
         "provider_click": 63,
-        "sponsor_click": 7
+        "sponsor_click": 7,
+        "click": 10
       },
       "categories": {
-        "Página Amiga": 79,
         "Dólar": 49,
         "Sponsors y recursos externos": 10,
         "Remesas": 1,
         "USDT": 6,
         "USDC": 3,
         "Otros enlaces": 4,
-        "Bitcoin": 4
+        "Bitcoin": 4,
+        "Página Amiga": 3
       },
-      "providers": 23
+      "providers": 22
     },
     {
       "date": "20261206",
@@ -6046,19 +6046,19 @@
   "monthly": [
     {
       "month": "202608",
-      "total": 1179,
+      "total": 1176,
       "sources": {
         "sponsor_click": 220,
-        "provider_click": 734,
-        "click": 225
+        "provider_click": 733,
+        "click": 223
       },
       "categories": {
         "Sponsors y recursos externos": 233,
         "USDC": 40,
-        "Remesas": 6,
+        "Remesas": 5,
         "Dólar": 547,
         "USDT": 103,
-        "Página Amiga": 202,
+        "Página Amiga": 200,
         "Bitcoin": 34,
         "Ethereum": 14
       },
@@ -6066,17 +6066,17 @@
     },
     {
       "month": "202609",
-      "total": 2412,
+      "total": 2407,
       "sources": {
-        "provider_click": 1653,
-        "click": 480,
-        "sponsor_click": 279
+        "provider_click": 1652,
+        "click": 477,
+        "sponsor_click": 278
       },
       "categories": {
         "Dólar": 1269,
         "Página Amiga": 437,
-        "Sponsors y recursos externos": 312,
-        "Remesas": 19,
+        "Sponsors y recursos externos": 308,
+        "Remesas": 18,
         "USDC": 61,
         "USDT": 228,
         "Bitcoin": 65,
@@ -6086,21 +6086,21 @@
     },
     {
       "month": "202610",
-      "total": 2157,
+      "total": 2154,
       "sources": {
-        "provider_click": 1654,
-        "click": 399,
+        "provider_click": 1653,
+        "click": 397,
         "sponsor_click": 104
       },
       "categories": {
-        "Dólar": 1272,
+        "Dólar": 1271,
         "Página Amiga": 366,
         "USDT": 241,
         "USDC": 105,
         "Ethereum": 5,
         "Bitcoin": 18,
-        "Sponsors y recursos externos": 132,
-        "Remesas": 18
+        "Sponsors y recursos externos": 131,
+        "Remesas": 17
       },
       "providers": 44
     },
@@ -6126,14 +6126,14 @@
     },
     {
       "month": "202612",
-      "total": 1797,
+      "total": 1721,
       "sources": {
-        "click": 515,
+        "click": 439,
         "provider_click": 1182,
         "sponsor_click": 100
       },
       "categories": {
-        "Página Amiga": 498,
+        "Página Amiga": 422,
         "Dólar": 1030,
         "Sponsors y recursos externos": 108,
         "USDC": 77,
@@ -6146,5 +6146,5 @@
       "providers": 57
     }
   ],
-  "generated_at": "2026-12-12T20:11:07.288Z"
+  "generated_at": "2026-12-12T22:20:58.240Z"
 }
