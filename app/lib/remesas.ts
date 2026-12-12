@@ -67,6 +67,7 @@ const COMPANY_DISPLAY_NAMES: Record<string, string> = {
   ripio: "Ripio",
   lbfinanzas: "LB Finanzas",
   letsbit: "LB Finanzas",
+  peanut: "Peanut",
 };
 
 /** Mapeo remesa → cotización ComparaDolar para la columna "Vendes a". */
@@ -83,6 +84,7 @@ export const REMESA_QUOTE_MAP: Record<string, RemesaQuoteMapping> = {
   ripio: { asset: "usdc", slug: "ripio" },
   lbfinanzas: { asset: "usdc", slug: "letsbit" },
   letsbit: { asset: "usdc", slug: "letsbit" },
+  peanut: { asset: "usdc", slug: "peanut" },
 };
 
 const REMESA_INSTITUTIONS: Record<string, RemesaInstitutionMeta> = {
@@ -160,6 +162,11 @@ const REMESA_INSTITUTIONS: Record<string, RemesaInstitutionMeta> = {
     displayName: "LB Finanzas",
     logo: "https://api.argentinadatos.com/static/logos/letsbit.png",
     url: "https://lbfinanzas.com/?ref=comparadolar",
+  },
+  peanut: {
+    displayName: "Peanut",
+    logo: "https://api.argentinadatos.com/static/logos/peanut.svg",
+    url: "https://peanut.me/?ref=comparadolar",
   },
 };
 
