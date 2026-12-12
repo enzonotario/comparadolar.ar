@@ -38,7 +38,28 @@ export const OPEN_DATA_NAV: readonly OpenDataNavGroup[] = [
         icon: "i-lucide-smartphone",
       },
       { id: "visitas-canales", label: "Canales", icon: "i-lucide-signpost" },
+      {
+        id: "visitas-geo",
+        label: "Países y regiones",
+        icon: "i-lucide-map-pin",
+      },
+      {
+        id: "visitas-nuevos",
+        label: "Nuevos y recurrentes",
+        icon: "i-lucide-repeat",
+      },
+      {
+        id: "visitas-so",
+        label: "Sistemas operativos",
+        icon: "i-lucide-monitor-smartphone",
+      },
+      { id: "visitas-horas", label: "Horario", icon: "i-lucide-clock" },
       { id: "visitas-paginas", label: "Páginas", icon: "i-lucide-file-text" },
+      {
+        id: "visitas-entrada",
+        label: "Páginas de entrada",
+        icon: "i-lucide-log-in",
+      },
     ],
   },
   {
@@ -69,6 +90,16 @@ export const OPEN_DATA_NAV: readonly OpenDataNavGroup[] = [
         id: "clics-evolucion",
         label: "Evolución por proveedor",
         icon: "i-lucide-chart-spline",
+      },
+    ],
+  },
+  {
+    label: "Interacciones",
+    items: [
+      {
+        id: "interacciones",
+        label: "App, alertas y búsqueda",
+        icon: "i-lucide-mouse-pointer-click",
       },
     ],
   },

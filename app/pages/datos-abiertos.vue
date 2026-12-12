@@ -3,6 +3,7 @@ import type { TabsItem } from "@nuxt/ui";
 import OpenDataDailyBarChart from "~/components/open-data/OpenDataDailyBarChart.vue";
 import OpenDataMultiLineChart from "~/components/open-data/OpenDataMultiLineChart.vue";
 import OpenDataTrafficSection from "~/components/open-data/OpenDataTrafficSection.vue";
+import OpenDataInteractionsSection from "~/components/open-data/OpenDataInteractionsSection.vue";
 import OpenDataPeriodSelector from "~/components/open-data/OpenDataPeriodSelector.vue";
 import OpenDataDonutChart from "~/components/open-data/OpenDataDonutChart.vue";
 import OpenDataEndpointList from "~/components/open-data/OpenDataEndpointList.vue";
@@ -1080,6 +1081,8 @@ function removeProvider(provider: string) {
         </div>
       </div>
 
+      <OpenDataInteractionsSection :period="period" />
+
       <UCard id="datos" :class="ANCHOR">
         <template #header>
           <div class="space-y-1">
@@ -1135,6 +1138,25 @@ function removeProvider(provider: string) {
             <li>
               <strong>Actualización:</strong> los datos se generan una vez por
               día desde Google Analytics y llegan hasta el último día completo.
+            </li>
+            <li>
+              <strong>Solo el sitio publicado:</strong> se cuentan únicamente
+              las visitas a comparadolar.ar y www.comparadolar.ar. Las de
+              entornos de desarrollo y versiones de prueba quedan excluidas,
+              también del historial.
+            </li>
+            <li>
+              <strong>Visitas muy cortas:</strong> Google Analytics se carga
+              cuando la página termina de cargar o con la primera interacción,
+              para no hacerla más lenta. Por eso las visitas de apenas unos
+              segundos pueden quedar levemente subcontadas.
+            </li>
+            <li>
+              <strong>Interacciones:</strong> los eventos usan solo valores de
+              listas cerradas (moneda, sección, resultado elegido); nunca el
+              texto de una búsqueda ni datos personales. Los desgloses por
+              parámetro aparecen cuando el parámetro se registra en Google
+              Analytics.
             </li>
           </ul>
         </div>

@@ -14,6 +14,7 @@ describe("OPEN_DATA_NAV", () => {
       undefined,
       "Visitas",
       "Clics salientes",
+      "Interacciones",
       "Datos",
     ]);
   });
