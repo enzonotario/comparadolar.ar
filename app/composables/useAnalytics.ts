@@ -1,4 +1,17 @@
 import type { AnalyticsCategory } from "~/lib/analytics-categories";
+import {
+  currencySelectParams,
+  INTERACTION_EVENTS,
+  notificationParams,
+  notificationTestParams,
+  pwaInstallParams,
+  searchSelectParams,
+  sectionSelectParams,
+  type NotificationTestOutcome,
+  type PwaInstallOutcome,
+  type PwaInstallPlacement,
+  type SearchResultType,
+} from "~/lib/analytics-events";
 
 /** Sent when a caller omits `contentType`; callers should pass an explicit category. */
 const FALLBACK_CONTENT_TYPE = "link";
@@ -51,8 +64,79 @@ export function useAnalytics() {
     });
   }
 
+  // Interaction events (`~/lib/analytics-events`): bucketed parameters only.
+
+  /** Native install prompt answered (only sent when the browser showed it). */
+  function trackPwaInstall(
+    outcome: PwaInstallOutcome,
+    placement: PwaInstallPlacement,
+  ) {
+    gtag(
+      "event",
+      INTERACTION_EVENTS.pwaInstall,
+      pwaInstallParams(outcome, placement),
+    );
+  }
+
+  /** Top 3 alerts turned on/off: one event per affected currency. */
+  function trackNotificationSubscription(
+    action: "subscribe" | "unsubscribe",
+    currencies: Iterable<string>,
+  ) {
+    const event =
+      action === "subscribe"
+        ? INTERACTION_EVENTS.notificationSubscribe
+        : INTERACTION_EVENTS.notificationUnsubscribe;
+    for (const params of notificationParams(currencies))
+      gtag("event", event, params);
+  }
+
+  function trackNotificationTest(outcome: NotificationTestOutcome) {
+    gtag(
+      "event",
+      INTERACTION_EVENTS.notificationTest,
+      notificationTestParams(outcome),
+    );
+  }
+
+  /** Switch to another top-level tab (Comparar, Terminal, Gráficos, Remesas). */
+  function trackSectionSelect(section: string) {
+    gtag(
+      "event",
+      INTERACTION_EVENTS.sectionSelect,
+      sectionSelectParams(section),
+    );
+  }
+
+  /** Switch to another currency tab. */
+  function trackCurrencySelect(currency: string) {
+    gtag(
+      "event",
+      INTERACTION_EVENTS.currencySelect,
+      currencySelectParams(currency),
+    );
+  }
+
+  /** Result picked in the global search; the typed query is never sent. */
+  function trackSearchSelect(params: {
+    resultType: SearchResultType;
+    resultId: string;
+  }) {
+    gtag(
+      "event",
+      INTERACTION_EVENTS.searchSelect,
+      searchSelectParams(params.resultType, params.resultId),
+    );
+  }
+
   return {
     trackProviderClick,
     trackSponsorClick,
+    trackPwaInstall,
+    trackNotificationSubscription,
+    trackNotificationTest,
+    trackSectionSelect,
+    trackCurrencySelect,
+    trackSearchSelect,
   };
 }

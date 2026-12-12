@@ -13,8 +13,14 @@ const props = withDefaults(
 const { getCurrentCurrency, getFullRoute, getCurrentSection } = useNavigation();
 const { buildRouteWithState } = useTerminalState();
 
+const { trackCurrencySelect } = useAnalytics();
+
 const isActive = (currency: CurrencyType) => {
   return getCurrentCurrency() === currency;
+};
+
+const handleSelect = (currency: CurrencyType) => {
+  if (!isActive(currency)) trackCurrencySelect(currency);
 };
 
 const getCurrencyRoute = (currency: CurrencyType) => {
@@ -47,6 +53,7 @@ const showUsdFilters = computed(
         size="sm"
         :to="getCurrencyRoute(currency.value)"
         class="transition-all duration-200"
+        @click="handleSelect(currency.value)"
       >
         <UIcon :name="currency.icon" class="mr-2" />
         {{ currency.label }}

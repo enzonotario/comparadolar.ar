@@ -50,7 +50,11 @@ export function usePwaInstall() {
     });
   }
 
-  const install = async () => {
+  /**
+   * Shows the browser's install prompt. Resolves to the user's answer, or `false` when there
+   * is no prompt to show (the caller then explains how to install manually).
+   */
+  const install = async (): Promise<false | "accepted" | "dismissed"> => {
     if (!import.meta.client) return false;
 
     const prompt = installPrompt.value || window.__comparadolarInstallPrompt;
@@ -67,7 +71,7 @@ export function usePwaInstall() {
     installPrompt.value = null;
     window.__comparadolarInstallPrompt = undefined;
 
-    return true;
+    return choice?.outcome === "accepted" ? "accepted" : "dismissed";
   };
 
   const applyUpdate = async () => {

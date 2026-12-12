@@ -1,5 +1,10 @@
 <script setup lang="ts">
 const { navigationItems } = useNavigationItems();
+const { trackSectionSelect } = useAnalytics();
+
+function handleSelect(link: { value: string; active: boolean }) {
+  if (!link.active) trackSectionSelect(link.value);
+}
 </script>
 
 <template>
@@ -13,6 +18,7 @@ const { navigationItems } = useNavigationItems();
       color="neutral"
       size="sm"
       :to="link.to"
+      @click="handleSelect(link)"
       :class="[
         'h-full shrink-0 inline-flex items-center transition-all duration-200 rounded-none',
         link.active

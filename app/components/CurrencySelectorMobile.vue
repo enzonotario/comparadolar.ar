@@ -4,8 +4,14 @@ import { currencies } from "@/lib/currencies-config";
 
 const { getCurrentCurrency, getFullRoute, getCurrentSection } = useNavigation();
 
+const { trackCurrencySelect } = useAnalytics();
+
 const isActive = (currency: CurrencyType) => {
   return getCurrentCurrency() === currency;
+};
+
+const handleSelect = (currency: CurrencyType) => {
+  if (!isActive(currency)) trackCurrencySelect(currency);
 };
 
 const getCurrencyRoute = (currency: CurrencyType) => {
@@ -21,6 +27,7 @@ const getCurrencyRoute = (currency: CurrencyType) => {
       v-for="currency in currencies"
       :key="currency.value"
       :to="getCurrencyRoute(currency.value)"
+      @click="handleSelect(currency.value)"
       class="flex items-center gap-3 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors px-3 py-3 rounded-md"
       :class="{
         'text-indigo-600 dark:text-indigo-400 font-semibold bg-indigo-50 dark:bg-indigo-900/20':

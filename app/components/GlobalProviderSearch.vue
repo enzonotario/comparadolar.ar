@@ -9,9 +9,15 @@ import {
   useProvidersCatalogRegistry,
 } from "~/composables/useProvidersCatalog";
 import { getResizedImageUrl, isSvgImageUrl } from "~/lib/image-url";
-
+import type { SearchResultType } from "~/lib/analytics-events";
 
 const route = useRoute();
+const { trackSearchSelect } = useAnalytics();
+
+/** Records the picked result (catalog id and type only, never the typed query). */
+function trackResult(resultType: SearchResultType, resultId: string) {
+  return () => trackSearchSelect({ resultType, resultId });
+}
 
 const showPalette = computed(() => route.path !== "/sumarse");
 
@@ -108,15 +114,12 @@ const CURRENCY_COMPARE_PAGES = validCurrencies.map((currency) => {
   };
 });
 
-
 const open = ref(false);
 const bootstrapping = ref(false);
 
 /** Opina CSAT mounts at z-index ~max with aria-modal and covers the search palette. */
 function dismissOpinaOverlay() {
-  (
-    window as Window & { Opina?: { hide?: () => void } }
-  ).Opina?.hide?.();
+  (window as Window & { Opina?: { hide?: () => void } }).Opina?.hide?.();
 }
 
 watch(open, async (isOpen) => {
@@ -130,8 +133,6 @@ watch(open, async (isOpen) => {
   }
 });
 
-
-
 const paletteGroups = computed(() => {
   type Item = {
     id: string;
@@ -143,6 +144,7 @@ const paletteGroups = computed(() => {
     external?: boolean;
     icon?: string;
     avatar?: { src: string };
+    onSelect?: () => void;
   };
 
   const groups: { id: string; label: string; items: Item[] }[] = [
@@ -156,6 +158,7 @@ const paletteGroups = computed(() => {
         description: page.description,
         to: page.to,
         icon: page.icon,
+        onSelect: trackResult("compare", page.id),
       })),
     },
     {
@@ -168,6 +171,7 @@ const paletteGroups = computed(() => {
         description: page.description,
         to: page.to,
         icon: page.icon,
+        onSelect: trackResult("page", page.id),
         ...("target" in page ? { target: page.target } : {}),
         ...("external" in page ? { external: page.external } : {}),
       })),
@@ -197,6 +201,7 @@ const paletteGroups = computed(() => {
           suffix: cfg.label,
           description: [p.slug, alias].filter(Boolean).join(" / "),
           to: getProviderEntityPath(c, p.slug),
+          onSelect: trackResult("provider", `${c}-${p.slug}`),
           // SVG via IPX 500 (css-tree); wsrv rasterizes them so UAvatar/NuxtImg works.
           avatar: p.logoUrl
             ? {
@@ -205,7 +210,6 @@ const paletteGroups = computed(() => {
                   : p.logoUrl,
               }
             : undefined,
-
         };
       }),
     });

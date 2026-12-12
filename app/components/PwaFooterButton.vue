@@ -18,6 +18,8 @@ const {
   checkForUpdate,
 } = usePwaInstall();
 
+const { trackPwaInstall } = useAnalytics();
+
 const showInstructions = ref(false);
 
 const buttonLabel = computed(() => {
@@ -60,8 +62,11 @@ const handleClick = async () => {
   }
 
   if (!isInstalled.value) {
-    const prompted = await install();
-    if (prompted) return;
+    const outcome = await install();
+    if (outcome) {
+      trackPwaInstall(outcome, "footer");
+      return;
+    }
   }
 
   showInstructions.value = !showInstructions.value;

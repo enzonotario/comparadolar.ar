@@ -28,6 +28,16 @@ const {
 } = useTop3Notifications();
 
 const toast = useToast();
+const {
+  trackPwaInstall,
+  trackNotificationSubscription,
+  trackNotificationTest,
+} = useAnalytics();
+
+const handleInstallClick = async () => {
+  const outcome = await install();
+  if (outcome) trackPwaInstall(outcome, "notifications-menu");
+};
 
 const notifyModes: Array<{ value: Top3NotificationMode; label: string }> = [
   { value: "both", label: "Compra y venta" },
@@ -85,11 +95,17 @@ const notifySyncResult = (ok: boolean) => {
 
 const handleEnableClick = async () => {
   if (preferences.value.enabled && permission.value === "granted") {
+    const followed = [...enabledCurrencies.value];
     await setEnabled(false);
+    trackNotificationSubscription("unsubscribe", followed);
     return;
   }
 
-  notifyEnableResult(await requestPermission());
+  const result = await requestPermission();
+  if (result === "enabled") {
+    trackNotificationSubscription("subscribe", enabledCurrencies.value);
+  }
+  notifyEnableResult(result);
 };
 
 const handleModeChange = async (event: Event) => {
@@ -101,7 +117,15 @@ const handleModeChange = async (event: Event) => {
 const handleCurrencyChange = async (
   currency: (typeof currencies)[number]["value"],
 ) => {
-  notifySyncResult(await toggleCurrency(currency));
+  const active = preferences.value.enabled && permission.value === "granted";
+  const ok = await toggleCurrency(currency);
+  if (active && ok) {
+    trackNotificationSubscription(
+      enabledCurrencies.value.has(currency) ? "subscribe" : "unsubscribe",
+      [currency],
+    );
+  }
+  notifySyncResult(ok);
 };
 
 const handleTestClick = async () => {
@@ -127,12 +151,12 @@ const handleTestClick = async () => {
   }
 
   const ok = await sendTestNotification();
+  trackNotificationTest(ok ? "sent" : "failed");
 
   if (!ok) {
     toast.add({
       title: "No se pudo enviar la prueba",
-      description:
-        "Activá las alertas e intentá de nuevo en unos segundos.",
+      description: "Activá las alertas e intentá de nuevo en unos segundos.",
       color: "error",
       icon: "i-lucide-bell-off",
     });
@@ -205,7 +229,7 @@ const handleTestClick = async () => {
               size="xs"
               color="primary"
               variant="soft"
-              @click.stop="install"
+              @click.stop="handleInstallClick"
             >
               Instalar
             </UButton>
