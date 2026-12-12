@@ -105,10 +105,6 @@ const handleCurrencyChange = async (
 };
 
 const handleTestClick = async () => {
-  if (permission.value === "default") {
-    notifyEnableResult(await requestPermission());
-  }
-
   if (permission.value === "denied") {
     toast.add({
       title: "Notificaciones bloqueadas",
@@ -120,15 +116,33 @@ const handleTestClick = async () => {
     return;
   }
 
-  if (permission.value !== "granted") return;
+  if (enabledCurrencies.value.size === 0) {
+    toast.add({
+      title: "Elegí al menos una moneda",
+      description: "La prueba usa el Top 3 de las monedas que seguís.",
+      color: "warning",
+      icon: "i-lucide-bell-off",
+    });
+    return;
+  }
 
-  await sendTestNotification();
+  const ok = await sendTestNotification();
+
+  if (!ok) {
+    toast.add({
+      title: "No se pudo enviar la prueba",
+      description:
+        "Activá las alertas e intentá de nuevo en unos segundos.",
+      color: "error",
+      icon: "i-lucide-bell-off",
+    });
+    return;
+  }
 
   toast.add({
     title: "Prueba enviada",
-    description: preferences.value.enabled
-      ? "Las alertas llegan aunque tengas la app cerrada."
-      : "Activa las alertas para recibir los cambios del Top 3.",
+    description:
+      "Es el Top 3 actual, con flechas y variación como una alerta real.",
     color: "success",
     icon: "i-lucide-check",
   });

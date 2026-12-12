@@ -72,27 +72,6 @@ async function serviceWorkerRegistration(): Promise<ServiceWorkerRegistration> {
   }
 }
 
-async function showTestNotification() {
-  if (Notification.permission !== "granted") return false;
-
-  const options: NotificationOptions = {
-    body: "Las alertas del Top 3 están funcionando correctamente.",
-    icon: "/assets/icons/icon-192.png",
-    badge: "/assets/favicon.png",
-    tag: "top3-test",
-    data: { url: "/" },
-  };
-
-  if ("serviceWorker" in navigator) {
-    const registration = await serviceWorkerRegistration();
-    await registration.showNotification("Prueba de ComparaDólar", options);
-    return true;
-  }
-
-  new Notification("Prueba de ComparaDólar", options);
-  return true;
-}
-
 /**
  * Top 3 alerts delivered by Web Push: the API (api.comparadolar.ar) detects
  * ranking changes and pushes them, so alerts arrive with the app closed.
@@ -299,6 +278,38 @@ export function useTop3Notifications() {
     return resyncIfEnabled();
   };
 
+  /**
+   * Asks the API for a real Top 3 push (latest ranking vs this subscription's
+   * baseline: arrows, %, buy/sell). Requires an active push subscription.
+   */
+  const sendTestNotification = async (): Promise<boolean> => {
+    if (Notification.permission !== "granted") return false;
+    if (!supportsPush.value) return false;
+
+    try {
+      if (!preferences.value.enabled) {
+        const result = await enable();
+        if (result !== "enabled") return false;
+      } else {
+        await syncSubscription();
+      }
+
+      const registration = await serviceWorkerRegistration();
+      const subscription = await registration.pushManager.getSubscription();
+      if (!subscription) return false;
+
+      await $fetch(`${apiBase}/push/test`, {
+        method: "POST",
+        body: { endpoint: subscription.endpoint },
+      });
+      return true;
+    } catch (error) {
+      if (error instanceof PushUnavailableError) pushAvailable.value = false;
+      console.warn("No se pudo enviar la notificación de prueba", error);
+      return false;
+    }
+  };
+
   if (import.meta.client) {
     onMounted(() => {
       preferences.value = loadPreferences();
@@ -324,6 +335,6 @@ export function useTop3Notifications() {
     setEnabled,
     toggleCurrency,
     setNotifyOn,
-    sendTestNotification: showTestNotification,
+    sendTestNotification,
   };
 }
