@@ -77,6 +77,32 @@ export interface TrafficBreakdown extends TrafficRange {
   }>;
 }
 
+export interface TrafficGeo extends TrafficRange {
+  /** `key` is the ISO 3166-1 alpha-2 country code. */
+  countries: TrafficBreakdown["rows"];
+  /** `key` is GA's (English) region name; `country` its ISO code. */
+  regions: Array<TrafficBreakdown["rows"][number] & { country: string }>;
+}
+
+export interface TrafficLandingPages extends TrafficRange {
+  pages: Array<{
+    path: string;
+    section: string;
+    sessions: number;
+    active_users: number;
+    page_views: number;
+  }>;
+}
+
+export interface TrafficHours extends TrafficRange {
+  hours: Array<{
+    hour: number;
+    active_users: number;
+    sessions: number;
+    page_views: number;
+  }>;
+}
+
 /** Breakdown file: the 30-day payload at the top level plus every period under `windows`. */
 export type Windowed<T> = T & {
   windows?: Partial<Record<TrafficWindowKey, T>>;
@@ -195,4 +221,81 @@ export function findWindow(
   key: TrafficWindowKey,
 ): TrafficWindow | undefined {
   return summary?.windows.find((window) => window.key === key);
+}
+
+const NEW_VS_RETURNING_LABELS: Record<string, string> = {
+  new: "Nuevos",
+  returning: "Recurrentes",
+  "(not set)": "Sin determinar",
+};
+
+export function newVsReturningLabel(key: string): string {
+  return NEW_VS_RETURNING_LABELS[key] ?? key;
+}
+
+let countryNames: Intl.DisplayNames | null | undefined;
+
+/** `AR` → `Argentina` (Spanish name); unknown codes are returned as they are. */
+export function countryLabel(code: string): string {
+  if (!/^[A-Z]{2}$/.test(code))
+    return code === "(not set)" ? "Sin determinar" : code;
+  if (countryNames === undefined) {
+    try {
+      countryNames = new Intl.DisplayNames(["es"], { type: "region" });
+    } catch {
+      countryNames = null;
+    }
+  }
+  return countryNames?.of(code) ?? code;
+}
+
+/** GA's English names of the Argentine provinces → Spanish. */
+const AR_REGION_LABELS: Record<string, string> = {
+  "Buenos Aires": "Ciudad de Buenos Aires",
+  "Buenos Aires Province": "Provincia de Buenos Aires",
+  "Catamarca Province": "Catamarca",
+  "Chaco Province": "Chaco",
+  "Chubut Province": "Chubut",
+  "Cordoba Province": "Córdoba",
+  "Corrientes Province": "Corrientes",
+  "Entre Rios Province": "Entre Ríos",
+  "Formosa Province": "Formosa",
+  "Jujuy Province": "Jujuy",
+  "La Pampa Province": "La Pampa",
+  "La Rioja Province": "La Rioja",
+  "Mendoza Province": "Mendoza",
+  "Misiones Province": "Misiones",
+  "Neuquen Province": "Neuquén",
+  "Rio Negro Province": "Río Negro",
+  "Salta Province": "Salta",
+  "San Juan Province": "San Juan",
+  "San Luis Province": "San Luis",
+  "Santa Cruz Province": "Santa Cruz",
+  "Santa Fe Province": "Santa Fe",
+  "Santiago del Estero Province": "Santiago del Estero",
+  "Tierra del Fuego Province": "Tierra del Fuego",
+  "Tucuman Province": "Tucumán",
+};
+
+/** Region label: Spanish names for Argentina, GA's name plus the country elsewhere. */
+export function regionLabel(region: string, country: string): string {
+  if (region === "(not set)") return "Sin determinar";
+  if (country === "AR") return AR_REGION_LABELS[region] ?? region;
+  return `${region} (${countryLabel(country)})`;
+}
+
+/** `9` → `09 h`. */
+export function formatHour(hour: number): string {
+  return `${hour.toString().padStart(2, "0")} h`;
+}
+
+/** Hour with the most sessions, or undefined without sessions. */
+export function peakHour(
+  hours: ReadonlyArray<{ hour: number; sessions: number }>,
+): number | undefined {
+  let best: { hour: number; sessions: number } | undefined;
+  for (const row of hours) {
+    if (row.sessions > 0 && (!best || row.sessions > best.sessions)) best = row;
+  }
+  return best?.hour;
 }

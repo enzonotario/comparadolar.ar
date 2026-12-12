@@ -269,6 +269,47 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
       "Usuarios, sesiones y páginas vistas por canal de adquisición. En la raíz, los últimos 30 días; en windows, cada período.",
     traffic: true,
   },
+  {
+    file: "traffic-geo.json",
+    title: "Visitas por país y región",
+    description:
+      "Usuarios, sesiones y páginas vistas de los 30 países (código ISO, countries) y las 30 regiones o provincias (regions, con el país) con más sesiones. En la raíz, los últimos 30 días; en windows, cada período.",
+    traffic: true,
+  },
+  {
+    file: "traffic-new-returning.json",
+    title: "Visitas nuevas y recurrentes",
+    description:
+      "Usuarios, sesiones y páginas vistas de visitantes nuevos (new) y recurrentes (returning). En la raíz, los últimos 30 días; en windows, cada período.",
+    traffic: true,
+  },
+  {
+    file: "traffic-landing-pages.json",
+    title: "Páginas de entrada",
+    description:
+      "Las 20 páginas por las que más sesiones empiezan, con usuarios y páginas vistas. En la raíz, los últimos 30 días; en windows, cada período.",
+    traffic: true,
+  },
+  {
+    file: "traffic-hours.json",
+    title: "Visitas por hora del día",
+    description:
+      "Usuarios, sesiones y páginas vistas por hora (0 a 23, hora de Argentina). En la raíz, los últimos 30 días; en windows, cada período.",
+    traffic: true,
+  },
+  {
+    file: "traffic-os.json",
+    title: "Visitas por sistema operativo",
+    description:
+      "Usuarios, sesiones y páginas vistas por sistema operativo. En la raíz, los últimos 30 días; en windows, cada período.",
+    traffic: true,
+  },
+  {
+    file: "interactions.json",
+    title: "Interacciones",
+    description:
+      "Cantidad de eventos y usuarios por período de: instalación de la app (pwa_install), alertas del Top 3 (notification_subscribe, notification_unsubscribe, notification_test), cambios de sección (section_select) y de moneda (currency_select) y resultados elegidos en el buscador (search_select). Los desgloses por parámetro valen null hasta que el parámetro se registra en Google Analytics (ver dimensions).",
+  },
 ];
 
 export function openDataEndpointPath(file: string): string {

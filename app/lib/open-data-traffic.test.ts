@@ -4,9 +4,14 @@ import {
   buildMonthlyUsers,
   buildTrafficSeries,
   channelLabel,
+  countryLabel,
   deviceLabel,
   findWindow,
+  formatHour,
   formatYearMonth,
+  newVsReturningLabel,
+  peakHour,
+  regionLabel,
   type TrafficDailyRow,
 } from "./open-data-traffic";
 
@@ -99,5 +104,39 @@ describe("labels", () => {
     expect(findWindow(summary, "30d")?.active_users).toBe(3);
     expect(findWindow(summary, "7d")).toBeUndefined();
     expect(findWindow(null, "30d")).toBeUndefined();
+  });
+});
+
+describe("traffic breakdown labels", () => {
+  it("names countries in Spanish from their ISO code", () => {
+    expect(countryLabel("AR")).toBe("Argentina");
+    expect(countryLabel("US")).toBe("Estados Unidos");
+    expect(countryLabel("(not set)")).toBe("Sin determinar");
+    expect(countryLabel("Narnia")).toBe("Narnia");
+  });
+
+  it("names Argentine provinces in Spanish and qualifies foreign regions", () => {
+    expect(regionLabel("Buenos Aires", "AR")).toBe("Ciudad de Buenos Aires");
+    expect(regionLabel("Cordoba Province", "AR")).toBe("Córdoba");
+    expect(regionLabel("Florida", "US")).toBe("Florida (Estados Unidos)");
+    expect(regionLabel("(not set)", "AR")).toBe("Sin determinar");
+  });
+
+  it("labels new vs returning visitors", () => {
+    expect(newVsReturningLabel("new")).toBe("Nuevos");
+    expect(newVsReturningLabel("returning")).toBe("Recurrentes");
+    expect(newVsReturningLabel("(not set)")).toBe("Sin determinar");
+  });
+
+  it("formats hours and finds the busiest one", () => {
+    expect(formatHour(9)).toBe("09 h");
+    expect(
+      peakHour([
+        { hour: 0, sessions: 1 },
+        { hour: 11, sessions: 9 },
+        { hour: 12, sessions: 9 },
+      ]),
+    ).toBe(11);
+    expect(peakHour([{ hour: 3, sessions: 0 }])).toBe(undefined);
   });
 });

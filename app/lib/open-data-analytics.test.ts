@@ -50,6 +50,12 @@ describe("endpoint catalog", () => {
       "traffic-pages.json",
       "traffic-devices.json",
       "traffic-channels.json",
+      "traffic-geo.json",
+      "traffic-new-returning.json",
+      "traffic-landing-pages.json",
+      "traffic-hours.json",
+      "traffic-os.json",
+      "interactions.json",
     ]) {
       expect(catalog).toContain(file);
     }
