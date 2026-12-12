@@ -1,7 +1,8 @@
 /**
  * Site traffic (visits, users, page views) for the public JSON, queried from the GA4 Data API.
  *
- * Only aggregates are requested: no user-level dimensions, no geography.
+ * Only aggregates are requested: no user-level dimensions, and geography only down to
+ * country and region (province).
  *
  * Unique users are not additive, so each file uses GA's own number for its period:
  * - `traffic-daily.json`: `date` rows, users unique per day.
@@ -359,32 +360,121 @@ export function buildTopPages(pages: PageRow[], limit = 50) {
 
 export type BreakdownDimension =
   | "deviceCategory"
-  | "sessionDefaultChannelGroup";
+  | "sessionDefaultChannelGroup"
+  | "countryId"
+  | "newVsReturning"
+  | "operatingSystem"
+  | "landingPage"
+  | "hour";
 
+export interface BreakdownRow {
+  key: string;
+  active_users: number;
+  sessions: number;
+  page_views: number;
+}
+
+const BREAKDOWN_METRICS = [
+  { name: "activeUsers" },
+  { name: "sessions" },
+  { name: "screenPageViews" },
+];
+
+function breakdownMetrics(row: ReportRow) {
+  return {
+    active_users: Math.round(metricNumber(row, 0)),
+    sessions: Math.round(metricNumber(row, 1)),
+    page_views: Math.round(metricNumber(row, 2)),
+  };
+}
+
+/** Users, sessions and views per value of one dimension, top `limit` by sessions. */
 export async function fetchBreakdown(
   client: ReportClient,
   property: string,
   dimension: BreakdownDimension,
   window: DateWindow,
-) {
+  limit = 50,
+): Promise<BreakdownRow[]> {
   const rows = await runReportRows(client, {
     property,
     dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
     dimensions: [{ name: dimension }],
-    metrics: [
-      { name: "activeUsers" },
-      { name: "sessions" },
-      { name: "screenPageViews" },
-    ],
+    metrics: BREAKDOWN_METRICS,
     orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
-    limit: 50,
+    limit,
   });
   return rows.map((row) => ({
     key: row.dimensionValues?.[0]?.value || "(not set)",
-    active_users: Math.round(metricNumber(row, 0)),
-    sessions: Math.round(metricNumber(row, 1)),
-    page_views: Math.round(metricNumber(row, 2)),
+    ...breakdownMetrics(row),
   }));
+}
+
+export interface RegionRow extends BreakdownRow {
+  /** ISO 3166-1 alpha-2 code (`AR`). */
+  country: string;
+}
+
+/** Regions (provinces/states, GA's English names) with their country code, top by sessions. */
+export async function fetchRegions(
+  client: ReportClient,
+  property: string,
+  window: DateWindow,
+  limit = 30,
+): Promise<RegionRow[]> {
+  const rows = await runReportRows(client, {
+    property,
+    dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
+    dimensions: [{ name: "region" }, { name: "countryId" }],
+    metrics: BREAKDOWN_METRICS,
+    orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+    limit,
+  });
+  return rows.map((row) => ({
+    key: row.dimensionValues?.[0]?.value || "(not set)",
+    country: row.dimensionValues?.[1]?.value || "(not set)",
+    ...breakdownMetrics(row),
+  }));
+}
+
+/**
+ * The 24 hours of the day (GA property time zone), zero-filled and in order. Users are unique
+ * per hour bucket only.
+ */
+export function buildHours(rows: readonly BreakdownRow[]) {
+  const byHour = new Map<number, BreakdownRow>();
+  for (const row of rows) {
+    const hour = Number(row.key);
+    if (Number.isInteger(hour) && hour >= 0 && hour < 24) byHour.set(hour, row);
+  }
+  return Array.from({ length: 24 }, (_, hour) => {
+    const row = byHour.get(hour);
+    return {
+      hour,
+      active_users: row?.active_users ?? 0,
+      sessions: row?.sessions ?? 0,
+      page_views: row?.page_views ?? 0,
+    };
+  });
+}
+
+/**
+ * Top landing pages (first page of each session) with their section. Like `buildTopPages`,
+ * paths outside known sections are left out.
+ */
+export function buildLandingPages(rows: readonly BreakdownRow[], limit = 20) {
+  return rows
+    .map((row) => ({ ...row, section: sectionForPath(row.key) }))
+    .filter((row) => row.section !== "otras" && row.key.startsWith("/"))
+    .sort((a, b) => b.sessions - a.sessions)
+    .slice(0, limit)
+    .map((row) => ({
+      path: row.key,
+      section: row.section,
+      sessions: row.sessions,
+      active_users: row.active_users,
+      page_views: row.page_views,
+    }));
 }
 
 /**

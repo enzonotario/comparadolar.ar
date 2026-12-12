@@ -1,6 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  buildHours,
+  buildLandingPages,
   buildSections,
   buildTopPages,
   fetchTrafficWindows,
@@ -107,5 +109,45 @@ describe("pages and sections", () => {
     ]);
     assert.deepEqual((payload as any).rows, [2]);
     assert.deepEqual(Object.keys(payload.windows), ["7d", "30d"]);
+  });
+});
+
+describe("traffic breakdowns", () => {
+  const row = (key: string, sessions: number) => ({
+    key,
+    active_users: sessions,
+    sessions,
+    page_views: sessions * 2,
+  });
+
+  it("zero-fill the 24 hours in order and ignore invalid keys", () => {
+    const hours = buildHours([row("09", 5), row("23", 2), row("(not set)", 9)]);
+    assert.equal(hours.length, 24);
+    assert.deepEqual(
+      hours.map((h) => h.hour),
+      Array.from({ length: 24 }, (_, i) => i),
+    );
+    assert.equal(hours[9]!.sessions, 5);
+    assert.equal(hours[23]!.page_views, 4);
+    assert.equal(hours[0]!.sessions, 0);
+  });
+
+  it("keep known landing pages only, top N by sessions", () => {
+    const pages = buildLandingPages(
+      [
+        row("/usd", 3),
+        row("/", 10),
+        row("spam.example", 50),
+        row("/remesas", 7),
+      ],
+      2,
+    );
+    assert.deepEqual(
+      pages.map((p) => [p.path, p.section, p.sessions]),
+      [
+        ["/", "usd", 10],
+        ["/remesas", "remesas", 7],
+      ],
+    );
   });
 });
