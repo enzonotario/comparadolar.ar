@@ -6,6 +6,7 @@ import OpenDataRankedList, {
 } from "~/components/open-data/OpenDataRankedList.vue";
 import OpenDataDonutChart from "~/components/open-data/OpenDataDonutChart.vue";
 import OpenDataLoading from "~/components/open-data/OpenDataLoading.vue";
+import OpenDataHourlyBars from "~/components/open-data/OpenDataHourlyBars.vue";
 import { useOpenDataTraffic } from "~/composables/useOpenDataAnalytics";
 import {
   openDataPeriodDays,
@@ -29,8 +30,13 @@ import {
   buildMonthlyUsers,
   buildTrafficSeries,
   channelLabel,
+  countryLabel,
   deviceLabel,
   findWindow,
+  formatHour,
+  newVsReturningLabel,
+  peakHour,
+  regionLabel,
   TRAFFIC_SERIES,
 } from "~/lib/open-data-traffic";
 import {
@@ -234,6 +240,68 @@ const channelItems = computed<OpenDataRankedItem[]>(() => {
     hint: total > 0 ? percentFormat.format(row.sessions / total) : undefined,
   }));
 });
+
+function shareHint(sessions: number, total: number) {
+  return total > 0 ? percentFormat.format(sessions / total) : undefined;
+}
+
+const geo = computed(() => pickWindow(data.value?.geo, period.value));
+
+const countryItems = computed<OpenDataRankedItem[]>(() => {
+  const rows = geo.value?.countries ?? [];
+  const total = rows.reduce((sum, row) => sum + row.sessions, 0);
+  return rows.slice(0, 10).map((row) => ({
+    key: row.key,
+    label: countryLabel(row.key),
+    value: row.sessions,
+    hint: shareHint(row.sessions, total),
+  }));
+});
+
+const regionItems = computed<OpenDataRankedItem[]>(() =>
+  (geo.value?.regions ?? []).slice(0, 10).map((row) => ({
+    key: `${row.country}-${row.key}`,
+    label: regionLabel(row.key, row.country),
+    value: row.sessions,
+  })),
+);
+
+const RETURNING_COLORS: Record<string, string> = {
+  new: "#3b82f6",
+  returning: "#10b981",
+};
+
+const newReturningRows = computed(() => {
+  const rows = pickWindow(data.value?.newReturning, period.value)?.rows ?? [];
+  const total = rows.reduce((sum, row) => sum + row.sessions, 0);
+  return rows.map((row) => ({
+    key: row.key,
+    label: newVsReturningLabel(row.key),
+    sessions: row.sessions,
+    share: total > 0 ? row.sessions / total : 0,
+    color: RETURNING_COLORS[row.key] ?? "#a3a3a3",
+  }));
+});
+
+const osItems = computed<OpenDataRankedItem[]>(() => {
+  const rows = pickWindow(data.value?.os, period.value)?.rows ?? [];
+  const total = rows.reduce((sum, row) => sum + row.sessions, 0);
+  return rows.slice(0, 8).map((row) => ({
+    key: row.key,
+    label: row.key === "(not set)" ? "Sin determinar" : row.key,
+    value: row.sessions,
+    hint: shareHint(row.sessions, total),
+  }));
+});
+
+const hours = computed(
+  () => pickWindow(data.value?.hours, period.value)?.hours ?? [],
+);
+const busiestHour = computed(() => peakHour(hours.value));
+
+const landingPages = computed(
+  () => pickWindow(data.value?.landingPages, period.value)?.pages ?? [],
+);
 
 /** Breakdowns published before the per-period files only cover the last 30 days. */
 const breakdownMissing = computed(
@@ -445,6 +513,134 @@ const breakdownMissing = computed(
         </UCard>
       </div>
 
+      <UCard
+        v-if="countryItems.length || regionItems.length"
+        id="visitas-geo"
+        :class="ANCHOR"
+      >
+        <template #header>
+          <div>
+            <h3 class="text-base font-semibold">Países y regiones</h3>
+            <p class="text-sm text-muted">
+              Sesiones por país y por provincia o región en el período, según la
+              ubicación aproximada que estima Google Analytics.
+            </p>
+          </div>
+        </template>
+        <div class="grid gap-6 md:grid-cols-2">
+          <div v-if="countryItems.length" class="space-y-2">
+            <h4 class="text-xs font-medium uppercase text-muted">Países</h4>
+            <OpenDataRankedList
+              :items="countryItems"
+              label="Sesiones por país"
+              plain
+            />
+          </div>
+          <div v-if="regionItems.length" class="space-y-2">
+            <h4 class="text-xs font-medium uppercase text-muted">
+              Provincias y regiones
+            </h4>
+            <OpenDataRankedList
+              :items="regionItems"
+              label="Sesiones por provincia o región"
+              plain
+            />
+          </div>
+        </div>
+      </UCard>
+
+      <div class="grid gap-4 xl:grid-cols-2">
+        <UCard
+          v-if="newReturningRows.length"
+          id="visitas-nuevos"
+          :class="ANCHOR"
+        >
+          <template #header>
+            <div>
+              <h3 class="text-base font-semibold">Nuevos y recurrentes</h3>
+              <p class="text-sm text-muted">
+                Sesiones de visitantes que llegan por primera vez y de los que
+                vuelven.
+              </p>
+            </div>
+          </template>
+          <div
+            class="grid items-center gap-4 sm:grid-cols-[minmax(0,12rem)_1fr]"
+          >
+            <OpenDataDonutChart
+              :labels="newReturningRows.map((row) => row.label)"
+              :values="newReturningRows.map((row) => row.sessions)"
+              :colors="newReturningRows.map((row) => row.color)"
+              :center-label="
+                formatNumber(
+                  newReturningRows.reduce((sum, row) => sum + row.sessions, 0),
+                )
+              "
+              center-hint="sesiones"
+              height-class="h-48 w-full"
+              class="max-sm:mx-auto"
+            />
+            <ul class="space-y-2 min-w-0">
+              <li
+                v-for="row in newReturningRows"
+                :key="row.key"
+                class="flex items-center justify-between gap-3 text-sm"
+              >
+                <span class="flex items-center gap-2 min-w-0">
+                  <span
+                    class="size-2 rounded-full shrink-0"
+                    :style="{ background: row.color }"
+                  />
+                  <span class="truncate">{{ row.label }}</span>
+                </span>
+                <span class="tabular-nums shrink-0">
+                  {{ formatNumber(row.sessions) }}
+                  <span class="text-muted"
+                    >· {{ percentFormat.format(row.share) }}</span
+                  >
+                </span>
+              </li>
+            </ul>
+          </div>
+        </UCard>
+
+        <UCard v-if="osItems.length" id="visitas-so" :class="ANCHOR">
+          <template #header>
+            <div>
+              <h3 class="text-base font-semibold">Sistemas operativos</h3>
+              <p class="text-sm text-muted">
+                Sesiones por sistema operativo en el período.
+              </p>
+            </div>
+          </template>
+          <OpenDataRankedList
+            :items="osItems"
+            label="Sesiones por sistema operativo"
+            plain
+          />
+        </UCard>
+      </div>
+
+      <UCard v-if="hours.length" id="visitas-horas" :class="ANCHOR">
+        <template #header>
+          <div>
+            <h3 class="text-base font-semibold">Horario de las visitas</h3>
+            <p class="text-sm text-muted">
+              Sesiones por hora del día (hora de Argentina) en el período.
+              <template v-if="busiestHour != null">
+                La hora con más sesiones es la de las
+                {{ formatHour(busiestHour) }}.
+              </template>
+            </p>
+          </div>
+        </template>
+        <OpenDataHourlyBars
+          :hours="hours"
+          :peak="busiestHour"
+          label="Sesiones por hora del día"
+        />
+      </UCard>
+
       <UCard v-if="topPages.length" id="visitas-paginas" :class="ANCHOR">
         <template #header>
           <div>
@@ -487,6 +683,62 @@ const breakdownMissing = computed(
                 </th>
                 <td class="px-2 py-2 text-right tabular-nums">
                   {{ formatNumber(page.page_views) }}
+                </td>
+                <td
+                  class="px-4 py-2 text-right tabular-nums text-muted sm:pr-0"
+                >
+                  {{ formatNumber(page.active_users) }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </UCard>
+
+      <UCard v-if="landingPages.length" id="visitas-entrada" :class="ANCHOR">
+        <template #header>
+          <div>
+            <h3 class="text-base font-semibold">Páginas de entrada</h3>
+            <p class="text-sm text-muted">
+              Las 20 páginas por las que más sesiones empiezan en el período.
+            </p>
+          </div>
+        </template>
+        <div class="-mx-4 overflow-x-auto sm:mx-0">
+          <table class="w-full min-w-[28rem] text-sm">
+            <thead>
+              <tr
+                class="border-b border-default text-left text-xs uppercase text-muted"
+              >
+                <th scope="col" class="px-4 py-2 font-medium sm:pl-0">
+                  Página
+                </th>
+                <th scope="col" class="px-2 py-2 text-right font-medium">
+                  Sesiones
+                </th>
+                <th
+                  scope="col"
+                  class="px-4 py-2 text-right font-medium sm:pr-0"
+                >
+                  Usuarios
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-default">
+              <tr v-for="page in landingPages" :key="page.path">
+                <th scope="row" class="px-4 py-2 text-left font-normal sm:pl-0">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <UIcon
+                      :name="sectionIcon(page.section)"
+                      class="size-5 shrink-0 text-muted"
+                    />
+                    <NuxtLink :to="page.path" class="truncate hover:underline">
+                      {{ page.path }}
+                    </NuxtLink>
+                  </span>
+                </th>
+                <td class="px-2 py-2 text-right tabular-nums">
+                  {{ formatNumber(page.sessions) }}
                 </td>
                 <td
                   class="px-4 py-2 text-right tabular-nums text-muted sm:pr-0"

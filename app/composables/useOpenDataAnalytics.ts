@@ -16,9 +16,13 @@ import {
   type ProviderLogos,
   type ProvidersFile,
 } from "~/lib/open-data-icons";
+import type { InteractionsFile } from "~/lib/open-data-interactions";
 import type {
   TrafficBreakdown,
   TrafficDailyRow,
+  TrafficGeo,
+  TrafficHours,
+  TrafficLandingPages,
   TrafficMonthlyRow,
   TrafficPages,
   TrafficSections,
@@ -172,6 +176,11 @@ export interface OpenDataTraffic {
   pages: Windowed<TrafficPages> | null;
   devices: Windowed<TrafficBreakdown> | null;
   channels: Windowed<TrafficBreakdown> | null;
+  geo: Windowed<TrafficGeo> | null;
+  newReturning: Windowed<TrafficBreakdown> | null;
+  landingPages: Windowed<TrafficLandingPages> | null;
+  hours: Windowed<TrafficHours> | null;
+  os: Windowed<TrafficBreakdown> | null;
 }
 
 /**
@@ -182,23 +191,53 @@ export function useOpenDataTraffic() {
   const { data, status } = useAsyncData(
     "open-data-traffic",
     async (): Promise<OpenDataTraffic> => {
-      const [summary, daily, monthly, sections, pages, devices, channels] =
-        await Promise.all([
-          fetchOptionalFile<TrafficSummary>("traffic-summary.json", isObject),
-          fetchOptionalFile<TrafficDailyRow[]>("traffic-daily.json", isArray),
-          fetchOptionalFile<TrafficMonthlyRow[]>(
-            "traffic-monthly.json",
-            isArray,
-          ),
-          fetchOptionalFile<TrafficSections>("traffic-sections.json", isObject),
-          fetchOptionalFile<TrafficPages>("traffic-pages.json", isObject),
-          fetchOptionalFile<TrafficBreakdown>("traffic-devices.json", isObject),
-          fetchOptionalFile<TrafficBreakdown>(
-            "traffic-channels.json",
-            isObject,
-          ),
-        ]);
-      return { summary, daily, monthly, sections, pages, devices, channels };
+      const [
+        summary,
+        daily,
+        monthly,
+        sections,
+        pages,
+        devices,
+        channels,
+        geo,
+        newReturning,
+        landingPages,
+        hours,
+        os,
+      ] = await Promise.all([
+        fetchOptionalFile<TrafficSummary>("traffic-summary.json", isObject),
+        fetchOptionalFile<TrafficDailyRow[]>("traffic-daily.json", isArray),
+        fetchOptionalFile<TrafficMonthlyRow[]>("traffic-monthly.json", isArray),
+        fetchOptionalFile<TrafficSections>("traffic-sections.json", isObject),
+        fetchOptionalFile<TrafficPages>("traffic-pages.json", isObject),
+        fetchOptionalFile<TrafficBreakdown>("traffic-devices.json", isObject),
+        fetchOptionalFile<TrafficBreakdown>("traffic-channels.json", isObject),
+        fetchOptionalFile<TrafficGeo>("traffic-geo.json", isObject),
+        fetchOptionalFile<TrafficBreakdown>(
+          "traffic-new-returning.json",
+          isObject,
+        ),
+        fetchOptionalFile<TrafficLandingPages>(
+          "traffic-landing-pages.json",
+          isObject,
+        ),
+        fetchOptionalFile<TrafficHours>("traffic-hours.json", isObject),
+        fetchOptionalFile<TrafficBreakdown>("traffic-os.json", isObject),
+      ]);
+      return {
+        summary,
+        daily,
+        monthly,
+        sections,
+        pages,
+        devices,
+        channels,
+        geo,
+        newReturning,
+        landingPages,
+        hours,
+        os,
+      };
     },
     { server: false, lazy: true },
   );
@@ -213,6 +252,19 @@ export function useOpenDataTraffic() {
   );
 
   return { data, loading, hasData };
+}
+
+/** `interactions.json`, fetched on the client; `null` until the daily sync publishes it. */
+export function useOpenDataInteractions() {
+  const { data, status } = useAsyncData(
+    "open-data-interactions",
+    () => fetchOptionalFile<InteractionsFile>("interactions.json", isObject),
+    { server: false, lazy: true },
+  );
+  const loading = computed(
+    () => status.value === "idle" || status.value === "pending",
+  );
+  return { data, loading };
 }
 
 /**
