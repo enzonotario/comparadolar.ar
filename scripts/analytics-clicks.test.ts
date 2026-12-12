@@ -178,13 +178,11 @@ describe("windows", () => {
 
   it("aggregates totals, providers and previous totals per window", () => {
     const result = buildClickWindows(rows, clicks, ranges);
-    assert.equal(result.windows["7d"].total_clicks, 9);
-    assert.equal(result.windows["7d"].unique_providers, 2);
-    assert.deepEqual(
-      { total: result.windows["7d"].previous?.total_clicks },
-      { total: 0 },
-    );
-    assert.equal(result.windows.all.total_clicks, 10);
+    const week = result.windows["7d"]!;
+    assert.equal(week.total_clicks, 9);
+    assert.equal(week.unique_providers, 2);
+    assert.equal(week.previous?.total_clicks, 0);
+    assert.equal(result.windows.all!.total_clicks, 10);
     assert.equal(result.daily.at(-1)!.providers, 2);
     assert.deepEqual(
       result.monthly.map((m) => m.month),
