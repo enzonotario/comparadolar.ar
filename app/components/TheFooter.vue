@@ -2,6 +2,8 @@
 import type { FooterColumn } from "@nuxt/ui";
 import { getFaviconUrl } from "@/lib/favicon-config";
 import { SITE_CONFIG } from "@/lib/types";
+import { ANALYTICS_CATEGORY } from "@/lib/analytics-categories";
+import { outboundClickHandlers } from "@/lib/outbound-click";
 
 const year = new Date().getFullYear();
 
@@ -79,6 +81,23 @@ const friendlyPages = [
   { label: "enqueinvierto.ar", to: "https://enqueinvierto.ar" },
   { label: "betece.app", to: "https://betece.app" },
 ] as const;
+
+const { trackProviderClick } = useAnalytics();
+
+/**
+ * The generator files these under "Página Amiga" (by destination host, see
+ * `scripts/analytics-categories.ts`); the explicit category keeps the event self-describing.
+ */
+function friendlyPageHandlers(page: (typeof friendlyPages)[number]) {
+  return outboundClickHandlers(() =>
+    trackProviderClick({
+      providerName: page.label,
+      providerUrl: page.to,
+      section: "footer-friendly-pages",
+      contentType: ANALYTICS_CATEGORY.paginaAmiga,
+    }),
+  );
+}
 
 const socialLinks = [
   {
@@ -220,6 +239,7 @@ function openOpinaFeedback(ev?: MouseEvent) {
                   class="inline-block py-1 text-xs text-muted hover:text-default hover:underline underline-offset-2"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
+                  v-bind="friendlyPageHandlers(page)"
                 >
                   {{ page.label }}
                 </a>
