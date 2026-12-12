@@ -11,6 +11,14 @@ import {
   isProviderOffHours,
   resolveTradingHours,
 } from "@/lib/trading-hours";
+import { outboundClickHandlers } from "~/lib/outbound-click";
+
+const VOII_BANNER = {
+  sponsorName: "Banco Voii",
+  sponsorUrl: "https://voii.com.ar/",
+  bannerId: "voii-rate-row",
+  section: "rate-table",
+} as const;
 
 interface Props {
   rate: ExchangeRate;
@@ -57,6 +65,14 @@ const getSpreadPercentage = computed(() => {
   const spread = getSpread.value;
   const midPrice = (props.rate.ask! + props.rate.bid!) / 2;
   return ((spread / midPrice) * 100).toFixed(2);
+});
+
+const { trackSponsorClick } = useAnalytics();
+
+/** Stops the row's own click handler and records the sponsor click (also on middle-click). */
+const voiiBannerHandlers = outboundClickHandlers((event: MouseEvent) => {
+  event.stopPropagation();
+  trackSponsorClick(VOII_BANNER);
 });
 
 const handleImageError = (event: Event) => {
@@ -226,12 +242,12 @@ const handleImageError = (event: Event) => {
       </div>
 
       <a
-        href="https://voii.com.ar/"
+        :href="VOII_BANNER.sponsorUrl"
         target="_blank"
         rel="noopener noreferrer"
         class="voii-banner group relative mt-2 block w-full overflow-hidden rounded-md shadow-sm ring-1 ring-amber-300/70 transition hover:ring-amber-400 dark:ring-amber-600/50"
         aria-label="Banner Banco Voii (mockup)"
-        @click.stop
+        v-bind="voiiBannerHandlers"
       >
         <div
           class="absolute inset-0 bg-gradient-to-r from-[#FFD100] via-[#FFE566] to-[#FFF3B0]"

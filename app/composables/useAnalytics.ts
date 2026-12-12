@@ -37,13 +37,17 @@ export function useAnalytics() {
   function trackSponsorClick(params: {
     sponsorName: string;
     sponsorUrl: string;
-    bannerId: number;
+    /** Numeric id of a managed banner, or a fixed slug for hard-coded placements. */
+    bannerId: number | string;
+    /** Placement of the banner, e.g. `rate-table`. */
+    section?: string;
   }) {
     gtag("event", "sponsor_click", {
       event_category: "advertising",
       sponsor_name: params.sponsorName,
       link_url: params.sponsorUrl,
       banner_id: params.bannerId,
+      ...(params.section ? { section: params.section } : {}),
     });
   }
 
