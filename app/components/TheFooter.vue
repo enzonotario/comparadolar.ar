@@ -65,10 +65,16 @@ const friendlyPages = [
   { label: "comparapix.ar", to: "https://comparapix.ar" },
   { label: "comparatiendas.com.ar", to: "https://www.comparatiendas.com.ar/" },
   { label: "icons.com.ar", to: "https://icons.com.ar" },
-  { label: "dolarya.info", to: "https://dub.link/asxwg8M" },
-  { label: "argentinadatos.com", to: "https://dub.link/l58DNjJ" },
-  { label: "dolarito.ar", to: "https://dub.link/cCOI35S" },
-  { label: "impuestito.org", to: "https://dub.link/dh8pB0R" },
+  { label: "dolarya.info", to: "https://www.dolarya.info/?ref=comparadolar" },
+  {
+    label: "argentinadatos.com",
+    to: "https://argentinadatos.com/?ref=comparadolar",
+  },
+  { label: "dolarito.ar", to: "https://www.dolarito.ar/?ref=comparadolar" },
+  {
+    label: "impuestito.org",
+    to: "https://www.impuestito.org/?ref=comparadolar",
+  },
   { label: "enqueinvierto.ar", to: "https://enqueinvierto.ar" },
   { label: "betece.app", to: "https://betece.app" },
 ] as const;

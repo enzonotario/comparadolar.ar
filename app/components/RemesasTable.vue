@@ -4,6 +4,7 @@ import type { TableColumn } from "@nuxt/ui";
 import { useMediaQuery } from "@vueuse/core";
 import { useRouteQuery } from "@vueuse/router";
 import { RATE_DISPLAY } from "~/lib/rate-labels";
+import { ANALYTICS_CATEGORY } from "~/lib/analytics-categories";
 import {
   formatArsAmount,
   hasPositiveNumericValue,
@@ -39,6 +40,7 @@ function handleProviderClick(row: RemesaRow) {
     providerName: row.displayName,
     providerUrl: row.providerUrl,
     section: "remesas",
+    contentType: ANALYTICS_CATEGORY.remesas,
   });
 }
 

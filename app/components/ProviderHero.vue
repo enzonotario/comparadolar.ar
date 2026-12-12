@@ -2,6 +2,7 @@
 import { calculateSpread, formatCurrency } from "@/lib/utils";
 import type { ExchangeRate, ProviderInfo } from "@/lib/types";
 import { useAnalytics } from "@/composables/useAnalytics";
+import { analyticsCategoryForCurrency } from "@/lib/analytics-categories";
 import { RATE_DISPLAY, RATE_LABELS } from "@/lib/rate-labels";
 import { getProviderConditions } from "@/lib/provider-conditions";
 import { staleQuoteMessage } from "@/lib/quote-freshness";
@@ -89,7 +90,8 @@ const handleProviderClick = () => {
     providerName: displayName.value,
     providerUrl: providerUrl.value,
     section: "provider-hero",
-    contentType: "button",
+    contentType: analyticsCategoryForCurrency(props.currency) ?? "button",
+    contentDetail: props.currency,
   });
 };
 

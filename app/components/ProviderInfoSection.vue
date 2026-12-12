@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ExchangeRate, ProviderInfo } from "@/lib/types";
 import { useAnalytics } from "@/composables/useAnalytics";
+import { analyticsCategoryForCurrency } from "@/lib/analytics-categories";
 import {
   formatTradingHoursCompact,
   formatTradingHoursProse,
@@ -40,7 +41,8 @@ const handleProviderClick = () => {
     providerName: displayName.value,
     providerUrl: providerUrl.value,
     section: "provider-info",
-    contentType: "button",
+    contentType: analyticsCategoryForCurrency(props.currency) ?? "button",
+    contentDetail: props.currency,
   });
 };
 
