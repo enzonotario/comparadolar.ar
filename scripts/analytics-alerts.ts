@@ -5,7 +5,7 @@
  * Protocol (with a comparadolar.ar `page_location`, so the production hostname filter keeps
  * them):
  *   - `push_delivery`: one per recipient per send. Params `outcome` (sent|failed|expired),
- *     `currency`, `campaign` (top3|test).
+ *     `quote_currency`, `campaign` (top3|test).
  *   - `api_request`: only CLI/MCP requests. Params `client` (cli|mcp), `client_version`,
  *     `endpoint` (route template, e.g. /usd), `status_class` (2xx…).
  *
@@ -54,7 +54,7 @@ export const ALERTS_API_BREAKDOWNS: ReadonlyArray<
   {
     key: "push_currency",
     event: "push_delivery",
-    param: "currency",
+    param: "quote_currency",
     limit: 10,
   },
   {

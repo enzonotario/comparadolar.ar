@@ -95,7 +95,7 @@ describe("alerts & API window", () => {
   it("lists every parameter to register once", () => {
     assert.deepEqual(ALERTS_API_PARAMS, [
       "outcome",
-      "currency",
+      "quote_currency",
       "campaign",
       "client",
       "client_version",

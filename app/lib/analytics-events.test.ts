@@ -36,9 +36,9 @@ describe("interaction event params", () => {
 
   it("sends one notification event per distinct currency", () => {
     assert.deepEqual(notificationParams(["usd", "btc", "usd", "xyz"]), [
-      { currency: "usd" },
-      { currency: "btc" },
-      { currency: "other" },
+      { quote_currency: "usd" },
+      { quote_currency: "btc" },
+      { quote_currency: "other" },
     ]);
     assert.deepEqual(notificationParams([]), []);
     assert.deepEqual(notificationTestParams("sent"), { outcome: "sent" });
@@ -47,7 +47,7 @@ describe("interaction event params", () => {
   it("buckets sections and currencies", () => {
     assert.deepEqual(sectionSelectParams("terminal"), { section: "terminal" });
     assert.deepEqual(sectionSelectParams("/admin"), { section: "other" });
-    assert.deepEqual(currencySelectParams("usd-ccl"), { currency: "usd-ccl" });
+    assert.deepEqual(currencySelectParams("usd-ccl"), { quote_currency: "usd-ccl" });
   });
 
   it("sends catalog ids for search results, never arbitrary text", () => {

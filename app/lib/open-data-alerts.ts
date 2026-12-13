@@ -169,7 +169,8 @@ const VALUE_LABELS: Record<string, Record<string, string>> = {
 /** Human label of a parameter value; `currency` values reuse the section labels. */
 export function alertsValueLabel(param: string, value: string): string {
   if (value === "(not set)" || !value) return "Sin dato";
-  if (param === "currency") return trafficSectionLabel(value);
+  if (param === "currency" || param === "quote_currency")
+    return trafficSectionLabel(value);
   return VALUE_LABELS[param]?.[value] ?? value;
 }
 

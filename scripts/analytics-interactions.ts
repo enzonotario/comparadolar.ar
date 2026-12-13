@@ -3,7 +3,7 @@
  * `interactions.json`. See `app/lib/analytics-events.ts` for the events and their parameters.
  *
  * Event counts only need standard dimensions (`eventName`). Breakdowns by parameter
- * (`customEvent:currency`, …) only work once the parameter is registered as an event-scoped
+ * (`customEvent:quote_currency`, …) only work once the parameter is registered as an event-scoped
  * custom dimension in GA4; until then each breakdown is published as `null` and the
  * parameter is listed as unregistered in `dimensions`.
  */

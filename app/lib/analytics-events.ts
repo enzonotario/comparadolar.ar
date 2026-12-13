@@ -29,7 +29,8 @@ export const INTERACTION_EVENT_NAMES: readonly InteractionEvent[] =
 export const EVENT_PARAMS = {
   outcome: "outcome",
   placement: "placement",
-  currency: "currency",
+  // `currency` is reserved by GA4 (ecommerce) and cannot be registered as a custom dimension.
+  currency: "quote_currency",
   section: "section",
   resultType: "result_type",
   resultId: "result_id",

@@ -114,7 +114,8 @@ const COMMON_LABELS: Record<string, string> = {
 /** Human label of a parameter value (`currency` values reuse the section labels). */
 export function interactionValueLabel(param: string | null, value: string) {
   if (COMMON_LABELS[value]) return COMMON_LABELS[value];
-  if (param === "currency") return trafficSectionLabel(value);
+  if (param === "currency" || param === "quote_currency")
+    return trafficSectionLabel(value);
   return (param && VALUE_LABELS[param]?.[value]) ?? value;
 }
 
