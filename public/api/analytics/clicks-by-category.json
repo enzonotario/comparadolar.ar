@@ -2,168 +2,196 @@
   {
     "category": "Dólar",
     "section": "dolar",
-    "total_clicks": 6419,
-    "provider_count": 34,
+    "total_clicks": 47475,
+    "provider_count": 54,
     "top_providers": [
+      {
+        "provider": "Enlace acortado (histórico)",
+        "clicks": 21216
+      },
+      {
+        "provider": "Plus",
+        "clicks": 4900
+      },
+      {
+        "provider": "Cocos",
+        "clicks": 3391
+      },
+      {
+        "provider": "Brubank",
+        "clicks": 1387
+      },
       {
         "provider": "Cocos Bank",
         "clicks": 1366
-      },
-      {
-        "provider": "Balanz",
-        "clicks": 915
-      },
-      {
-        "provider": "Global 66",
-        "clicks": 622
-      },
-      {
-        "provider": "Reba",
-        "clicks": 520
-      },
-      {
-        "provider": "Takenos",
-        "clicks": 430
       }
     ]
   },
   {
     "category": "Página Amiga",
     "section": "paginas-amigas",
-    "total_clicks": 1774,
+    "total_clicks": 17818,
     "provider_count": 10,
     "top_providers": [
       {
-        "provider": "betece.app",
-        "clicks": 652
-      },
-      {
         "provider": "comparatasas.ar",
-        "clicks": 547
-      },
-      {
-        "provider": "comparapix.ar",
-        "clicks": 108
-      },
-      {
-        "provider": "argentinadatos.com",
-        "clicks": 87
+        "clicks": 6539
       },
       {
         "provider": "dolarito.ar",
-        "clicks": 85
+        "clicks": 1987
+      },
+      {
+        "provider": "dolarya.info",
+        "clicks": 1958
+      },
+      {
+        "provider": "comparapix.ar",
+        "clicks": 1499
+      },
+      {
+        "provider": "betece.app",
+        "clicks": 1447
       }
     ]
   },
   {
     "category": "Sponsors y recursos externos",
     "section": "sponsors",
-    "total_clicks": 998,
-    "provider_count": 5,
+    "total_clicks": 5460,
+    "provider_count": 6,
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 894
-      },
-      {
-        "provider": "GitHub",
-        "clicks": 47
+        "clicks": 3150
       },
       {
         "provider": "Cafecito",
-        "clicks": 44
+        "clicks": 1190
       },
       {
         "provider": "X (Twitter)",
-        "clicks": 12
+        "clicks": 793
       },
       {
-        "provider": "npm",
-        "clicks": 1
+        "provider": "Dolarapp",
+        "clicks": 216
+      },
+      {
+        "provider": "GitHub",
+        "clicks": 110
       }
     ]
   },
   {
     "category": "USDT",
     "section": "cripto",
-    "total_clicks": 749,
-    "provider_count": 18,
+    "total_clicks": 1548,
+    "provider_count": 23,
     "top_providers": [
       {
+        "provider": "Enlace acortado (histórico)",
+        "clicks": 518
+      },
+      {
         "provider": "Plus Crypto",
-        "clicks": 404
+        "clicks": 407
       },
       {
         "provider": "Satoshi Tango",
-        "clicks": 95
+        "clicks": 138
       },
       {
         "provider": "Cocos",
-        "clicks": 51
+        "clicks": 77
       },
       {
         "provider": "Binance",
-        "clicks": 32
-      },
-      {
-        "provider": "Eluter",
-        "clicks": 28
+        "clicks": 72
       }
     ]
   },
   {
     "category": "USDC",
     "section": "cripto",
-    "total_clicks": 375,
-    "provider_count": 16,
+    "total_clicks": 1393,
+    "provider_count": 20,
     "top_providers": [
+      {
+        "provider": "P2P.me",
+        "clicks": 459
+      },
+      {
+        "provider": "Enlace acortado (histórico)",
+        "clicks": 319
+      },
+      {
+        "provider": "ARQ",
+        "clicks": 188
+      },
       {
         "provider": "Plus Crypto",
         "clicks": 124
       },
       {
-        "provider": "ARQ",
-        "clicks": 76
-      },
-      {
-        "provider": "P2P.me",
-        "clicks": 53
-      },
-      {
-        "provider": "Satoshi Tango",
-        "clicks": 45
-      },
-      {
-        "provider": "Cocos",
-        "clicks": 21
+        "provider": "Vesseo",
+        "clicks": 85
       }
     ]
   },
   {
     "category": "Bitcoin",
     "section": "cripto",
-    "total_clicks": 127,
+    "total_clicks": 217,
+    "provider_count": 12,
+    "top_providers": [
+      {
+        "provider": "Plus Crypto",
+        "clicks": 127
+      },
+      {
+        "provider": "Enlace acortado (histórico)",
+        "clicks": 50
+      },
+      {
+        "provider": "Binance",
+        "clicks": 12
+      },
+      {
+        "provider": "Fiwind",
+        "clicks": 6
+      },
+      {
+        "provider": "Cocos",
+        "clicks": 5
+      }
+    ]
+  },
+  {
+    "category": "Dólar CCL",
+    "section": "dolar",
+    "total_clicks": 145,
     "provider_count": 8,
     "top_providers": [
       {
         "provider": "Plus Crypto",
-        "clicks": 108
+        "clicks": 41
       },
       {
-        "provider": "Saldoar",
-        "clicks": 4
+        "provider": "Global 66",
+        "clicks": 34
       },
       {
-        "provider": "Cocos",
-        "clicks": 4
+        "provider": "Enlace acortado (histórico)",
+        "clicks": 31
       },
       {
-        "provider": "Satoshi Tango",
-        "clicks": 3
+        "provider": "Wallbit",
+        "clicks": 20
       },
       {
-        "provider": "Fiwind",
-        "clicks": 3
+        "provider": "Astropay",
+        "clicks": 14
       }
     ]
   },
@@ -198,28 +226,52 @@
   {
     "category": "Ethereum",
     "section": "cripto",
-    "total_clicks": 44,
-    "provider_count": 2,
+    "total_clicks": 62,
+    "provider_count": 5,
     "top_providers": [
       {
         "provider": "Plus Crypto",
-        "clicks": 39
+        "clicks": 46
+      },
+      {
+        "provider": "Enlace acortado (histórico)",
+        "clicks": 8
       },
       {
         "provider": "Satoshi Tango",
         "clicks": 5
+      },
+      {
+        "provider": "Dolarapp",
+        "clicks": 2
+      },
+      {
+        "provider": "Tienda Crypto",
+        "clicks": 1
       }
     ]
   },
   {
     "category": "Otros enlaces",
     "section": "otros-enlaces",
-    "total_clicks": 4,
-    "provider_count": 1,
+    "total_clicks": 9,
+    "provider_count": 4,
     "top_providers": [
       {
         "provider": "Install.apicommons.org",
         "clicks": 4
+      },
+      {
+        "provider": "Enlace acortado (histórico)",
+        "clicks": 2
+      },
+      {
+        "provider": "Cloudflare",
+        "clicks": 2
+      },
+      {
+        "provider": "Wallbit",
+        "clicks": 1
       }
     ]
   }

@@ -7,28 +7,38 @@
       "count": 1,
       "users": 1,
       "param": "outcome",
-      "breakdown": null
+      "breakdown": [
+        {
+          "value": "(not set)",
+          "count": 1
+        }
+      ]
     },
     {
       "event": "notification_subscribe",
       "count": 0,
       "users": 0,
-      "param": "currency",
-      "breakdown": null
+      "param": "quote_currency",
+      "breakdown": []
     },
     {
       "event": "notification_unsubscribe",
       "count": 4,
       "users": 1,
-      "param": "currency",
-      "breakdown": null
+      "param": "quote_currency",
+      "breakdown": [
+        {
+          "value": "(not set)",
+          "count": 4
+        }
+      ]
     },
     {
       "event": "notification_test",
       "count": 0,
       "users": 0,
       "param": "outcome",
-      "breakdown": null
+      "breakdown": []
     },
     {
       "event": "section_select",
@@ -41,8 +51,13 @@
       "event": "currency_select",
       "count": 73,
       "users": 29,
-      "param": "currency",
-      "breakdown": null
+      "param": "quote_currency",
+      "breakdown": [
+        {
+          "value": "(not set)",
+          "count": 73
+        }
+      ]
     },
     {
       "event": "search_select",
@@ -64,28 +79,38 @@
           "count": 1,
           "users": 1,
           "param": "outcome",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 1
+            }
+          ]
         },
         {
           "event": "notification_subscribe",
           "count": 0,
           "users": 0,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": []
         },
         {
           "event": "notification_unsubscribe",
           "count": 4,
           "users": 1,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 4
+            }
+          ]
         },
         {
           "event": "notification_test",
           "count": 0,
           "users": 0,
           "param": "outcome",
-          "breakdown": null
+          "breakdown": []
         },
         {
           "event": "section_select",
@@ -98,8 +123,13 @@
           "event": "currency_select",
           "count": 73,
           "users": 29,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 73
+            }
+          ]
         },
         {
           "event": "search_select",
@@ -121,28 +151,38 @@
           "count": 1,
           "users": 1,
           "param": "outcome",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 1
+            }
+          ]
         },
         {
           "event": "notification_subscribe",
           "count": 0,
           "users": 0,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": []
         },
         {
           "event": "notification_unsubscribe",
           "count": 4,
           "users": 1,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 4
+            }
+          ]
         },
         {
           "event": "notification_test",
           "count": 0,
           "users": 0,
           "param": "outcome",
-          "breakdown": null
+          "breakdown": []
         },
         {
           "event": "section_select",
@@ -155,8 +195,13 @@
           "event": "currency_select",
           "count": 73,
           "users": 29,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 73
+            }
+          ]
         },
         {
           "event": "search_select",
@@ -178,28 +223,38 @@
           "count": 1,
           "users": 1,
           "param": "outcome",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 1
+            }
+          ]
         },
         {
           "event": "notification_subscribe",
           "count": 0,
           "users": 0,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": []
         },
         {
           "event": "notification_unsubscribe",
           "count": 4,
           "users": 1,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 4
+            }
+          ]
         },
         {
           "event": "notification_test",
           "count": 0,
           "users": 0,
           "param": "outcome",
-          "breakdown": null
+          "breakdown": []
         },
         {
           "event": "section_select",
@@ -212,8 +267,13 @@
           "event": "currency_select",
           "count": 73,
           "users": 29,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 73
+            }
+          ]
         },
         {
           "event": "search_select",
@@ -227,7 +287,7 @@
     "all": {
       "key": "all",
       "label": "Desde el inicio",
-      "start_date": "20260814",
+      "start_date": "20250414",
       "end_date": "20261212",
       "events": [
         {
@@ -235,28 +295,38 @@
           "count": 1,
           "users": 1,
           "param": "outcome",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 1
+            }
+          ]
         },
         {
           "event": "notification_subscribe",
           "count": 0,
           "users": 0,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": []
         },
         {
           "event": "notification_unsubscribe",
           "count": 4,
           "users": 1,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 4
+            }
+          ]
         },
         {
           "event": "notification_test",
           "count": 0,
           "users": 0,
           "param": "outcome",
-          "breakdown": null
+          "breakdown": []
         },
         {
           "event": "section_select",
@@ -269,8 +339,13 @@
           "event": "currency_select",
           "count": 73,
           "users": 29,
-          "param": "currency",
-          "breakdown": null
+          "param": "quote_currency",
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 73
+            }
+          ]
         },
         {
           "event": "search_select",
@@ -283,11 +358,11 @@
     }
   },
   "dimensions": {
-    "outcome": false,
-    "currency": false,
+    "outcome": true,
+    "quote_currency": true,
     "section": false,
     "result_id": false,
     "result_type": false
   },
-  "generated_at": "2026-12-13T13:47:12.332Z"
+  "generated_at": "2026-12-13T15:10:06.859Z"
 }

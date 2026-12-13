@@ -1,52 +1,212 @@
 [
   {
+    "year_month": "202504",
+    "active_users": 28792,
+    "new_users": 28887,
+    "sessions": 106270,
+    "page_views": 171854,
+    "engaged_sessions": 50958,
+    "avg_session_duration": 345.9,
+    "engagement_rate": 0.48
+  },
+  {
+    "year_month": "202505",
+    "active_users": 12045,
+    "new_users": 7445,
+    "sessions": 84956,
+    "page_views": 146957,
+    "engaged_sessions": 39760,
+    "avg_session_duration": 335.2,
+    "engagement_rate": 0.468
+  },
+  {
+    "year_month": "202506",
+    "active_users": 9930,
+    "new_users": 6536,
+    "sessions": 63196,
+    "page_views": 110889,
+    "engaged_sessions": 29282,
+    "avg_session_duration": 312.2,
+    "engagement_rate": 0.463
+  },
+  {
+    "year_month": "202507",
+    "active_users": 10393,
+    "new_users": 6709,
+    "sessions": 72842,
+    "page_views": 126083,
+    "engaged_sessions": 34434,
+    "avg_session_duration": 289.8,
+    "engagement_rate": 0.473
+  },
+  {
+    "year_month": "202508",
+    "active_users": 7967,
+    "new_users": 4739,
+    "sessions": 53072,
+    "page_views": 88114,
+    "engaged_sessions": 25119,
+    "avg_session_duration": 278.5,
+    "engagement_rate": 0.473
+  },
+  {
+    "year_month": "202509",
+    "active_users": 14829,
+    "new_users": 11011,
+    "sessions": 100570,
+    "page_views": 197275,
+    "engaged_sessions": 52344,
+    "avg_session_duration": 390.2,
+    "engagement_rate": 0.52
+  },
+  {
+    "year_month": "202510",
+    "active_users": 22764,
+    "new_users": 17130,
+    "sessions": 177590,
+    "page_views": 379184,
+    "engaged_sessions": 91672,
+    "avg_session_duration": 409.6,
+    "engagement_rate": 0.516
+  },
+  {
+    "year_month": "202511",
+    "active_users": 14600,
+    "new_users": 9618,
+    "sessions": 89928,
+    "page_views": 190010,
+    "engaged_sessions": 42079,
+    "avg_session_duration": 331.7,
+    "engagement_rate": 0.468
+  },
+  {
+    "year_month": "202512",
+    "active_users": 12587,
+    "new_users": 8440,
+    "sessions": 74968,
+    "page_views": 145050,
+    "engaged_sessions": 34369,
+    "avg_session_duration": 309.2,
+    "engagement_rate": 0.458
+  },
+  {
+    "year_month": "202601",
+    "active_users": 13909,
+    "new_users": 9707,
+    "sessions": 85835,
+    "page_views": 159896,
+    "engaged_sessions": 38868,
+    "avg_session_duration": 277.3,
+    "engagement_rate": 0.453
+  },
+  {
+    "year_month": "202602",
+    "active_users": 13197,
+    "new_users": 8734,
+    "sessions": 82277,
+    "page_views": 159837,
+    "engaged_sessions": 37623,
+    "avg_session_duration": 291,
+    "engagement_rate": 0.457
+  },
+  {
+    "year_month": "202603",
+    "active_users": 12111,
+    "new_users": 7844,
+    "sessions": 70096,
+    "page_views": 121502,
+    "engaged_sessions": 29615,
+    "avg_session_duration": 246.8,
+    "engagement_rate": 0.422
+  },
+  {
+    "year_month": "202604",
+    "active_users": 64822,
+    "new_users": 60667,
+    "sessions": 131843,
+    "page_views": 209440,
+    "engaged_sessions": 36400,
+    "avg_session_duration": 183.8,
+    "engagement_rate": 0.276
+  },
+  {
+    "year_month": "202605",
+    "active_users": 108556,
+    "new_users": 103998,
+    "sessions": 161956,
+    "page_views": 296309,
+    "engaged_sessions": 29247,
+    "avg_session_duration": 137.3,
+    "engagement_rate": 0.181
+  },
+  {
+    "year_month": "202606",
+    "active_users": 16885,
+    "new_users": 13174,
+    "sessions": 72844,
+    "page_views": 130428,
+    "engaged_sessions": 30513,
+    "avg_session_duration": 228.7,
+    "engagement_rate": 0.419
+  },
+  {
+    "year_month": "202607",
+    "active_users": 16832,
+    "new_users": 12666,
+    "sessions": 84913,
+    "page_views": 155629,
+    "engaged_sessions": 37040,
+    "avg_session_duration": 253.1,
+    "engagement_rate": 0.436
+  },
+  {
     "year_month": "202608",
-    "active_users": 9732,
-    "new_users": 9743,
-    "sessions": 44178,
-    "page_views": 76823,
-    "engaged_sessions": 19468,
-    "avg_session_duration": 261.1,
-    "engagement_rate": 0.441
+    "active_users": 18458,
+    "new_users": 14844,
+    "sessions": 86165,
+    "page_views": 148200,
+    "engaged_sessions": 37748,
+    "avg_session_duration": 253.1,
+    "engagement_rate": 0.438
   },
   {
     "year_month": "202609",
-    "active_users": 14136,
-    "new_users": 10773,
-    "sessions": 74517,
-    "page_views": 129188,
-    "engaged_sessions": 32431,
-    "avg_session_duration": 253.2,
-    "engagement_rate": 0.435
+    "active_users": 14199,
+    "new_users": 10776,
+    "sessions": 74801,
+    "page_views": 129509,
+    "engaged_sessions": 32477,
+    "avg_session_duration": 252.4,
+    "engagement_rate": 0.434
   },
   {
     "year_month": "202610",
-    "active_users": 15581,
+    "active_users": 15606,
     "new_users": 11873,
-    "sessions": 79380,
-    "page_views": 143448,
-    "engaged_sessions": 36209,
-    "avg_session_duration": 281,
+    "sessions": 79452,
+    "page_views": 143525,
+    "engaged_sessions": 36226,
+    "avg_session_duration": 280.8,
     "engagement_rate": 0.456
   },
   {
     "year_month": "202611",
-    "active_users": 22247,
-    "new_users": 17337,
-    "sessions": 123845,
-    "page_views": 247673,
-    "engaged_sessions": 60036,
-    "avg_session_duration": 339.8,
+    "active_users": 22265,
+    "new_users": 17338,
+    "sessions": 123914,
+    "page_views": 247763,
+    "engaged_sessions": 60059,
+    "avg_session_duration": 339.7,
     "engagement_rate": 0.485
   },
   {
     "year_month": "202612",
-    "active_users": 12279,
-    "new_users": 7381,
-    "sessions": 62618,
-    "page_views": 132357,
-    "engaged_sessions": 31662,
-    "avg_session_duration": 332.1,
+    "active_users": 12289,
+    "new_users": 7382,
+    "sessions": 62639,
+    "page_views": 132386,
+    "engaged_sessions": 31669,
+    "avg_session_duration": 332,
     "engagement_rate": 0.506
   }
 ]

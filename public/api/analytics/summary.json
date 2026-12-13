@@ -1,51 +1,51 @@
 {
-  "total_records": 5325,
-  "total_clicks": 10560,
-  "total_events": 18683,
-  "unique_providers": 60,
-  "days_tracked": 121,
-  "first_date": "20260814",
+  "total_records": 18288,
+  "total_clicks": 74197,
+  "total_events": 90120,
+  "unique_providers": 80,
+  "days_tracked": 608,
+  "first_date": "20250414",
   "last_date": "20261212",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 10051
+      "total_clicks": 73195
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 7745
+      "total_clicks": 13566
     },
     {
       "event_type": "sponsor_click",
-      "total_clicks": 887
+      "total_clicks": 3359
     }
   ],
   "top_providers": [
     {
-      "provider": "Cocos Bank",
-      "total_clicks": 1366,
-      "days_active": 78
+      "provider": "Enlace acortado (histórico)",
+      "total_clicks": 22144,
+      "days_active": 285
+    },
+    {
+      "provider": "comparatasas.ar",
+      "total_clicks": 6539,
+      "days_active": 588
+    },
+    {
+      "provider": "Plus",
+      "total_clicks": 4900,
+      "days_active": 228
+    },
+    {
+      "provider": "Cocos",
+      "total_clicks": 3526,
+      "days_active": 203
     },
     {
       "provider": "ARQ",
-      "total_clicks": 989,
-      "days_active": 116
-    },
-    {
-      "provider": "Balanz",
-      "total_clicks": 916,
-      "days_active": 70
-    },
-    {
-      "provider": "Plus Crypto",
-      "total_clicks": 737,
-      "days_active": 90
-    },
-    {
-      "provider": "betece.app",
-      "total_clicks": 652,
-      "days_active": 45
+      "total_clicks": 3369,
+      "days_active": 280
     }
   ],
-  "generated_at": "2026-12-13T13:46:54.534Z"
+  "generated_at": "2026-12-13T15:09:05.457Z"
 }

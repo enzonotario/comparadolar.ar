@@ -5,12 +5,12 @@
       "label": "Últimos 7 días",
       "start_date": "20261206",
       "end_date": "20261212",
-      "active_users": 7323,
+      "active_users": 7327,
       "new_users": 3725,
-      "sessions": 29797,
-      "page_views": 61088,
-      "engaged_sessions": 14819,
-      "avg_session_duration": 290.3,
+      "sessions": 29807,
+      "page_views": 61105,
+      "engaged_sessions": 14823,
+      "avg_session_duration": 290.2,
       "engagement_rate": 0.497,
       "pages_per_session": 2.05,
       "previous": {
@@ -18,13 +18,13 @@
         "label": "Últimos 7 días",
         "start_date": "20261129",
         "end_date": "20261205",
-        "active_users": 9164,
-        "new_users": 4922,
-        "sessions": 41672,
-        "page_views": 92788,
-        "engaged_sessions": 21107,
-        "avg_session_duration": 378,
-        "engagement_rate": 0.507,
+        "active_users": 9172,
+        "new_users": 4923,
+        "sessions": 41686,
+        "page_views": 92805,
+        "engaged_sessions": 21112,
+        "avg_session_duration": 377.9,
+        "engagement_rate": 0.506,
         "pages_per_session": 2.23
       }
     },
@@ -33,12 +33,12 @@
       "label": "Últimos 30 días",
       "start_date": "20261113",
       "end_date": "20261212",
-      "active_users": 24465,
-      "new_users": 19234,
-      "sessions": 152684,
-      "page_views": 314999,
-      "engaged_sessions": 74230,
-      "avg_session_duration": 346,
+      "active_users": 24490,
+      "new_users": 19236,
+      "sessions": 152743,
+      "page_views": 315071,
+      "engaged_sessions": 74248,
+      "avg_session_duration": 345.9,
       "engagement_rate": 0.486,
       "pages_per_session": 2.06,
       "previous": {
@@ -46,12 +46,12 @@
         "label": "Últimos 30 días",
         "start_date": "20261014",
         "end_date": "20261112",
-        "active_users": 16232,
+        "active_users": 16252,
         "new_users": 12235,
-        "sessions": 82789,
-        "page_views": 150496,
-        "engaged_sessions": 37908,
-        "avg_session_duration": 285,
+        "sessions": 82860,
+        "page_views": 150585,
+        "engaged_sessions": 37929,
+        "avg_session_duration": 284.8,
         "engagement_rate": 0.458,
         "pages_per_session": 1.82
       }
@@ -61,31 +61,64 @@
       "label": "Últimos 90 días",
       "start_date": "20260914",
       "end_date": "20261212",
-      "active_users": 46105,
-      "new_users": 42279,
-      "sessions": 303048,
-      "page_views": 599229,
-      "engaged_sessions": 145658,
-      "avg_session_duration": 319,
-      "engagement_rate": 0.481,
+      "active_users": 46175,
+      "new_users": 42283,
+      "sessions": 303300,
+      "page_views": 599511,
+      "engaged_sessions": 145717,
+      "avg_session_duration": 318.7,
+      "engagement_rate": 0.48,
       "pages_per_session": 1.98,
-      "previous": null
+      "previous": {
+        "key": "90d",
+        "label": "Últimos 90 días",
+        "start_date": "20260616",
+        "end_date": "20260913",
+        "active_users": 44431,
+        "new_users": 39787,
+        "sessions": 240676,
+        "page_views": 423659,
+        "engaged_sessions": 103738,
+        "avg_session_duration": 246.1,
+        "engagement_rate": 0.431,
+        "pages_per_session": 1.76
+      }
     },
     {
       "key": "all",
       "label": "Desde el inicio",
-      "start_date": "20260814",
+      "start_date": "20250414",
       "end_date": "20261212",
-      "active_users": 56240,
-      "new_users": 57107,
-      "sessions": 372841,
-      "page_views": 729489,
-      "engaged_sessions": 177013,
-      "avg_session_duration": 310,
-      "engagement_rate": 0.475,
-      "pages_per_session": 1.96,
+      "active_users": 382165,
+      "new_users": 379518,
+      "sessions": 1960518,
+      "page_views": 3589840,
+      "engaged_sessions": 851684,
+      "avg_session_duration": 286.4,
+      "engagement_rate": 0.434,
+      "pages_per_session": 1.83,
       "previous": null
     }
   ],
-  "generated_at": "2026-12-13T13:46:57.768Z"
+  "sources": {
+    "properties": [
+      {
+        "id": "549916922",
+        "role": "current",
+        "since": "2026-08-14"
+      },
+      {
+        "id": "485651882",
+        "role": "legacy",
+        "until": "2026-08-14"
+      }
+    ],
+    "cutover_date": "2026-08-14",
+    "notes": [
+      "El sitio cambió de propiedad de Google Analytics el 2026-08-14; los datos anteriores vienen de la propiedad anterior.",
+      "Sesiones, vistas, eventos y clics se suman entre propiedades: una sesión nunca está en las dos.",
+      "Los usuarios se suman por propiedad en cada período: quien usó el sitio en ambas propiedades dentro del mismo período (agosto de 2026 o «Desde el inicio») se cuenta dos veces."
+    ]
+  },
+  "generated_at": "2026-12-13T15:09:23.051Z"
 }

@@ -3,10 +3,10 @@
   "end_date": "20261212",
   "push": {
     "deliveries": 0,
-    "sent": null,
-    "by_outcome": null,
-    "by_currency": null,
-    "by_campaign": null,
+    "sent": 0,
+    "by_outcome": [],
+    "by_currency": [],
+    "by_campaign": [],
     "sessions": 0,
     "users": 0,
     "sessions_by_campaign": [],
@@ -15,10 +15,10 @@
   },
   "api": {
     "requests": 0,
-    "by_client": null,
-    "by_client_version": null,
-    "by_endpoint": null,
-    "by_status_class": null
+    "by_client": [],
+    "by_client_version": [],
+    "by_endpoint": [],
+    "by_status_class": []
   },
   "previous": {
     "start_date": "20261014",
@@ -38,10 +38,10 @@
       "end_date": "20261212",
       "push": {
         "deliveries": 0,
-        "sent": null,
-        "by_outcome": null,
-        "by_currency": null,
-        "by_campaign": null,
+        "sent": 0,
+        "by_outcome": [],
+        "by_currency": [],
+        "by_campaign": [],
         "sessions": 0,
         "users": 0,
         "sessions_by_campaign": [],
@@ -50,10 +50,10 @@
       },
       "api": {
         "requests": 0,
-        "by_client": null,
-        "by_client_version": null,
-        "by_endpoint": null,
-        "by_status_class": null
+        "by_client": [],
+        "by_client_version": [],
+        "by_endpoint": [],
+        "by_status_class": []
       },
       "previous": {
         "start_date": "20261129",
@@ -73,10 +73,10 @@
       "end_date": "20261212",
       "push": {
         "deliveries": 0,
-        "sent": null,
-        "by_outcome": null,
-        "by_currency": null,
-        "by_campaign": null,
+        "sent": 0,
+        "by_outcome": [],
+        "by_currency": [],
+        "by_campaign": [],
         "sessions": 0,
         "users": 0,
         "sessions_by_campaign": [],
@@ -85,10 +85,10 @@
       },
       "api": {
         "requests": 0,
-        "by_client": null,
-        "by_client_version": null,
-        "by_endpoint": null,
-        "by_status_class": null
+        "by_client": [],
+        "by_client_version": [],
+        "by_endpoint": [],
+        "by_status_class": []
       },
       "previous": {
         "start_date": "20261014",
@@ -108,10 +108,10 @@
       "end_date": "20261212",
       "push": {
         "deliveries": 0,
-        "sent": null,
-        "by_outcome": null,
-        "by_currency": null,
-        "by_campaign": null,
+        "sent": 0,
+        "by_outcome": [],
+        "by_currency": [],
+        "by_campaign": [],
         "sessions": 0,
         "users": 0,
         "sessions_by_campaign": [],
@@ -120,24 +120,33 @@
       },
       "api": {
         "requests": 0,
-        "by_client": null,
-        "by_client_version": null,
-        "by_endpoint": null,
-        "by_status_class": null
+        "by_client": [],
+        "by_client_version": [],
+        "by_endpoint": [],
+        "by_status_class": []
       },
-      "previous": null
+      "previous": {
+        "start_date": "20260616",
+        "end_date": "20260913",
+        "push_deliveries": 0,
+        "push_sent": null,
+        "push_sessions": 0,
+        "push_users": 0,
+        "click_through_rate": null,
+        "api_requests": 0
+      }
     },
     "all": {
       "key": "all",
       "label": "Desde el inicio",
-      "start_date": "20260814",
+      "start_date": "20250414",
       "end_date": "20261212",
       "push": {
         "deliveries": 0,
-        "sent": null,
-        "by_outcome": null,
-        "by_currency": null,
-        "by_campaign": null,
+        "sent": 0,
+        "by_outcome": [],
+        "by_currency": [],
+        "by_campaign": [],
         "sessions": 0,
         "users": 0,
         "sessions_by_campaign": [],
@@ -146,23 +155,23 @@
       },
       "api": {
         "requests": 0,
-        "by_client": null,
-        "by_client_version": null,
-        "by_endpoint": null,
-        "by_status_class": null
+        "by_client": [],
+        "by_client_version": [],
+        "by_endpoint": [],
+        "by_status_class": []
       },
       "previous": null
     }
   },
   "daily": [],
   "dimensions": {
-    "outcome": false,
-    "currency": false,
-    "campaign": false,
-    "client": false,
-    "client_version": false,
-    "endpoint": false,
-    "status_class": false
+    "outcome": true,
+    "quote_currency": true,
+    "campaign": true,
+    "client": true,
+    "client_version": true,
+    "endpoint": true,
+    "status_class": true
   },
-  "generated_at": "2026-12-13T13:47:14.499Z"
+  "generated_at": "2026-12-13T15:10:34.275Z"
 }

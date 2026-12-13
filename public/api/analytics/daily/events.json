@@ -1,0 +1,29 @@
+{
+  "dataset": "events",
+  "description": "Eventos de interacción, alertas push y API por día. Las filas con param vacío son el total del evento; las demás desglosan ese total por el valor (value) del parámetro param y, si corresponde, por type_param (type). Un valor vacío es un evento sin el parámetro o de un día en que GA ya no lo desglosa.",
+  "metric": "eventCount",
+  "version": 1,
+  "first_date": "20261212",
+  "last_date": "20261212",
+  "row_count": 8,
+  "generated_at": "2026-12-13T15:10:04.596Z",
+  "columns": [
+    "date",
+    "event",
+    "param",
+    "type_param",
+    "value",
+    "type",
+    "count"
+  ],
+  "rows": [
+    ["20261212","currency_select","","","","",73],
+    ["20261212","currency_select","quote_currency","","","",73],
+    ["20261212","notification_unsubscribe","","","","",4],
+    ["20261212","notification_unsubscribe","quote_currency","","","",4],
+    ["20261212","pwa_install","","","","",1],
+    ["20261212","pwa_install","outcome","","","",1],
+    ["20261212","search_select","","","","",1],
+    ["20261212","search_select","result_id","result_type","","",1]
+  ]
+}
