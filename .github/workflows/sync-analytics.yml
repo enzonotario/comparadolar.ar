@@ -36,6 +36,8 @@ jobs:
         run: pnpm generate-analytics-api
         env:
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+          # Optional comma list of older GA4 properties merged into every report.
+          GA_LEGACY_PROPERTY_IDS: ${{ secrets.GA_LEGACY_PROPERTY_IDS }}
           GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON }}
 
       - name: Commit and push analytics data

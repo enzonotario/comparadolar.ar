@@ -3,13 +3,19 @@ import assert from "node:assert/strict";
 import {
   assertGaEnv,
   dimensionValue,
+  gaLegacyProperties,
   gaProperty,
+  gaSources,
+  mergeReportRows,
+  metricNumber,
   missingGaEnv,
   PAGE_SIZE,
   PRODUCTION_HOST_FILTER,
   runReportRows,
   withProductionHosts,
   type ReportClient,
+  type ReportRequest,
+  type ReportRow,
 } from "./analytics-ga";
 
 describe("GA env", () => {
@@ -104,5 +110,201 @@ describe("withProductionHosts", () => {
       "comparadolar.ar",
       "www.comparadolar.ar",
     ]);
+  });
+});
+
+const row = (dims: string[], metrics: number[]): ReportRow => ({
+  dimensionValues: dims.map((value) => ({ value })),
+  metricValues: metrics.map((value) => ({ value: String(value) })),
+});
+
+describe("gaLegacyProperties", () => {
+  it("parses the comma list, skipping blanks, duplicates and the main property", () => {
+    assert.deepEqual(
+      gaLegacyProperties({
+        GA_PROPERTY_ID: "2",
+        GA_LEGACY_PROPERTY_IDS: " 485651882, ,2,485651882 ",
+      }),
+      ["properties/485651882"],
+    );
+    assert.deepEqual(gaLegacyProperties({}), []);
+    assert.throws(
+      () => gaLegacyProperties({ GA_LEGACY_PROPERTY_IDS: "abc" }),
+      /numeric/,
+    );
+  });
+
+  it("documents the merged properties and the cutover", () => {
+    assert.equal(gaSources("properties/2").cutover_date, null);
+    const sources = gaSources("properties/2", ["properties/1"]);
+    assert.equal(sources.cutover_date, "2026-08-14");
+    assert.deepEqual(
+      sources.properties.map((item) => [item.id, item.role]),
+      [
+        ["2", "current"],
+        ["1", "legacy"],
+      ],
+    );
+  });
+});
+
+describe("mergeReportRows", () => {
+  it("sums additive metrics per dimension values", () => {
+    const merged = mergeReportRows(
+      ["sessions", "activeUsers"],
+      [
+        [
+          row(["20260814", "click"], [10, 4]),
+          row(["20260815", "click"], [1, 1]),
+        ],
+        [row(["20260814", "click"], [5, 3])],
+      ],
+    );
+    assert.deepEqual(
+      merged.map((item) => [
+        dimensionValue(item, 0),
+        metricNumber(item, 0),
+        metricNumber(item, 1),
+      ]),
+      [
+        ["20260814", 15, 7],
+        ["20260815", 1, 1],
+      ],
+    );
+  });
+
+  it("recomputes ratios from summed components instead of averaging", () => {
+    // Property A: 100 sessions, 60 engaged, 30s avg. Property B: 300 sessions, 30 engaged, 10s avg.
+    const merged = mergeReportRows(
+      [
+        "sessions",
+        "engagedSessions",
+        "engagementRate",
+        "averageSessionDuration",
+      ],
+      [[row([], [100, 60, 0.6, 30])], [row([], [300, 30, 0.1, 10])]],
+    );
+    assert.equal(merged.length, 1);
+    assert.equal(metricNumber(merged[0]!, 0), 400);
+    assert.equal(metricNumber(merged[0]!, 2), 90 / 400); // not (0.6 + 0.1) / 2
+    assert.equal(metricNumber(merged[0]!, 3), (100 * 30 + 300 * 10) / 400); // 15s, not 20s
+  });
+
+  it("gives 0 for a ratio without weight and rejects ratios without their weight metric", () => {
+    const merged = mergeReportRows(
+      ["sessions", "engagementRate"],
+      [[row(["x"], [0, 0])]],
+    );
+    assert.equal(metricNumber(merged[0]!, 1), 0);
+    assert.throws(
+      () => mergeReportRows(["engagementRate"], [[row([], [0.5])]]),
+      /without sessions/,
+    );
+  });
+});
+
+describe("runReportRows with legacy properties", () => {
+  function fakeClient(
+    data: Record<string, ReportRow[]>,
+    rejectsCustom: string[] = [],
+  ) {
+    const sent: NonNullable<ReportRequest>[] = [];
+    const client: ReportClient = {
+      legacyProperties: ["properties/old"],
+      async runReport(request) {
+        sent.push(request!);
+        const custom = (request?.dimensions ?? []).some((item) =>
+          item.name?.startsWith("customEvent:"),
+        );
+        if (custom && rejectsCustom.includes(request!.property!))
+          throw Object.assign(new Error(""), { code: 3 });
+        const rows = data[request!.property!] ?? [];
+        return [{ rows, rowCount: rows.length }];
+      },
+    };
+    return { client, sent };
+  }
+
+  it("merges every property and applies top-N after the merge", async () => {
+    const { client, sent } = fakeClient({
+      "properties/new": [row(["a"], [5]), row(["b"], [4])],
+      "properties/old": [row(["c"], [3]), row(["b"], [3])],
+    });
+    const rows = await runReportRows(client, {
+      property: "properties/new",
+      dimensions: [{ name: "deviceCategory" }],
+      metrics: [{ name: "sessions" }],
+      orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+      limit: 2,
+    });
+    assert.deepEqual(
+      rows.map((item) => [dimensionValue(item, 0), metricNumber(item, 0)]),
+      [
+        ["b", 7],
+        ["a", 5],
+      ],
+    );
+    assert.deepEqual(
+      sent.map((request) => request.property),
+      ["properties/new", "properties/old"],
+    );
+    // Fetched whole (paged), the hostname filter on each property.
+    assert.ok(sent.every((request) => request.limit === PAGE_SIZE));
+    assert.ok(
+      sent.every(
+        (request) =>
+          JSON.stringify(request.dimensionFilter) ===
+          JSON.stringify(PRODUCTION_HOST_FILTER),
+      ),
+    );
+  });
+
+  it("keeps the totals of a property without the custom dimension under (not set)", async () => {
+    const { client, sent } = fakeClient(
+      {
+        "properties/new": [row(["20261201", "usd"], [3])],
+        "properties/old": [row(["20261201"], [2])],
+      },
+      ["properties/old"],
+    );
+    const request = {
+      property: "properties/new",
+      dimensions: [{ name: "date" }, { name: "customEvent:quote_currency" }],
+      metrics: [{ name: "eventCount" }],
+    };
+    const rows = await runReportRows(client, request);
+    assert.deepEqual(
+      rows.map((item) => item.dimensionValues?.map((value) => value.value)),
+      [
+        ["20261201", "usd"],
+        ["20261201", "(not set)"],
+      ],
+    );
+    // The rejection is remembered: the second run skips straight to the fallback.
+    const before = sent.length;
+    await runReportRows(client, request);
+    assert.equal(sent.length - before, 2);
+  });
+
+  it("rethrows when no property has the custom dimension", async () => {
+    const { client } = fakeClient({}, ["properties/new", "properties/old"]);
+    await assert.rejects(
+      runReportRows(client, {
+        property: "properties/new",
+        dimensions: [{ name: "customEvent:section" }],
+        metrics: [{ name: "eventCount" }],
+      }),
+      (error: { code?: number }) => error.code === 3,
+    );
+  });
+
+  it("does not touch single-property requests", async () => {
+    const { client, sent } = fakeClient({
+      "properties/new": [row(["a"], [1])],
+    });
+    client.legacyProperties = [];
+    await runReportRows(client, { property: "properties/new", limit: 3 });
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0]!.limit, 3);
   });
 });

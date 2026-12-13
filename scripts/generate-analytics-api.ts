@@ -5,7 +5,11 @@
  * whole history, daily/monthly traffic and the rolling windows. Run daily by
  * `.github/workflows/sync-analytics.yml`.
  *
- *   GA_PROPERTY_ID=… GOOGLE_APPLICATION_CREDENTIALS_JSON='{…}' pnpm generate-analytics-api
+ *   GA_PROPERTY_ID=… [GA_LEGACY_PROPERTY_IDS=…] GOOGLE_APPLICATION_CREDENTIALS_JSON='{…}' \
+ *     pnpm generate-analytics-api
+ *
+ * With `GA_LEGACY_PROPERTY_IDS`, every report merges the older GA4 properties
+ * (`runReportRows` in `scripts/analytics-ga.ts`).
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -36,6 +40,7 @@ import {
   createAnalyticsClient,
   dimensionValue,
   gaProperty,
+  gaSources,
   isInvalidDimensionError,
   metricNumber,
   runReportRows,
@@ -231,6 +236,7 @@ async function generateTraffic(
       ...window,
       previous: previous.find((item) => item.key === window.key) ?? null,
     })),
+    sources: gaSources(property, client.legacyProperties),
     generated_at: new Date().toISOString(),
   });
 
@@ -411,6 +417,10 @@ async function main() {
   assertGaEnv();
   const property = gaProperty();
   const client = await createAnalyticsClient();
+  if (client.legacyProperties?.length)
+    console.log(
+      `Merging GA4 properties: ${[property, ...client.legacyProperties].join(", ")}`,
+    );
   const today = new Date();
   await mkdir(OUTPUT_DIR, { recursive: true });
 

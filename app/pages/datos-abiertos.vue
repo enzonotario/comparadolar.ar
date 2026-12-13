@@ -1139,6 +1139,18 @@ function removeProvider(provider: string) {
               para cada período; no se suman entre días ni meses.
             </li>
             <li>
+              <strong>Cambio de propiedad:</strong> el 14 de agosto de 2026 el
+              sitio pasó a una nueva propiedad de Google Analytics; el historial
+              desde abril de 2025 viene de la anterior, que siguió recibiendo
+              algunas visitas de aplicaciones instaladas con la versión vieja.
+              Ambas se unifican: visitas, vistas, eventos y clics se suman (una
+              visita nunca queda en las dos) y las tasas se recalculan sobre
+              esos totales. Los usuarios únicos no se pueden cruzar entre
+              propiedades, así que se suman: quien usó el sitio en las dos
+              dentro del mismo período se cuenta dos veces. Solo pesa en agosto
+              de 2026 y en «Desde el inicio».
+            </li>
+            <li>
               <strong>Actualización:</strong> los datos se generan una vez por
               día desde Google Analytics y llegan hasta el último día completo.
             </li>
