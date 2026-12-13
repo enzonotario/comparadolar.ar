@@ -1,11 +1,11 @@
 {
-  "start_date": "20261112",
-  "end_date": "20261211",
+  "start_date": "20261113",
+  "end_date": "20261212",
   "events": [
     {
       "event": "pwa_install",
-      "count": 0,
-      "users": 0,
+      "count": 1,
+      "users": 1,
       "param": "outcome",
       "breakdown": null
     },
@@ -18,8 +18,8 @@
     },
     {
       "event": "notification_unsubscribe",
-      "count": 0,
-      "users": 0,
+      "count": 4,
+      "users": 1,
       "param": "currency",
       "breakdown": null
     },
@@ -39,15 +39,15 @@
     },
     {
       "event": "currency_select",
-      "count": 0,
-      "users": 0,
+      "count": 73,
+      "users": 29,
       "param": "currency",
       "breakdown": null
     },
     {
       "event": "search_select",
-      "count": 0,
-      "users": 0,
+      "count": 1,
+      "users": 1,
       "param": "result_id",
       "breakdown": null
     }
@@ -56,13 +56,13 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261205",
-      "end_date": "20261211",
+      "start_date": "20261206",
+      "end_date": "20261212",
       "events": [
         {
           "event": "pwa_install",
-          "count": 0,
-          "users": 0,
+          "count": 1,
+          "users": 1,
           "param": "outcome",
           "breakdown": null
         },
@@ -75,8 +75,8 @@
         },
         {
           "event": "notification_unsubscribe",
-          "count": 0,
-          "users": 0,
+          "count": 4,
+          "users": 1,
           "param": "currency",
           "breakdown": null
         },
@@ -96,15 +96,15 @@
         },
         {
           "event": "currency_select",
-          "count": 0,
-          "users": 0,
+          "count": 73,
+          "users": 29,
           "param": "currency",
           "breakdown": null
         },
         {
           "event": "search_select",
-          "count": 0,
-          "users": 0,
+          "count": 1,
+          "users": 1,
           "param": "result_id",
           "breakdown": null
         }
@@ -113,13 +113,13 @@
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261112",
-      "end_date": "20261211",
+      "start_date": "20261113",
+      "end_date": "20261212",
       "events": [
         {
           "event": "pwa_install",
-          "count": 0,
-          "users": 0,
+          "count": 1,
+          "users": 1,
           "param": "outcome",
           "breakdown": null
         },
@@ -132,8 +132,8 @@
         },
         {
           "event": "notification_unsubscribe",
-          "count": 0,
-          "users": 0,
+          "count": 4,
+          "users": 1,
           "param": "currency",
           "breakdown": null
         },
@@ -153,15 +153,15 @@
         },
         {
           "event": "currency_select",
-          "count": 0,
-          "users": 0,
+          "count": 73,
+          "users": 29,
           "param": "currency",
           "breakdown": null
         },
         {
           "event": "search_select",
-          "count": 0,
-          "users": 0,
+          "count": 1,
+          "users": 1,
           "param": "result_id",
           "breakdown": null
         }
@@ -170,13 +170,13 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260913",
-      "end_date": "20261211",
+      "start_date": "20260914",
+      "end_date": "20261212",
       "events": [
         {
           "event": "pwa_install",
-          "count": 0,
-          "users": 0,
+          "count": 1,
+          "users": 1,
           "param": "outcome",
           "breakdown": null
         },
@@ -189,8 +189,8 @@
         },
         {
           "event": "notification_unsubscribe",
-          "count": 0,
-          "users": 0,
+          "count": 4,
+          "users": 1,
           "param": "currency",
           "breakdown": null
         },
@@ -210,15 +210,15 @@
         },
         {
           "event": "currency_select",
-          "count": 0,
-          "users": 0,
+          "count": 73,
+          "users": 29,
           "param": "currency",
           "breakdown": null
         },
         {
           "event": "search_select",
-          "count": 0,
-          "users": 0,
+          "count": 1,
+          "users": 1,
           "param": "result_id",
           "breakdown": null
         }
@@ -228,12 +228,12 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20260814",
-      "end_date": "20261211",
+      "end_date": "20261212",
       "events": [
         {
           "event": "pwa_install",
-          "count": 0,
-          "users": 0,
+          "count": 1,
+          "users": 1,
           "param": "outcome",
           "breakdown": null
         },
@@ -246,8 +246,8 @@
         },
         {
           "event": "notification_unsubscribe",
-          "count": 0,
-          "users": 0,
+          "count": 4,
+          "users": 1,
           "param": "currency",
           "breakdown": null
         },
@@ -267,15 +267,15 @@
         },
         {
           "event": "currency_select",
-          "count": 0,
-          "users": 0,
+          "count": 73,
+          "users": 29,
           "param": "currency",
           "breakdown": null
         },
         {
           "event": "search_select",
-          "count": 0,
-          "users": 0,
+          "count": 1,
+          "users": 1,
           "param": "result_id",
           "breakdown": null
         }
@@ -289,5 +289,5 @@
     "result_id": false,
     "result_type": false
   },
-  "generated_at": "2026-12-12T22:21:13.454Z"
+  "generated_at": "2026-12-13T09:30:27.054Z"
 }

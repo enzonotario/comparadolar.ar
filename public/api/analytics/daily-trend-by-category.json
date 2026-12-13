@@ -1,5 +1,18 @@
 [
   {
+    "date": "20261212",
+    "categories": {
+      "Dólar": 29,
+      "Remesas": 3,
+      "USDC": 2,
+      "USDT": 1,
+      "Página Amiga": 3,
+      "Sponsors y recursos externos": 4,
+      "Bitcoin": 1
+    },
+    "total": 43
+  },
+  {
     "date": "20261211",
     "categories": {
       "Dólar": 111,
@@ -333,16 +346,5 @@
       "Sponsors y recursos externos": 3
     },
     "total": 77
-  },
-  {
-    "date": "20261112",
-    "categories": {
-      "Dólar": 60,
-      "Página Amiga": 5,
-      "Sponsors y recursos externos": 3,
-      "USDT": 2,
-      "USDC": 1
-    },
-    "total": 71
   }
 ]

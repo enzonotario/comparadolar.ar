@@ -1,45 +1,45 @@
 {
-  "total_records": 5280,
-  "total_clicks": 10517,
-  "total_events": 18604,
+  "total_records": 5325,
+  "total_clicks": 10560,
+  "total_events": 18683,
   "unique_providers": 60,
-  "days_tracked": 120,
+  "days_tracked": 121,
   "first_date": "20260814",
-  "last_date": "20261211",
+  "last_date": "20261212",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 10011
+      "total_clicks": 10051
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 7709
+      "total_clicks": 7745
     },
     {
       "event_type": "sponsor_click",
-      "total_clicks": 884
+      "total_clicks": 887
     }
   ],
   "top_providers": [
     {
       "provider": "Cocos Bank",
-      "total_clicks": 1360,
-      "days_active": 77
+      "total_clicks": 1366,
+      "days_active": 78
     },
     {
       "provider": "ARQ",
-      "total_clicks": 984,
-      "days_active": 115
+      "total_clicks": 989,
+      "days_active": 116
     },
     {
       "provider": "Balanz",
-      "total_clicks": 915,
-      "days_active": 69
+      "total_clicks": 916,
+      "days_active": 70
     },
     {
       "provider": "Plus Crypto",
-      "total_clicks": 734,
-      "days_active": 89
+      "total_clicks": 737,
+      "days_active": 90
     },
     {
       "provider": "betece.app",
@@ -47,5 +47,5 @@
       "days_active": 45
     }
   ],
-  "generated_at": "2026-12-12T22:20:58.177Z"
+  "generated_at": "2026-12-13T09:30:10.057Z"
 }
