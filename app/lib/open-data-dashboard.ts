@@ -104,6 +104,17 @@ export const OPEN_DATA_NAV: readonly OpenDataNavGroup[] = [
     ],
   },
   {
+    label: "Alertas y API",
+    items: [
+      {
+        id: "alertas-push",
+        label: "Alertas push",
+        icon: "i-lucide-bell-ring",
+      },
+      { id: "uso-api", label: "CLI y MCP", icon: "i-lucide-terminal" },
+    ],
+  },
+  {
     label: "Datos",
     items: [
       { id: "datos", label: "Descargar datos", icon: "i-lucide-download" },

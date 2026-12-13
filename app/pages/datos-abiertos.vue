@@ -4,6 +4,7 @@ import OpenDataDailyBarChart from "~/components/open-data/OpenDataDailyBarChart.
 import OpenDataMultiLineChart from "~/components/open-data/OpenDataMultiLineChart.vue";
 import OpenDataTrafficSection from "~/components/open-data/OpenDataTrafficSection.vue";
 import OpenDataInteractionsSection from "~/components/open-data/OpenDataInteractionsSection.vue";
+import OpenDataAlertsApiSection from "~/components/open-data/OpenDataAlertsApiSection.vue";
 import OpenDataPeriodSelector from "~/components/open-data/OpenDataPeriodSelector.vue";
 import OpenDataDonutChart from "~/components/open-data/OpenDataDonutChart.vue";
 import OpenDataEndpointList from "~/components/open-data/OpenDataEndpointList.vue";
@@ -1083,6 +1084,8 @@ function removeProvider(provider: string) {
 
       <OpenDataInteractionsSection :period="period" />
 
+      <OpenDataAlertsApiSection :period="period" />
+
       <UCard id="datos" :class="ANCHOR">
         <template #header>
           <div class="space-y-1">
@@ -1157,6 +1160,20 @@ function removeProvider(provider: string) {
               texto de una búsqueda ni datos personales. Los desgloses por
               parámetro aparecen cuando el parámetro se registra en Google
               Analytics.
+            </li>
+            <li>
+              <strong>Alertas push:</strong> se cuentan envíos (uno por
+              destinatario y alerta), no personas: alguien que sigue dos monedas
+              recibe dos envíos. Las sesiones desde push son las visitas
+              abiertas al tocar una notificación, y la tasa de clics compara
+              esas sesiones con los envíos entregados.
+            </li>
+            <li>
+              <strong>API:</strong> se cuentan requests, no personas, y solo las
+              de la CLI y el MCP de ComparaDólar (que se identifican con su
+              nombre y versión, sin datos personales). Las consultas del sitio y
+              de otros clientes de la API no se incluyen. Alertas y API se miden
+              desde diciembre de 2026.
             </li>
           </ul>
         </div>

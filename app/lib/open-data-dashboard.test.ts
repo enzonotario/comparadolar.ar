@@ -15,6 +15,7 @@ describe("OPEN_DATA_NAV", () => {
       "Visitas",
       "Clics salientes",
       "Interacciones",
+      "Alertas y API",
       "Datos",
     ]);
   });
