@@ -49,6 +49,8 @@ jobs:
           if git diff --staged --quiet; then
             echo "No analytics changes"
           else
-            git commit -m "chore: update analytics data [skip ci]"
+            # No [skip ci]: Coolify skips deploys for such commits, and pushes made with
+            # GITHUB_TOKEN do not trigger other workflows anyway.
+            git commit -m "chore: update analytics data"
             git push
           fi
