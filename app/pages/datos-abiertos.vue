@@ -22,6 +22,7 @@ import {
   useOpenDataTraffic,
 } from "~/composables/useOpenDataAnalytics";
 import { useOpenDataScrollSpy } from "~/composables/useOpenDataDashboard";
+import { useOpenDataOgImage } from "~/composables/useOpenDataOgImage";
 import { findWindow } from "~/lib/open-data-traffic";
 import {
   clickSeries,
@@ -614,6 +615,9 @@ function removeProvider(provider: string) {
     (item) => item !== provider,
   );
 }
+
+// Last in setup, so every composable above registers before the await.
+await useOpenDataOgImage();
 </script>
 
 <template>
