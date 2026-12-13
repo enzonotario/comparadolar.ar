@@ -1174,6 +1174,15 @@ function removeProvider(provider: string) {
               Analytics.
             </li>
             <li>
+              <strong>Desgloses diarios:</strong> Google Analytics solo desglosa
+              los parámetros (moneda, resultado, cliente, sección…) de los
+              últimos dos meses. Por eso cada día se guardan los conteos diarios
+              en los archivos de <code>daily/</code> y el resto se calcula a
+              partir de ellos. Esos desgloses se acumulan desde diciembre de
+              2026; los días anteriores conservan sus totales, con el parámetro
+              vacío cuando ya no se puede desglosar.
+            </li>
+            <li>
               <strong>Alertas push:</strong> se cuentan envíos (uno por
               destinatario y alerta), no personas: alguien que sigue dos monedas
               recibe dos envíos. Las sesiones desde push son las visitas

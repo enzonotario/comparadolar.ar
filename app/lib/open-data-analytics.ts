@@ -119,6 +119,25 @@ export interface OpenDataEndpoint {
   traffic?: boolean;
 }
 
+/**
+ * Daily breakdowns (`daily/*.json`): the accumulated base the other click, interaction and
+ * alerts files are computed from (GA only breaks custom parameters down for 2 months).
+ */
+export const OPEN_DATA_DAILY_ENDPOINTS: readonly OpenDataEndpoint[] = [
+  {
+    file: "daily/clicks.json",
+    title: "Clics salientes por día",
+    description:
+      "Una fila por día, evento (click, provider_click o sponsor_click), URL de destino, página y parámetros section/content_type, con la cantidad de eventos sin deduplicar (count). Es la base de los archivos de clics, proveedores y categorías. Formato compacto: columns nombra las columnas y cada fila de rows es un arreglo.",
+  },
+  {
+    file: "daily/events.json",
+    title: "Interacciones, alertas y API por día",
+    description:
+      "Una fila por día y evento con su total (param vacío) y, para cada parámetro desglosado, una fila por valor (value y, si corresponde, type). Un valor vacío es un evento sin el parámetro o de un día en que Google Analytics ya no lo desglosa. Es la base de interactions.json y alerts-api.json.",
+  },
+];
+
 export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
   {
     file: "summary.json",
@@ -317,6 +336,11 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
       "Por período: envíos de alertas push del Top 3 (push.deliveries, uno por destinatario y envío; no son personas), sesiones abiertas desde una notificación (utm_source=push) por campaña, tasa de clics (sesiones / envíos exitosos) y requests a la API desde la CLI y el MCP (api.requests; no son personas). Los desgloses por resultado, moneda, cliente, versión, endpoint y estado valen null hasta que el parámetro se registra en Google Analytics (ver dimensions). previous trae los totales del período anterior y daily la serie diaria. Se mide desde diciembre de 2026.",
   },
 ];
+
+/** File name for the download attribute (`daily/clicks.json` → `daily-clicks.json`). */
+export function openDataDownloadName(file: string): string {
+  return file.replaceAll("/", "-");
+}
 
 export function openDataEndpointPath(file: string): string {
   return `${OPEN_DATA_BASE_PATH}/${file}`;

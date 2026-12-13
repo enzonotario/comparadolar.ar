@@ -15,7 +15,9 @@ import {
   eventTypeLabel,
   formatIsoDayMonth,
   formatYmd,
+  OPEN_DATA_DAILY_ENDPOINTS,
   OPEN_DATA_ENDPOINTS,
+  openDataDownloadName,
   openDataEndpointPath,
   OTHER_CATEGORIES_LABEL,
   ymdToIso,
@@ -63,6 +65,14 @@ describe("endpoint catalog", () => {
     expect(openDataEndpointPath("summary.json")).toBe(
       "/api/analytics/summary.json",
     );
+  });
+
+  it("lists the daily breakdown stores with flat download names", () => {
+    expect(OPEN_DATA_DAILY_ENDPOINTS.map((endpoint) => endpoint.file)).toEqual([
+      "daily/clicks.json",
+      "daily/events.json",
+    ]);
+    expect(openDataDownloadName("daily/clicks.json")).toBe("daily-clicks.json");
   });
 });
 
