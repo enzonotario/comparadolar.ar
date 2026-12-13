@@ -4,7 +4,7 @@
  * `stripTypeScriptTypes` (no extra deps). Node refuses to strip types for
  * files under node_modules, so the published package must ship plain JS.
  */
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,4 +26,8 @@ for (const file of sources) {
   writeFileSync(join(outDir, file.replace(/\.ts$/, '.js')), js)
 }
 
-console.log(`built ${sources.length} files → dist/`)
+// Plain-JS helpers (e.g. client.mjs) are imported as-is by the compiled files.
+const plain = readdirSync(srcDir).filter((f) => f.endsWith('.mjs'))
+for (const file of plain) copyFileSync(join(srcDir, file), join(outDir, file))
+
+console.log(`built ${sources.length} files (+${plain.length} copied) → dist/`)

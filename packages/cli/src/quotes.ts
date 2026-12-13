@@ -1,3 +1,4 @@
+import { clientHeaders } from './client.mjs'
 import type { TradingHours } from './trading-hours.ts'
 
 export const API =
@@ -111,7 +112,7 @@ export function isStale(q: Quote, now = Date.now()): boolean {
 
 export async function fetchQuotes(currency: Currency): Promise<Quote[]> {
   const res = await fetch(`${API}/${currency}`, {
-    headers: { Accept: 'application/json' },
+    headers: clientHeaders('cli'),
   })
   if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText} for ${API}/${currency}`)

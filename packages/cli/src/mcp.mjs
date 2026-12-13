@@ -6,6 +6,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
+import { clientHeaders, VERSION } from './client.mjs'
 
 const API =
   process.env.COMPARADOLAR_API_URL?.replace(/\/$/, '') ||
@@ -21,7 +22,7 @@ const currencySchema = z.preprocess(
 
 async function getJson(path) {
   const res = await fetch(`${API}${path}`, {
-    headers: { Accept: 'application/json' },
+    headers: clientHeaders('mcp'),
   })
   if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText} for ${API}${path}`)
@@ -111,7 +112,7 @@ function summarizeBest(rows) {
 
 const server = new McpServer({
   name: 'comparadolar',
-  version: '1.3.0',
+  version: VERSION,
 })
 
 server.tool(

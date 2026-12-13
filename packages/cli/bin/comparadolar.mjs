@@ -24,6 +24,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, join, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { clientHeaders } from '../src/client.mjs'
 
 const API =
   process.env.COMPARADOLAR_API_URL?.replace(/\/$/, '') ||
@@ -154,7 +155,7 @@ function resolveCurrency(raw) {
 
 async function getJson(path) {
   const res = await fetch(`${API}${path}`, {
-    headers: { Accept: 'application/json' },
+    headers: clientHeaders('cli'),
   })
   if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText} for ${API}${path}`)

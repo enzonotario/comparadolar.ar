@@ -89,3 +89,7 @@ npx comparadolar ayuda
 Flags: `--json`, `--casa <slug>`, `--a <moneda>`.
 
 API: `https://api.comparadolar.ar`
+
+## Privacidad
+
+Las requests a la API identifican el cliente con su nombre y versión (`User-Agent: comparadolar-cli/<versión>` o `comparadolar-mcp/<versión>`, y los headers `X-Client` / `X-Client-Version`) para medir el uso agregado de la CLI y del MCP. No se envían datos personales y el CLI no manda telemetría propia.
