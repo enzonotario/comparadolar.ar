@@ -103,6 +103,9 @@ export default defineNuxtConfig({
 
   experimental: {
     payloadExtraction: false,
+    // Reload immediately when a hashed chunk 404s after deploy (lazy components too).
+    // https://nuxt.com/docs/guide/going-further/experimental-features#emitroutechunkerror
+    emitRouteChunkError: "automatic-immediate",
   },
 
   vite: {

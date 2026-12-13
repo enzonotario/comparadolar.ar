@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 
-const CACHE_NAME = "comparadolar-pwa-v7";
+const CACHE_NAME = "comparadolar-pwa-v8";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
@@ -66,17 +66,20 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Hashed build assets: cache-first so an old shell keeps working across deploys
+  // until Nuxt reloads on a real cache miss / 404.
   if (url.pathname.startsWith("/_nuxt/")) {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
           if (response && response.status === 200) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
           return response;
-        })
-        .catch(() => caches.match(request)),
+        });
+      }),
     );
     return;
   }

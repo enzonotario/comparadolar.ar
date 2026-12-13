@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { NuxtError } from "#app";
 
+const CHUNK_RELOAD_KEY = "comparadolar:chunk-reload";
+
 const props = defineProps<{ error: NuxtError }>();
 
 const statusCode = computed(() => props.error?.statusCode || 500);
@@ -9,6 +11,27 @@ const isNotFound = computed(() => statusCode.value === 404);
 const event = useRequestEvent();
 if (import.meta.server && event) {
   setResponseStatus(event, statusCode.value, props.error.statusMessage);
+}
+
+/** Stale hashed chunks after deploy surface as this message instead of a clean 404. */
+function isChunkLoadFailure(error: NuxtError | undefined): boolean {
+  const text = `${error?.message || ""} ${error?.statusMessage || ""}`;
+  return /Failed to fetch dynamically imported module|Loading chunk|Importing a module script failed|error loading dynamically imported module/i.test(
+    text,
+  );
+}
+
+if (import.meta.client && isChunkLoadFailure(props.error)) {
+  try {
+    if (!sessionStorage.getItem(CHUNK_RELOAD_KEY)) {
+      sessionStorage.setItem(CHUNK_RELOAD_KEY, "1");
+      reloadNuxtApp({ persistState: false });
+    } else {
+      sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+    }
+  } catch {
+    // sessionStorage may be unavailable; fall through to the error UI.
+  }
 }
 
 useHead({
