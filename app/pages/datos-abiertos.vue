@@ -572,9 +572,14 @@ const comparisonFull = computed(
 
 // Built only once the series is requested: every provider resolves a logo.
 const providerOptions = computed(() => {
-  if (!providerTrend.rows.value) return [];
+  const rows = providerTrend.rows.value;
+  if (!rows) return [];
+  // Only providers with a series: friendly pages are left out of the trend.
+  const withTrend = new Set(rows.map((row) => row.provider));
   const selected = new Set(selectedProviders.value);
-  return (data.value?.clicksByProvider ?? []).map((row) => ({
+  return (data.value?.clicksByProvider ?? [])
+    .filter((row) => withTrend.has(row.provider))
+    .map((row) => ({
     label: row.provider,
     value: row.provider,
     avatar: providerAvatar(row.provider),

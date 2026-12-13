@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import {
   allocateRemainder,
   buildClicksBySection,
+  buildProviderComparison,
+  buildProviderTrend,
+  buildTopProviders,
   buildClickWindows,
   buildEventTypeStats,
   clickWindowRanges,
@@ -199,5 +202,27 @@ describe("windows", () => {
     const stats = buildEventTypeStats(rows, clicks, providers);
     assert.equal(stats.summary.deduplicated_total, 10);
     assert.equal(stats.summary.without_category, 10);
+  });
+});
+
+describe("overall provider rankings", () => {
+  const lookup: ProviderLookup = {
+    resolve: (url) => new URL(url).hostname.replace(/^www\./, ""),
+    categoriesOf: () => [],
+  };
+  const clicks = dedupeOutboundClicks(
+    [
+      row({ providerUrl: "https://belo.app/", clicks: 2 }),
+      row({ providerUrl: "https://betece.app/", pagePath: "/", clicks: 5 }),
+    ],
+    lookup,
+  );
+
+  it("leaves friendly pages out of the top, trend and comparison", () => {
+    const names = (rows: { provider: string }[]) =>
+      rows.map((r) => r.provider);
+    assert.deepEqual(names(buildTopProviders(clicks)), ["belo.app"]);
+    assert.deepEqual(names(buildProviderTrend(clicks)), ["belo.app"]);
+    assert.deepEqual(names(buildProviderComparison(clicks)), ["belo.app"]);
   });
 });

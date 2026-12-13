@@ -18,6 +18,7 @@
  * they came from (see `scripts/analytics-categories.ts`).
  */
 import {
+  ANALYTICS_CATEGORY,
   analyticsSectionLabel,
   sectionForCategory,
 } from "../app/lib/analytics-categories";
@@ -220,6 +221,16 @@ function withProvider(clicks: readonly OutboundClick[]) {
   );
 }
 
+/**
+ * Clicks on providers only: friendly pages (`Página Amiga`) are partner sites, not providers,
+ * so the overall rankings leave them out. Their clicks stay in the per-section/category views.
+ */
+function productClicks(clicks: readonly OutboundClick[]) {
+  return withProvider(clicks).filter(
+    (click) => click.category !== ANALYTICS_CATEGORY.paginaAmiga,
+  );
+}
+
 /** Most recent `count` dates present in the data, newest first. */
 function recentDates(
   clicks: readonly OutboundClick[],
@@ -332,12 +343,12 @@ export function buildTopProviders(
   clicks: readonly OutboundClick[],
   limit = 10,
 ) {
-  return providerStats(withProvider(clicks)).slice(0, limit);
+  return providerStats(productClicks(clicks)).slice(0, limit);
 }
 
 export function buildProviderTrend(clicks: readonly OutboundClick[]) {
   const totals = new Map<string, number>();
-  for (const click of withProvider(clicks)) {
+  for (const click of productClicks(clicks)) {
     addTo(totals, `${click.date}\u0000${click.provider}`, click.clicks);
   }
   return [...totals.entries()]
@@ -356,7 +367,7 @@ export function buildProviderTrend(clicks: readonly OutboundClick[]) {
 export function buildProviderComparison(clicks: readonly OutboundClick[]) {
   const totals = new Map<string, number>();
   const days = new Map<string, Set<string>>();
-  for (const click of withProvider(clicks)) {
+  for (const click of productClicks(clicks)) {
     const key = `${click.provider}\u0000${click.source}`;
     addTo(totals, key, click.clicks);
     const set = days.get(key) ?? new Set<string>();
