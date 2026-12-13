@@ -42,7 +42,7 @@ import {
   type ReportClient,
   type ReportRequest,
 } from "./analytics-ga";
-import type { DateWindow } from "./traffic-report";
+import { compactDate, type DateWindow } from "./traffic-report";
 import {
   catalogEntriesFromPublished,
   createProviderDirectory,
@@ -54,6 +54,12 @@ import {
   createDimensionProbe,
   fetchInteractionWindow,
 } from "./analytics-interactions";
+import {
+  ALERTS_API_PARAMS,
+  fetchAlertsDaily,
+  fetchAlertsTotals,
+  fetchAlertsWindow,
+} from "./analytics-alerts";
 import {
   buildHours,
   buildLandingPages,
@@ -318,6 +324,7 @@ async function generateTraffic(
   await writeJson("traffic-os.json", windowedPayload(os));
 
   await generateInteractions(client, property, windows);
+  await generateAlertsApi(client, property, windows, previousWindows);
 }
 
 /**
@@ -348,6 +355,53 @@ async function generateInteractions(
   }
   await writeJson("interactions.json", {
     ...windowedPayload(entries),
+    dimensions,
+    generated_at: new Date().toISOString(),
+  });
+}
+
+/**
+ * `alerts-api.json`: Top 3 push deliveries, push-attributed sessions and CLI/MCP API requests
+ * per window (with the previous period's totals), plus a daily series for sparklines.
+ */
+async function generateAlertsApi(
+  client: ReportClient,
+  property: string,
+  windows: DateWindow[],
+  previousWindows: DateWindow[],
+) {
+  const probe = createDimensionProbe();
+  const entries = [];
+  for (const window of windows) {
+    const previous = previousWindows.find((item) => item.key === window.key);
+    entries.push({
+      window,
+      payload: {
+        ...(await fetchAlertsWindow(client, property, window, probe)),
+        previous: previous
+          ? {
+              start_date: compactDate(previous.startDate),
+              end_date: compactDate(previous.endDate),
+              ...(await fetchAlertsTotals(client, property, previous)),
+            }
+          : null,
+      },
+    });
+  }
+  const all = windows.find((window) => window.key === "all") ?? windows[0]!;
+  const daily = await fetchAlertsDaily(client, property, all);
+  const dimensions = Object.fromEntries(
+    ALERTS_API_PARAMS.map((param) => [param, probe.status()[param] ?? false]),
+  );
+  const missing = ALERTS_API_PARAMS.filter((param) => !dimensions[param]);
+  if (missing.length) {
+    console.warn(
+      `Alerts/API parameters not registered as GA4 custom dimensions: ${missing.join(", ")}; publishing totals only.`,
+    );
+  }
+  await writeJson("alerts-api.json", {
+    ...windowedPayload(entries),
+    daily,
     dimensions,
     generated_at: new Date().toISOString(),
   });

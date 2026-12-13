@@ -117,12 +117,20 @@ export async function fetchInteractionCounts(
   }));
 }
 
+/** Any event × parameter breakdown (interaction events, server-sent events, …). */
+export interface EventBreakdownQuery {
+  event: string;
+  param: string;
+  typeParam?: string;
+  limit: number;
+}
+
 /** Counts per parameter value of one event; throws if a custom dimension is not registered. */
 export async function fetchEventBreakdown(
   client: ReportClient,
   property: string,
   window: DateWindow,
-  spec: InteractionBreakdownSpec,
+  spec: EventBreakdownQuery,
 ): Promise<BreakdownValue[]> {
   const params = [spec.param, ...(spec.typeParam ? [spec.typeParam] : [])];
   const rows = await runReportRows(client, {
