@@ -130,12 +130,29 @@ self.addEventListener("push", (event) => {
   );
 });
 
+/**
+ * Tags the opened URL so GA attributes the session to the push campaign.
+ * Keeps existing query/hash and never overrides UTM params already present.
+ */
+function withPushUtm(rawUrl, tag) {
+  const url = new URL(rawUrl || "/", self.location.origin);
+  const utm = {
+    utm_source: "push",
+    utm_medium: "notification",
+    utm_campaign: tag || "push",
+  };
+  for (const [key, value] of Object.entries(utm)) {
+    if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+  }
+  return url.href;
+}
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const targetUrl = new URL(
-    event.notification.data?.url || "/",
-    self.location.origin,
-  ).href;
+  const targetUrl = withPushUtm(
+    event.notification.data?.url,
+    event.notification.tag,
+  );
 
   event.waitUntil(
     self.clients
