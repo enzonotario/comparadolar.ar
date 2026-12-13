@@ -4,7 +4,7 @@
       "event_name": "click",
       "has_category": "sin_categoria",
       "total_clicks": 73195,
-      "unique_providers": 80,
+      "unique_providers": 85,
       "days_tracked": 608
     }
   ],
@@ -13,7 +13,7 @@
       "event_name": "provider_click",
       "has_category": "sin_categoria",
       "total_clicks": 13566,
-      "unique_providers": 53,
+      "unique_providers": 56,
       "days_tracked": 322
     },
     {
@@ -28,7 +28,7 @@
     "total_legacy": 73195,
     "total_new": 16925,
     "total_events": 90120,
-    "deduplicated_total": 74197,
+    "deduplicated_total": 74200,
     "with_category": 0,
     "without_category": 90120
   }

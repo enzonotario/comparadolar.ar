@@ -1,8 +1,8 @@
 {
   "total_records": 18288,
-  "total_clicks": 74197,
+  "total_clicks": 74200,
   "total_events": 90120,
-  "unique_providers": 80,
+  "unique_providers": 85,
   "days_tracked": 608,
   "first_date": "20250414",
   "last_date": "20261212",
@@ -22,9 +22,9 @@
   ],
   "top_providers": [
     {
-      "provider": "Enlace acortado (histórico)",
-      "total_clicks": 22144,
-      "days_active": 285
+      "provider": "Plus",
+      "total_clicks": 10204,
+      "days_active": 488
     },
     {
       "provider": "comparatasas.ar",
@@ -32,14 +32,14 @@
       "days_active": 588
     },
     {
-      "provider": "Plus",
-      "total_clicks": 4900,
-      "days_active": 228
+      "provider": "Cocos",
+      "total_clicks": 5031,
+      "days_active": 420
     },
     {
-      "provider": "Cocos",
-      "total_clicks": 3526,
-      "days_active": 203
+      "provider": "Plus Inversiones",
+      "total_clicks": 3579,
+      "days_active": 177
     },
     {
       "provider": "ARQ",
@@ -47,5 +47,5 @@
       "days_active": 280
     }
   ],
-  "generated_at": "2026-12-13T15:09:05.457Z"
+  "generated_at": "2026-12-13T18:21:34.280Z"
 }

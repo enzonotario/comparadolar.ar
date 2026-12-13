@@ -2,12 +2,12 @@
   {
     "section": "dolar",
     "label": "Dólar",
-    "total_clicks": 47620,
-    "provider_count": 54,
+    "total_clicks": 47623,
+    "provider_count": 63,
     "categories": [
       {
         "category": "Dólar",
-        "total_clicks": 47475
+        "total_clicks": 47478
       },
       {
         "category": "Dólar CCL",
@@ -16,24 +16,24 @@
     ],
     "top_providers": [
       {
-        "provider": "Enlace acortado (histórico)",
-        "clicks": 21247
-      },
-      {
         "provider": "Plus",
-        "clicks": 4900
+        "clicks": 10199
       },
       {
         "provider": "Cocos",
-        "clicks": 3391
+        "clicks": 4846
       },
       {
-        "provider": "Brubank",
-        "clicks": 1387
+        "provider": "Plus Inversiones",
+        "clicks": 3579
       },
       {
-        "provider": "Cocos Bank",
-        "clicks": 1366
+        "provider": "Tienda Dólar",
+        "clicks": 3030
+      },
+      {
+        "provider": "Wallbit",
+        "clicks": 2732
       }
     ]
   },
@@ -96,7 +96,7 @@
         "clicks": 793
       },
       {
-        "provider": "Dolarapp",
+        "provider": "DolarApp",
         "clicks": 216
       },
       {
@@ -109,7 +109,7 @@
     "section": "cripto",
     "label": "Cripto y stablecoins",
     "total_clicks": 3220,
-    "provider_count": 27,
+    "provider_count": 28,
     "categories": [
       {
         "category": "USDT",
@@ -130,24 +130,24 @@
     ],
     "top_providers": [
       {
-        "provider": "Enlace acortado (histórico)",
-        "clicks": 895
-      },
-      {
         "provider": "Plus Crypto",
-        "clicks": 704
+        "clicks": 722
       },
       {
         "provider": "P2P.me",
         "clicks": 459
       },
       {
-        "provider": "Satoshi Tango",
-        "clicks": 207
+        "provider": "DolarApp",
+        "clicks": 309
       },
       {
-        "provider": "ARQ",
-        "clicks": 188
+        "provider": "Satoshi Tango",
+        "clicks": 308
+      },
+      {
+        "provider": "Binance",
+        "clicks": 198
       }
     ]
   },
@@ -202,7 +202,7 @@
         "clicks": 4
       },
       {
-        "provider": "Enlace acortado (histórico)",
+        "provider": "Letsbit",
         "clicks": 2
       },
       {
