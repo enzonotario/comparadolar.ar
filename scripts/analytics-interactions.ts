@@ -6,6 +6,10 @@
  * (`customEvent:quote_currency`, …) only work once the parameter is registered as an event-scoped
  * custom dimension in GA4; until then each breakdown is published as `null` and the
  * parameter is listed as unregistered in `dimensions`.
+ *
+ * Counts and breakdowns come from the daily store (`daily/events.json`, see
+ * `analytics-daily.ts`), because GA only breaks custom dimensions down for its retention period.
+ * Users are not additive and are still queried per window.
  */
 import {
   EVENT_PARAMS,
@@ -21,6 +25,26 @@ import {
   type ReportClient,
 } from "./analytics-ga";
 import type { DateWindow } from "./traffic-report";
+import type { DailyRow } from "./analytics-daily-store";
+import {
+  eventBreakdownInWindow,
+  eventCountsInWindow,
+  type EventColumn,
+} from "./analytics-daily";
+
+/** Daily event rows plus which parameters GA accepted (`createDimensionProbe().status()`). */
+export interface EventStore {
+  rows: ReadonlyArray<DailyRow<EventColumn>>;
+  status: Readonly<Record<string, boolean>>;
+}
+
+/** True when every parameter was accepted by GA in this run. */
+export function paramsRegistered(
+  status: Readonly<Record<string, boolean>>,
+  params: readonly string[],
+): boolean {
+  return params.every((param) => status[param] === true);
+}
 
 type EventParam = (typeof EVENT_PARAMS)[keyof typeof EVENT_PARAMS];
 
@@ -125,32 +149,6 @@ export interface EventBreakdownQuery {
   limit: number;
 }
 
-/** Counts per parameter value of one event; throws if a custom dimension is not registered. */
-export async function fetchEventBreakdown(
-  client: ReportClient,
-  property: string,
-  window: DateWindow,
-  spec: EventBreakdownQuery,
-): Promise<BreakdownValue[]> {
-  const params = [spec.param, ...(spec.typeParam ? [spec.typeParam] : [])];
-  const rows = await runReportRows(client, {
-    property,
-    dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
-    dimensions: params.map((param) => ({ name: `customEvent:${param}` })),
-    metrics: [{ name: "eventCount" }],
-    dimensionFilter: {
-      filter: { fieldName: "eventName", stringFilter: { value: spec.event } },
-    },
-    orderBys: [{ metric: { metricName: "eventCount" }, desc: true }],
-    limit: spec.limit,
-  });
-  return rows.map((row) => ({
-    value: dimensionValue(row, 0) || "(not set)",
-    ...(spec.typeParam ? { type: dimensionValue(row, 1) || "(not set)" } : {}),
-    count: Math.round(metricNumber(row, 0)),
-  }));
-}
-
 /**
  * Every interaction event in a fixed order (zeros for events without data), with its
  * breakdown when available.
@@ -210,19 +208,42 @@ export async function fetchInteractionWindow(
   client: ReportClient,
   property: string,
   window: DateWindow,
-  probe: ReturnType<typeof createDimensionProbe>,
+  store: EventStore,
 ) {
-  const counts = await fetchInteractionCounts(client, property, window);
+  // Users per event straight from GA (not additive); counts from the daily store.
+  const users = await fetchInteractionCounts(client, property, window);
+  const usersByEvent = new Map(users.map((row) => [row.event, row.users]));
+  const counts = [...eventCountsInWindow(store.rows, window)]
+    .filter(([event]) =>
+      (INTERACTION_EVENT_NAMES as readonly string[]).includes(event),
+    )
+    .map(([event, count]) => ({
+      event,
+      count,
+      users: usersByEvent.get(event) ?? 0,
+    }));
   const breakdowns = new Map<string, BreakdownValue[] | null>();
   for (const spec of INTERACTION_BREAKDOWNS) {
-    // Probed even without events, so `dimensions` always says what is registered.
     const params = [spec.param, ...(spec.typeParam ? [spec.typeParam] : [])];
     breakdowns.set(
       spec.event,
-      await probe.attempt(params, () =>
-        fetchEventBreakdown(client, property, window, spec),
-      ),
+      paramsRegistered(store.status, params)
+        ? eventBreakdownInWindow(store.rows, window, spec)
+        : null,
     );
   }
   return { events: buildInteractionEvents(counts, breakdowns) };
+}
+
+/** `dimensions` of interactions.json: each breakdown parameter → registered. */
+export function interactionDimensions(
+  status: Readonly<Record<string, boolean>>,
+): Record<string, boolean> {
+  const params = INTERACTION_BREAKDOWNS.flatMap((spec) => [
+    spec.param,
+    ...(spec.typeParam ? [spec.typeParam] : []),
+  ]);
+  return Object.fromEntries(
+    [...new Set(params)].map((param) => [param, status[param] ?? false]),
+  );
 }

@@ -44,6 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Includes daily/, the accumulated breakdown stores read back on the next run.
           git add public/api/analytics/
           if git diff --staged --quiet; then
             echo "No analytics changes"

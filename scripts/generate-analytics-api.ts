@@ -36,16 +36,29 @@ import {
   type OutboundClick,
 } from "./analytics-clicks";
 import {
+  dailyRefreshRange,
+  mergeDailyRows,
+  parseDailyStore,
+  serializeDailyStore,
+  type DailyRow,
+  type DailyStoreMeta,
+} from "./analytics-daily-store";
+import {
+  CLICK_COLUMNS,
+  CLICKS_DATASET,
+  clickEventRows,
+  EVENT_COLUMNS,
+  EVENTS_DATASET,
+  fetchClickDaily,
+  fetchEventDaily,
+  type DateRange,
+} from "./analytics-daily";
+import {
   assertGaEnv,
   createAnalyticsClient,
-  dimensionValue,
   gaProperty,
   gaSources,
-  isInvalidDimensionError,
-  metricNumber,
-  runReportRows,
   type ReportClient,
-  type ReportRequest,
 } from "./analytics-ga";
 import { compactDate, type DateWindow } from "./traffic-report";
 import {
@@ -58,8 +71,14 @@ import {
 import {
   createDimensionProbe,
   fetchInteractionWindow,
+  interactionDimensions,
+  INTERACTION_BREAKDOWNS,
+  type EventStore,
 } from "./analytics-interactions";
+import { INTERACTION_EVENT_NAMES } from "../app/lib/analytics-events";
 import {
+  ALERTS_API_BREAKDOWNS,
+  ALERTS_API_EVENT_NAMES,
   ALERTS_API_PARAMS,
   fetchAlertsDaily,
   fetchAlertsTotals,
@@ -101,68 +120,78 @@ async function readPublished(filename: string): Promise<unknown> {
   }
 }
 
-const OUTBOUND_EVENTS = ["click", "provider_click", "sponsor_click"];
+const DAILY_DIR = "daily";
 
 /**
- * Outbound-click events since the property's first day. `customEvent:section` and
- * `customEvent:content_type` are only reportable once registered as custom dimensions in GA4;
- * without them the request is retried with standard dimensions (categories then come from
- * `pagePath`).
+ * Refreshes one daily store (`daily/<dataset>.json`): the published rows are read back, the
+ * recent overlap window (or the whole history on the first run) is fetched from GA and replaces
+ * those dates, older dates stay as published. See `scripts/analytics-daily-store.ts`.
  */
+async function refreshDailyStore<C extends string>(
+  meta: DailyStoreMeta,
+  columns: readonly C[],
+  endDate: string,
+  fetch: (range: DateRange) => Promise<DailyRow<C>[]>,
+): Promise<DailyRow<C>[]> {
+  const file = `${DAILY_DIR}/${meta.dataset}.json`;
+  const stored = parseDailyStore(await readPublished(file), columns);
+  const range = dailyRefreshRange(stored, endDate, GA4_EARLIEST_DATE);
+  const fetched = await fetch(range);
+  const rows = mergeDailyRows(stored, fetched, columns);
+  console.log(
+    `${file}: ${range.bootstrap ? "bootstrap" : "refresh"} ${range.startDate}..${range.endDate}, ${stored.length} stored + ${fetched.length} fetched → ${rows.length} rows`,
+  );
+  await mkdir(join(OUTPUT_DIR, DAILY_DIR), { recursive: true });
+  await writeFile(
+    join(OUTPUT_DIR, file),
+    serializeDailyStore(meta, columns, rows),
+  );
+  console.log(`Generated: ${join(OUTPUT_DIR, file)}`);
+  return rows;
+}
+
+/** Outbound-click events since the first day, from the daily store (`daily/clicks.json`). */
 async function loadEventRows(
   client: ReportClient,
   property: string,
   endDate: string,
 ): Promise<EventRow[]> {
-  const base = {
-    property,
-    dateRanges: [{ startDate: GA4_EARLIEST_DATE, endDate }],
-    metrics: [{ name: "eventCount" }],
-    dimensionFilter: {
-      filter: {
-        fieldName: "eventName",
-        inListFilter: { values: OUTBOUND_EVENTS },
-      },
-    },
-  } satisfies ReportRequest;
-  const standard = [
-    { name: "date" },
-    { name: "eventName" },
-    { name: "linkUrl" },
-    { name: "pagePath" },
-  ];
-
-  let custom = true;
-  let rows;
-  try {
-    rows = await runReportRows(client, {
-      ...base,
-      dimensions: [
-        ...standard,
-        { name: "customEvent:section" },
-        { name: "customEvent:content_type" },
-      ],
-    });
-  } catch (error) {
-    if (!isInvalidDimensionError(error)) throw error;
+  const probe = createDimensionProbe();
+  const rows = await refreshDailyStore(
+    CLICKS_DATASET,
+    CLICK_COLUMNS,
+    endDate,
+    (range) => fetchClickDaily(client, property, range, probe),
+  );
+  if (Object.values(probe.status()).some((registered) => !registered))
     console.warn(
       "Custom dimensions section/content_type are not registered in GA4; using pagePath only.",
     );
-    custom = false;
-    rows = await runReportRows(client, { ...base, dimensions: standard });
-  }
+  return clickEventRows(rows);
+}
 
-  return rows
-    .map((row) => ({
-      date: dimensionValue(row, 0),
-      eventName: dimensionValue(row, 1),
-      providerUrl: dimensionValue(row, 2),
-      pagePath: dimensionValue(row, 3),
-      section: custom ? dimensionValue(row, 4) : "",
-      contentType: custom ? dimensionValue(row, 5) : "",
-      clicks: Math.round(metricNumber(row, 0)),
-    }))
-    .filter((row) => /^\d{8}$/.test(row.date));
+/** Interaction, push and API events from the daily store (`daily/events.json`). */
+async function loadEventStore(
+  client: ReportClient,
+  property: string,
+  endDate: string,
+): Promise<EventStore> {
+  const probe = createDimensionProbe();
+  const rows = await refreshDailyStore(
+    EVENTS_DATASET,
+    EVENT_COLUMNS,
+    endDate,
+    (range) =>
+      fetchEventDaily(
+        client,
+        property,
+        range,
+        [...INTERACTION_EVENT_NAMES, ...ALERTS_API_EVENT_NAMES],
+        [...INTERACTION_BREAKDOWNS, ...ALERTS_API_BREAKDOWNS],
+        probe,
+      ),
+  );
+  return { rows, status: probe.status() };
 }
 
 async function loadProviderDirectory(): Promise<ProviderDirectory> {
@@ -329,8 +358,9 @@ async function generateTraffic(
   await writeJson("traffic-hours.json", windowedPayload(hours));
   await writeJson("traffic-os.json", windowedPayload(os));
 
-  await generateInteractions(client, property, windows);
-  await generateAlertsApi(client, property, windows, previousWindows);
+  const events = await loadEventStore(client, property, end);
+  await generateInteractions(client, property, windows, events);
+  await generateAlertsApi(client, property, windows, previousWindows, events);
 }
 
 /**
@@ -341,16 +371,16 @@ async function generateInteractions(
   client: ReportClient,
   property: string,
   windows: DateWindow[],
+  events: EventStore,
 ) {
-  const probe = createDimensionProbe();
   const entries = [];
   for (const window of windows) {
     entries.push({
       window,
-      payload: await fetchInteractionWindow(client, property, window, probe),
+      payload: await fetchInteractionWindow(client, property, window, events),
     });
   }
-  const dimensions = probe.status();
+  const dimensions = interactionDimensions(events.status);
   const missing = Object.entries(dimensions)
     .filter(([, registered]) => !registered)
     .map(([param]) => param);
@@ -375,29 +405,29 @@ async function generateAlertsApi(
   property: string,
   windows: DateWindow[],
   previousWindows: DateWindow[],
+  events: EventStore,
 ) {
-  const probe = createDimensionProbe();
   const entries = [];
   for (const window of windows) {
     const previous = previousWindows.find((item) => item.key === window.key);
     entries.push({
       window,
       payload: {
-        ...(await fetchAlertsWindow(client, property, window, probe)),
+        ...(await fetchAlertsWindow(client, property, window, events)),
         previous: previous
           ? {
               start_date: compactDate(previous.startDate),
               end_date: compactDate(previous.endDate),
-              ...(await fetchAlertsTotals(client, property, previous)),
+              ...(await fetchAlertsTotals(client, property, previous, events)),
             }
           : null,
       },
     });
   }
   const all = windows.find((window) => window.key === "all") ?? windows[0]!;
-  const daily = await fetchAlertsDaily(client, property, all);
+  const daily = await fetchAlertsDaily(client, property, all, events);
   const dimensions = Object.fromEntries(
-    ALERTS_API_PARAMS.map((param) => [param, probe.status()[param] ?? false]),
+    ALERTS_API_PARAMS.map((param) => [param, events.status[param] ?? false]),
   );
   const missing = ALERTS_API_PARAMS.filter((param) => !dimensions[param]);
   if (missing.length) {

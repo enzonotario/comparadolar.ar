@@ -11,7 +11,8 @@
  *
  * Totals only need `eventName`. Breakdowns by parameter use `customEvent:<param>` and stay
  * `null` until the parameter is registered as an event-scoped custom dimension (same probe as
- * `interactions.json`). Push clicks are measured as sessions whose source is `push` (the
+ * `interactions.json`). Event counts and breakdowns come from the daily store
+ * (`daily/events.json`); push sessions/users are standard dimensions queried per window. Push clicks are measured as sessions whose source is `push` (the
  * service worker adds `utm_source=push&utm_campaign=<tag>` to the opened URL).
  */
 import {
@@ -21,11 +22,16 @@ import {
   type ReportClient,
 } from "./analytics-ga";
 import {
-  fetchEventBreakdown,
+  paramsRegistered,
   type BreakdownValue,
-  type createDimensionProbe,
   type EventBreakdownQuery,
+  type EventStore,
 } from "./analytics-interactions";
+import {
+  eventBreakdownInWindow,
+  eventCountsInWindow,
+  eventDailyTotals,
+} from "./analytics-daily";
 import { compactDate, type DateWindow } from "./traffic-report";
 
 export const ALERTS_API_EVENTS = {
@@ -284,13 +290,6 @@ export function buildAlertsDaily(
 // GA queries
 // ---------------------------------------------------------------------------
 
-const EVENT_FILTER = {
-  filter: {
-    fieldName: "eventName",
-    inListFilter: { values: [...ALERTS_API_EVENT_NAMES] },
-  },
-};
-
 const PUSH_SOURCE_FILTER = {
   filter: {
     fieldName: "sessionSource",
@@ -298,24 +297,14 @@ const PUSH_SOURCE_FILTER = {
   },
 };
 
-async function fetchEventCounts(
-  client: ReportClient,
-  property: string,
+/** Push/API event totals of a window, from the daily store. */
+function storeEventCounts(
+  store: EventStore,
   window: DateWindow,
-): Promise<Map<string, number>> {
-  const rows = await runReportRows(client, {
-    property,
-    dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
-    dimensions: [{ name: "eventName" }],
-    metrics: [{ name: "eventCount" }],
-    dimensionFilter: EVENT_FILTER,
-    limit: 10,
-  });
+): Map<string, number> {
+  const counts = eventCountsInWindow(store.rows, window);
   return new Map(
-    rows.map((row) => [
-      dimensionValue(row, 0),
-      Math.round(metricNumber(row, 0)),
-    ]),
+    ALERTS_API_EVENT_NAMES.map((event) => [event, counts.get(event) ?? 0]),
   );
 }
 
@@ -362,17 +351,17 @@ export async function fetchAlertsWindow(
   client: ReportClient,
   property: string,
   window: DateWindow,
-  probe: ReturnType<typeof createDimensionProbe>,
+  store: EventStore,
 ): Promise<AlertsWindowPayload> {
-  const counts = await fetchEventCounts(client, property, window);
+  const counts = storeEventCounts(store, window);
   const breakdowns = new Map<AlertsBreakdownKey, BreakdownValue[] | null>();
   for (const spec of ALERTS_API_BREAKDOWNS) {
     const params = [spec.param, ...(spec.typeParam ? [spec.typeParam] : [])];
     breakdowns.set(
       spec.key,
-      await probe.attempt(params, () =>
-        fetchEventBreakdown(client, property, window, spec),
-      ),
+      paramsRegistered(store.status, params)
+        ? eventBreakdownInWindow(store.rows, window, spec)
+        : null,
     );
   }
   return buildAlertsWindow({
@@ -388,8 +377,9 @@ export async function fetchAlertsTotals(
   client: ReportClient,
   property: string,
   window: DateWindow,
+  store: EventStore,
 ) {
-  const counts = await fetchEventCounts(client, property, window);
+  const counts = storeEventCounts(store, window);
   return alertsTotals(
     buildAlertsWindow({
       counts,
@@ -404,15 +394,9 @@ export async function fetchAlertsDaily(
   client: ReportClient,
   property: string,
   window: DateWindow,
+  store: EventStore,
 ): Promise<AlertsDailyRow[]> {
   const range = [{ startDate: window.startDate, endDate: window.endDate }];
-  const eventRows = await runReportRows(client, {
-    property,
-    dateRanges: range,
-    dimensions: [{ name: "date" }, { name: "eventName" }],
-    metrics: [{ name: "eventCount" }],
-    dimensionFilter: EVENT_FILTER,
-  });
   const sessionRows = await runReportRows(client, {
     property,
     dateRanges: range,
@@ -421,11 +405,7 @@ export async function fetchAlertsDaily(
     dimensionFilter: PUSH_SOURCE_FILTER,
   });
   return buildAlertsDaily(
-    eventRows.map((row) => ({
-      date: dimensionValue(row, 0),
-      event: dimensionValue(row, 1),
-      count: Math.round(metricNumber(row, 0)),
-    })),
+    eventDailyTotals(store.rows, window, ALERTS_API_EVENT_NAMES),
     sessionRows.map((row) => ({
       date: dimensionValue(row, 0),
       sessions: Math.round(metricNumber(row, 0)),
