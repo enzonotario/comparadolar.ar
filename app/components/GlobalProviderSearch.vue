@@ -82,6 +82,14 @@ const SITE_PAGES = [
     icon: "i-lucide-chart-pie",
   },
   {
+    id: "mcp",
+    label: "MCP / IA",
+    description:
+      "mcp / ia / llm / ai / model context protocol / cursor / claude / vs code / windsurf / agentes",
+    to: "/mcp",
+    icon: "i-lucide-bot",
+  },
+  {
     id: "api-docs",
     label: "API Docs",
     description: "api / openapi / documentación / developers",
