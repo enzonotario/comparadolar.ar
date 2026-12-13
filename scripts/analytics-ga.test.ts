@@ -1,6 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  isTransientGaError,
+  withTransientRetry,
   assertGaEnv,
   dimensionValue,
   gaLegacyProperties,
@@ -306,5 +308,42 @@ describe("runReportRows with legacy properties", () => {
     await runReportRows(client, { property: "properties/new", limit: 3 });
     assert.equal(sent.length, 1);
     assert.equal(sent[0]!.limit, 3);
+  });
+});
+
+describe("withTransientRetry", () => {
+  it("retries transient gRPC errors and returns the first success", async () => {
+    let calls = 0;
+    const result = await withTransientRetry(
+      async () => {
+        calls++;
+        if (calls < 3) throw Object.assign(new Error("deadline"), { code: 4 });
+        return "ok";
+      },
+      { delayMs: 0 },
+    );
+    assert.equal(result, "ok");
+    assert.equal(calls, 3);
+  });
+
+  it("does not retry other errors", async () => {
+    let calls = 0;
+    await assert.rejects(
+      withTransientRetry(
+        async () => {
+          calls++;
+          throw Object.assign(new Error("bad"), { code: 3 });
+        },
+        { delayMs: 0 },
+      ),
+      /bad/,
+    );
+    assert.equal(calls, 1);
+  });
+
+  it("classifies gRPC codes", () => {
+    assert.equal(isTransientGaError({ code: 14 }), true);
+    assert.equal(isTransientGaError({ code: 3 }), false);
+    assert.equal(isTransientGaError(null), false);
   });
 });

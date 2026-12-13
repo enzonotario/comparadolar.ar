@@ -104,9 +104,41 @@ export async function createAnalyticsClient(
   const { BetaAnalyticsDataClient } = await import("@google-analytics/data");
   const client = new BetaAnalyticsDataClient({ credentials });
   return {
-    runReport: (request) => client.runReport(request),
+    runReport: (request) =>
+      withTransientRetry(() =>
+        client.runReport(request, { timeout: GA_REQUEST_TIMEOUT_MS }),
+      ),
     legacyProperties,
   };
+}
+
+/** Full-history reports on the legacy property can exceed gRPC's default 60 s deadline. */
+export const GA_REQUEST_TIMEOUT_MS = 180_000;
+
+/** gRPC codes worth retrying: DEADLINE_EXCEEDED, RESOURCE_EXHAUSTED, UNAVAILABLE. */
+const TRANSIENT_GRPC_CODES = new Set([4, 8, 14]);
+
+export function isTransientGaError(error: unknown): boolean {
+  const code = (error as { code?: unknown } | null)?.code;
+  return typeof code === "number" && TRANSIENT_GRPC_CODES.has(code);
+}
+
+/** Runs `call`, retrying transient GA errors with a linear backoff. */
+export async function withTransientRetry<T>(
+  call: () => Promise<T>,
+  { attempts = 3, delayMs = 5_000 } = {},
+): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await call();
+    } catch (error) {
+      if (attempt >= attempts || !isTransientGaError(error)) throw error;
+      console.warn(
+        `GA request failed (${(error as Error).message}); retry ${attempt}/${attempts - 1}.`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, delayMs * attempt));
+    }
+  }
 }
 
 /**
