@@ -102,6 +102,8 @@ describe("provider resolution", () => {
       resolveShortLink("https://dub.link/l58DNjJ/"),
       "argentinadatos.com",
     );
+    assert.equal(resolveShortLink("https://dub.link/u4vEU9B"), "Plus");
+    assert.equal(resolveShortLink("https://dub.link/qJbyCVK"), "Plus");
     assert.equal(
       resolveShortLink("https://dub.link/zzz"),
       UNRESOLVED_SHORT_LINK_PROVIDER,
