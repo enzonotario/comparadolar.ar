@@ -1,0 +1,168 @@
+{
+  "start_date": "20261113",
+  "end_date": "20261212",
+  "push": {
+    "deliveries": 0,
+    "sent": null,
+    "by_outcome": null,
+    "by_currency": null,
+    "by_campaign": null,
+    "sessions": 0,
+    "users": 0,
+    "sessions_by_campaign": [],
+    "click_through_rate": null,
+    "click_through_basis": null
+  },
+  "api": {
+    "requests": 0,
+    "by_client": null,
+    "by_client_version": null,
+    "by_endpoint": null,
+    "by_status_class": null
+  },
+  "previous": {
+    "start_date": "20261014",
+    "end_date": "20261112",
+    "push_deliveries": 0,
+    "push_sent": null,
+    "push_sessions": 0,
+    "push_users": 0,
+    "click_through_rate": null,
+    "api_requests": 0
+  },
+  "windows": {
+    "7d": {
+      "key": "7d",
+      "label": "Últimos 7 días",
+      "start_date": "20261206",
+      "end_date": "20261212",
+      "push": {
+        "deliveries": 0,
+        "sent": null,
+        "by_outcome": null,
+        "by_currency": null,
+        "by_campaign": null,
+        "sessions": 0,
+        "users": 0,
+        "sessions_by_campaign": [],
+        "click_through_rate": null,
+        "click_through_basis": null
+      },
+      "api": {
+        "requests": 0,
+        "by_client": null,
+        "by_client_version": null,
+        "by_endpoint": null,
+        "by_status_class": null
+      },
+      "previous": {
+        "start_date": "20261129",
+        "end_date": "20261205",
+        "push_deliveries": 0,
+        "push_sent": null,
+        "push_sessions": 0,
+        "push_users": 0,
+        "click_through_rate": null,
+        "api_requests": 0
+      }
+    },
+    "30d": {
+      "key": "30d",
+      "label": "Últimos 30 días",
+      "start_date": "20261113",
+      "end_date": "20261212",
+      "push": {
+        "deliveries": 0,
+        "sent": null,
+        "by_outcome": null,
+        "by_currency": null,
+        "by_campaign": null,
+        "sessions": 0,
+        "users": 0,
+        "sessions_by_campaign": [],
+        "click_through_rate": null,
+        "click_through_basis": null
+      },
+      "api": {
+        "requests": 0,
+        "by_client": null,
+        "by_client_version": null,
+        "by_endpoint": null,
+        "by_status_class": null
+      },
+      "previous": {
+        "start_date": "20261014",
+        "end_date": "20261112",
+        "push_deliveries": 0,
+        "push_sent": null,
+        "push_sessions": 0,
+        "push_users": 0,
+        "click_through_rate": null,
+        "api_requests": 0
+      }
+    },
+    "90d": {
+      "key": "90d",
+      "label": "Últimos 90 días",
+      "start_date": "20260914",
+      "end_date": "20261212",
+      "push": {
+        "deliveries": 0,
+        "sent": null,
+        "by_outcome": null,
+        "by_currency": null,
+        "by_campaign": null,
+        "sessions": 0,
+        "users": 0,
+        "sessions_by_campaign": [],
+        "click_through_rate": null,
+        "click_through_basis": null
+      },
+      "api": {
+        "requests": 0,
+        "by_client": null,
+        "by_client_version": null,
+        "by_endpoint": null,
+        "by_status_class": null
+      },
+      "previous": null
+    },
+    "all": {
+      "key": "all",
+      "label": "Desde el inicio",
+      "start_date": "20260814",
+      "end_date": "20261212",
+      "push": {
+        "deliveries": 0,
+        "sent": null,
+        "by_outcome": null,
+        "by_currency": null,
+        "by_campaign": null,
+        "sessions": 0,
+        "users": 0,
+        "sessions_by_campaign": [],
+        "click_through_rate": null,
+        "click_through_basis": null
+      },
+      "api": {
+        "requests": 0,
+        "by_client": null,
+        "by_client_version": null,
+        "by_endpoint": null,
+        "by_status_class": null
+      },
+      "previous": null
+    }
+  },
+  "daily": [],
+  "dimensions": {
+    "outcome": false,
+    "currency": false,
+    "campaign": false,
+    "client": false,
+    "client_version": false,
+    "endpoint": false,
+    "status_class": false
+  },
+  "generated_at": "2026-12-13T13:47:14.499Z"
+}
