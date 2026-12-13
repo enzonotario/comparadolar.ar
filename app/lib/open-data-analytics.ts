@@ -310,6 +310,12 @@ export const OPEN_DATA_ENDPOINTS: readonly OpenDataEndpoint[] = [
     description:
       "Cantidad de eventos y usuarios por período de: instalación de la app (pwa_install), alertas del Top 3 (notification_subscribe, notification_unsubscribe, notification_test), cambios de sección (section_select) y de moneda (currency_select) y resultados elegidos en el buscador (search_select). Los desgloses por parámetro valen null hasta que el parámetro se registra en Google Analytics (ver dimensions).",
   },
+  {
+    file: "alerts-api.json",
+    title: "Alertas y API",
+    description:
+      "Por período: envíos de alertas push del Top 3 (push.deliveries, uno por destinatario y envío; no son personas), sesiones abiertas desde una notificación (utm_source=push) por campaña, tasa de clics (sesiones / envíos exitosos) y requests a la API desde la CLI y el MCP (api.requests; no son personas). Los desgloses por resultado, moneda, cliente, versión, endpoint y estado valen null hasta que el parámetro se registra en Google Analytics (ver dimensions). previous trae los totales del período anterior y daily la serie diaria. Se mide desde diciembre de 2026.",
+  },
 ];
 
 export function openDataEndpointPath(file: string): string {

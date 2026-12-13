@@ -17,6 +17,7 @@ import {
   type ProvidersFile,
 } from "~/lib/open-data-icons";
 import type { InteractionsFile } from "~/lib/open-data-interactions";
+import type { AlertsApiFile } from "~/lib/open-data-alerts";
 import type {
   TrafficBreakdown,
   TrafficDailyRow,
@@ -259,6 +260,19 @@ export function useOpenDataInteractions() {
   const { data, status } = useAsyncData(
     "open-data-interactions",
     () => fetchOptionalFile<InteractionsFile>("interactions.json", isObject),
+    { server: false, lazy: true },
+  );
+  const loading = computed(
+    () => status.value === "idle" || status.value === "pending",
+  );
+  return { data, loading };
+}
+
+/** Push alerts and CLI/MCP API usage (`alerts-api.json`); null before its first publication. */
+export function useOpenDataAlertsApi() {
+  const { data, status } = useAsyncData(
+    "open-data-alerts-api",
+    () => fetchOptionalFile<AlertsApiFile>("alerts-api.json", isObject),
     { server: false, lazy: true },
   );
   const loading = computed(

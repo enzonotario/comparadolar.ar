@@ -56,6 +56,7 @@ describe("endpoint catalog", () => {
       "traffic-hours.json",
       "traffic-os.json",
       "interactions.json",
+      "alerts-api.json",
     ]) {
       expect(catalog).toContain(file);
     }
