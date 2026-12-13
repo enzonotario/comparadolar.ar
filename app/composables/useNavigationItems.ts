@@ -1,7 +1,10 @@
+import { isValidCurrency } from "@/lib/currencies-config";
+
 export const useNavigationItems = () => {
   const { getCurrentSection, getFullRoute, getCurrentCurrency } =
     useNavigation();
   const { buildRouteWithState } = useTerminalState();
+  const route = useRoute();
 
   const items = [
     {
@@ -38,7 +41,15 @@ export const useNavigationItems = () => {
     return basePath;
   };
 
+  // `getCurrentSection` falls back to "compare" for any other page (MCP, Datos Abiertos…);
+  // the Comparar tab is only active on the home page and the currency pages.
+  const isComparePage = () => {
+    const first = route.path.split("/").filter(Boolean)[0];
+    return !first || first === "usd-ccl" || isValidCurrency(first);
+  };
+
   const isActive = (value: string) => {
+    if (value === "compare") return isComparePage();
     return getCurrentSection() === value;
   };
 
