@@ -202,7 +202,7 @@ const handleTestClick = async () => {
     v-model:open="open"
     title="App y alertas Top 3"
     description="Recibí avisos si cambia el ranking de compra o venta."
-    :ui="{ content: 'sm:max-w-md' }"
+    :ui="{ content: 'sm:max-w-xl' }"
   >
     <UButton
       class="h-7"
