@@ -1,4 +1,4 @@
-import type { CurrencyType } from "~/lib/types";
+import type { CurrencyType, UsdProviderType } from "~/lib/types";
 import { API_BASE_URL } from "~/lib/types";
 import { hasDifferentServerKey, urlBase64ToUint8Array } from "~/lib/web-push";
 
@@ -8,25 +8,54 @@ const LEGACY_LAST_TOP3_KEY = "comparadolar:last-top3";
 const SERVICE_WORKER_TIMEOUT_MS = 10_000;
 
 export type Top3NotificationMode = "buy" | "sell" | "both";
+export type Top3DeliveryMode = "combined" | "separate";
 
 /** Result of trying to turn alerts on. */
 export type Top3EnableResult = "enabled" | "denied" | "unavailable" | "error";
+
+export const PUSH_USD_TYPES: UsdProviderType[] = [
+  "Oficial",
+  "MEP",
+  "CCL",
+  "Cripto",
+];
+
+const DEFAULT_USD_TYPES: UsdProviderType[] = ["Oficial", "MEP"];
 
 interface Top3NotificationPreferences {
   enabled: boolean;
   currencies: CurrencyType[];
   notifyOn: Top3NotificationMode;
+  usdTypes: UsdProviderType[];
+  deliveryMode: Top3DeliveryMode;
 }
 
 const DEFAULT_PREFERENCES: Top3NotificationPreferences = {
   enabled: false,
   currencies: ["usd"],
   notifyOn: "both",
+  usdTypes: [...DEFAULT_USD_TYPES],
+  deliveryMode: "combined",
 };
 
 let vapidKeyPromise: Promise<string> | null = null;
 
 class PushUnavailableError extends Error {}
+
+function normalizeUsdTypes(value: unknown): UsdProviderType[] {
+  if (!Array.isArray(value)) return [...DEFAULT_USD_TYPES];
+  const unique = new Set<UsdProviderType>();
+  for (const item of value) {
+    if (typeof item === "string" && PUSH_USD_TYPES.includes(item as UsdProviderType)) {
+      unique.add(item as UsdProviderType);
+    }
+  }
+  return unique.size > 0 ? [...unique] : [...DEFAULT_USD_TYPES];
+}
+
+function normalizeDeliveryMode(value: unknown): Top3DeliveryMode {
+  return value === "separate" ? "separate" : "combined";
+}
 
 function loadPreferences(): Top3NotificationPreferences {
   if (!import.meta.client) return DEFAULT_PREFERENCES;
@@ -35,9 +64,15 @@ function loadPreferences(): Top3NotificationPreferences {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PREFERENCES;
 
+    const parsed = JSON.parse(raw) as Partial<Top3NotificationPreferences>;
     return {
       ...DEFAULT_PREFERENCES,
-      ...JSON.parse(raw),
+      ...parsed,
+      currencies: Array.isArray(parsed.currencies)
+        ? parsed.currencies
+        : DEFAULT_PREFERENCES.currencies,
+      usdTypes: normalizeUsdTypes(parsed.usdTypes),
+      deliveryMode: normalizeDeliveryMode(parsed.deliveryMode),
     };
   } catch {
     return DEFAULT_PREFERENCES;
@@ -52,6 +87,8 @@ function savePreferences(preferences: Top3NotificationPreferences) {
       enabled: Boolean(preferences.enabled),
       currencies: [...preferences.currencies],
       notifyOn: preferences.notifyOn,
+      usdTypes: [...preferences.usdTypes],
+      deliveryMode: preferences.deliveryMode,
     }),
   );
 }
@@ -114,6 +151,8 @@ export function useTop3Notifications() {
     () => new Set(preferences.value.currencies),
   );
 
+  const enabledUsdTypes = computed(() => new Set(preferences.value.usdTypes));
+
   const fetchVapidKey = () => {
     if (!vapidKeyPromise) {
       vapidKeyPromise = $fetch<{ publicKey?: string }>(
@@ -169,6 +208,8 @@ export function useTop3Notifications() {
         preferences: {
           currencies: [...preferences.value.currencies],
           notifyOn: preferences.value.notifyOn,
+          usdTypes: [...preferences.value.usdTypes],
+          deliveryMode: preferences.value.deliveryMode,
         },
       },
     });
@@ -273,14 +314,33 @@ export function useTop3Notifications() {
     return resyncIfEnabled();
   };
 
+  const toggleUsdType = async (usdType: UsdProviderType) => {
+    const selected = new Set(preferences.value.usdTypes);
+
+    if (selected.has(usdType)) {
+      if (selected.size <= 1) return true;
+      selected.delete(usdType);
+    } else {
+      selected.add(usdType);
+    }
+
+    updatePreferences({ usdTypes: Array.from(selected) as UsdProviderType[] });
+    return resyncIfEnabled();
+  };
+
   const setNotifyOn = async (notifyOn: Top3NotificationMode) => {
     updatePreferences({ notifyOn });
     return resyncIfEnabled();
   };
 
+  const setDeliveryMode = async (deliveryMode: Top3DeliveryMode) => {
+    updatePreferences({ deliveryMode });
+    return resyncIfEnabled();
+  };
+
   /**
-   * Asks the API for a real Top 3 push (latest ranking vs this subscription's
-   * baseline: arrows, %, buy/sell). Requires an active push subscription.
+   * Asks the API to replay the last real Top 3 alert(s) stored for this
+   * subscription. Requires an active push subscription and at least one prior send.
    */
   const sendTestNotification = async (): Promise<boolean> => {
     if (Notification.permission !== "granted") return false;
@@ -330,11 +390,14 @@ export function useTop3Notifications() {
     permission: readonly(permission),
     supportsNotifications,
     enabledCurrencies,
+    enabledUsdTypes,
     isSyncing: readonly(isSyncing),
     requestPermission,
     setEnabled,
     toggleCurrency,
+    toggleUsdType,
     setNotifyOn,
+    setDeliveryMode,
     sendTestNotification,
   };
 }

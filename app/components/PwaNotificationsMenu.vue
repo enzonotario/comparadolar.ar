@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { currencies } from "~/lib/currencies-config";
+import type { UsdProviderType } from "~/lib/types";
 import type {
+  Top3DeliveryMode,
   Top3EnableResult,
   Top3NotificationMode,
 } from "~/composables/useTop3Notifications";
+import { PUSH_USD_TYPES } from "~/composables/useTop3Notifications";
 
 const {
   canInstall,
@@ -19,11 +22,14 @@ const {
   permission,
   supportsNotifications,
   enabledCurrencies,
+  enabledUsdTypes,
   isSyncing,
   requestPermission,
   setEnabled,
   toggleCurrency,
+  toggleUsdType,
   setNotifyOn,
+  setDeliveryMode,
   sendTestNotification,
 } = useTop3Notifications();
 
@@ -34,6 +40,8 @@ const {
   trackNotificationTest,
 } = useAnalytics();
 
+const open = ref(false);
+
 const handleInstallClick = async () => {
   const outcome = await install();
   if (outcome) trackPwaInstall(outcome, "notifications-menu");
@@ -43,6 +51,11 @@ const notifyModes: Array<{ value: Top3NotificationMode; label: string }> = [
   { value: "both", label: "Compra y venta" },
   { value: "buy", label: "Solo compra" },
   { value: "sell", label: "Solo venta" },
+];
+
+const deliveryModes: Array<{ value: Top3DeliveryMode; label: string }> = [
+  { value: "combined", label: "Una sola (compra y venta juntas)" },
+  { value: "separate", label: "Separadas (una por lado)" },
 ];
 
 const statusLabel = computed(() => {
@@ -63,6 +76,8 @@ const statusColor = computed<"success" | "error" | "neutral">(() => {
 const iconName = computed(() =>
   preferences.value.enabled ? "i-lucide-bell-ring" : "i-lucide-bell",
 );
+
+const showUsdTypes = computed(() => enabledCurrencies.value.has("usd"));
 
 const notifyEnableResult = (result: Top3EnableResult) => {
   if (result === "unavailable") {
@@ -114,6 +129,11 @@ const handleModeChange = async (event: Event) => {
   notifySyncResult(await setNotifyOn(value));
 };
 
+const handleDeliveryModeChange = async (event: Event) => {
+  const value = (event.target as HTMLSelectElement).value as Top3DeliveryMode;
+  notifySyncResult(await setDeliveryMode(value));
+};
+
 const handleCurrencyChange = async (
   currency: (typeof currencies)[number]["value"],
 ) => {
@@ -126,6 +146,10 @@ const handleCurrencyChange = async (
     );
   }
   notifySyncResult(ok);
+};
+
+const handleUsdTypeChange = async (usdType: UsdProviderType) => {
+  notifySyncResult(await toggleUsdType(usdType));
 };
 
 const handleTestClick = async () => {
@@ -143,7 +167,7 @@ const handleTestClick = async () => {
   if (enabledCurrencies.value.size === 0) {
     toast.add({
       title: "Elegí al menos una moneda",
-      description: "La prueba usa el Top 3 de las monedas que seguís.",
+      description: "La prueba reenvía la última alerta de las monedas que seguís.",
       color: "warning",
       icon: "i-lucide-bell-off",
     });
@@ -156,7 +180,8 @@ const handleTestClick = async () => {
   if (!ok) {
     toast.add({
       title: "No se pudo enviar la prueba",
-      description: "Activá las alertas e intentá de nuevo en unos segundos.",
+      description:
+        "Activá las alertas y esperá al menos un cambio del Top 3 para poder reenviar la última.",
       color: "error",
       icon: "i-lucide-bell-off",
     });
@@ -165,8 +190,7 @@ const handleTestClick = async () => {
 
   toast.add({
     title: "Prueba enviada",
-    description:
-      "Es el Top 3 actual, con flechas y variación como una alerta real.",
+    description: "Es la última alerta real que te llegó, reenviada tal cual.",
     color: "success",
     icon: "i-lucide-check",
   });
@@ -174,7 +198,12 @@ const handleTestClick = async () => {
 </script>
 
 <template>
-  <UPopover :content="{ side: 'bottom', align: 'end' }">
+  <UModal
+    v-model:open="open"
+    title="App y alertas Top 3"
+    description="Recibí avisos si cambia el ranking de compra o venta."
+    :ui="{ content: 'sm:max-w-md' }"
+  >
     <UButton
       class="h-7"
       color="neutral"
@@ -182,23 +211,14 @@ const handleTestClick = async () => {
       square
       :icon="iconName"
       aria-label="Configurar PWA y notificaciones"
-      @click.stop
     />
 
-    <template #content>
-      <div
-        class="w-80 max-w-[calc(100vw-2rem)] space-y-4 p-4 text-sm text-zinc-700 dark:text-zinc-200"
-        @click.stop
-      >
+    <template #body>
+      <div class="space-y-4 text-sm text-zinc-700 dark:text-zinc-200">
         <div class="flex items-start justify-between gap-3">
-          <div>
-            <p class="font-semibold text-zinc-950 dark:text-white">
-              App y alertas Top 3
-            </p>
-            <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              Recibí avisos si cambia el ranking de compra o venta.
-            </p>
-          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Estado de las alertas push en este dispositivo.
+          </p>
           <UBadge :color="statusColor" variant="soft" size="xs">
             {{ statusLabel }}
           </UBadge>
@@ -220,7 +240,7 @@ const handleTestClick = async () => {
               color="primary"
               variant="soft"
               icon="i-lucide-refresh-cw"
-              @click.stop="applyUpdate"
+              @click="applyUpdate"
             >
               Actualizar
             </UButton>
@@ -229,7 +249,7 @@ const handleTestClick = async () => {
               size="xs"
               color="primary"
               variant="soft"
-              @click.stop="handleInstallClick"
+              @click="handleInstallClick"
             >
               Instalar
             </UButton>
@@ -273,7 +293,7 @@ const handleTestClick = async () => {
               variant="soft"
               :loading="isSyncing"
               :disabled="!supportsNotifications || permission === 'denied'"
-              @click.stop="handleEnableClick"
+              @click="handleEnableClick"
             >
               {{ preferences.enabled ? "Pausar" : "Activar" }}
             </UButton>
@@ -306,6 +326,28 @@ const handleTestClick = async () => {
             </select>
           </label>
 
+          <label
+            v-if="preferences.notifyOn === 'both'"
+            class="block space-y-1"
+          >
+            <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              Cómo enviar el Top 3
+            </span>
+            <select
+              class="w-full rounded-md border border-zinc-200 bg-white px-2 py-1.5 text-sm dark:border-zinc-800 dark:bg-zinc-950"
+              :value="preferences.deliveryMode"
+              @change="handleDeliveryModeChange"
+            >
+              <option
+                v-for="mode in deliveryModes"
+                :key="mode.value"
+                :value="mode.value"
+              >
+                {{ mode.label }}
+              </option>
+            </select>
+          </label>
+
           <div class="space-y-2">
             <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400">
               Monedas
@@ -328,6 +370,30 @@ const handleTestClick = async () => {
             </div>
           </div>
 
+          <div v-if="showUsdTypes" class="space-y-2">
+            <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              Tipos de USD
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <label
+                v-for="usdType in PUSH_USD_TYPES"
+                :key="usdType"
+                class="flex cursor-pointer items-center gap-2 rounded-md border border-zinc-200 px-2 py-1.5 dark:border-zinc-800"
+              >
+                <input
+                  type="checkbox"
+                  class="size-3.5 accent-teal-500"
+                  :checked="enabledUsdTypes.has(usdType)"
+                  @change="handleUsdTypeChange(usdType)"
+                />
+                <span>{{ usdType }}</span>
+              </label>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">
+              Por defecto solo Oficial y MEP.
+            </p>
+          </div>
+
           <div class="flex items-center justify-between gap-2 pt-1">
             <span class="text-xs text-zinc-500 dark:text-zinc-400">
               SW:
@@ -346,7 +412,7 @@ const handleTestClick = async () => {
               :disabled="
                 enabledCurrencies.size === 0 || permission === 'denied'
               "
-              @click.stop="handleTestClick"
+              @click="handleTestClick"
             >
               Probar ahora
             </UButton>
@@ -354,5 +420,5 @@ const handleTestClick = async () => {
         </div>
       </div>
     </template>
-  </UPopover>
+  </UModal>
 </template>
