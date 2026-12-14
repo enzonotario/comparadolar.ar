@@ -1,23 +1,23 @@
 {
-  "total_records": 18288,
-  "total_clicks": 74200,
-  "total_events": 90120,
+  "total_records": 18309,
+  "total_clicks": 74227,
+  "total_events": 90170,
   "unique_providers": 85,
-  "days_tracked": 608,
+  "days_tracked": 609,
   "first_date": "20250414",
-  "last_date": "20261212",
+  "last_date": "20261213",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 73195
+      "total_clicks": 73218
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 13566
+      "total_clicks": 13590
     },
     {
       "event_type": "sponsor_click",
-      "total_clicks": 3359
+      "total_clicks": 3362
     }
   ],
   "top_providers": [
@@ -38,8 +38,8 @@
     },
     {
       "provider": "ARQ",
-      "total_clicks": 3369,
-      "days_active": 280
+      "total_clicks": 3372,
+      "days_active": 281
     },
     {
       "provider": "Tienda Dólar",
@@ -47,5 +47,5 @@
       "days_active": 247
     }
   ],
-  "generated_at": "2026-12-13T18:35:55.035Z"
+  "generated_at": "2026-12-14T09:54:16.412Z"
 }
