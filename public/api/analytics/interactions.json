@@ -54,7 +54,12 @@
       "count": 33,
       "users": 16,
       "param": "section",
-      "breakdown": null
+      "breakdown": [
+        {
+          "value": "(not set)",
+          "count": 33
+        }
+      ]
     },
     {
       "event": "currency_select",
@@ -93,7 +98,13 @@
       "count": 19,
       "users": 9,
       "param": "result_id",
-      "breakdown": null
+      "breakdown": [
+        {
+          "value": "(not set)",
+          "type": "(not set)",
+          "count": 19
+        }
+      ]
     }
   ],
   "windows": {
@@ -155,7 +166,12 @@
           "count": 33,
           "users": 16,
           "param": "section",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 33
+            }
+          ]
         },
         {
           "event": "currency_select",
@@ -194,7 +210,13 @@
           "count": 19,
           "users": 9,
           "param": "result_id",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "type": "(not set)",
+              "count": 19
+            }
+          ]
         }
       ]
     },
@@ -256,7 +278,12 @@
           "count": 33,
           "users": 16,
           "param": "section",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 33
+            }
+          ]
         },
         {
           "event": "currency_select",
@@ -295,7 +322,13 @@
           "count": 19,
           "users": 9,
           "param": "result_id",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "type": "(not set)",
+              "count": 19
+            }
+          ]
         }
       ]
     },
@@ -357,7 +390,12 @@
           "count": 33,
           "users": 16,
           "param": "section",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 33
+            }
+          ]
         },
         {
           "event": "currency_select",
@@ -396,7 +434,13 @@
           "count": 19,
           "users": 9,
           "param": "result_id",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "type": "(not set)",
+              "count": 19
+            }
+          ]
         }
       ]
     },
@@ -458,7 +502,12 @@
           "count": 33,
           "users": 16,
           "param": "section",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "count": 33
+            }
+          ]
         },
         {
           "event": "currency_select",
@@ -497,7 +546,13 @@
           "count": 19,
           "users": 9,
           "param": "result_id",
-          "breakdown": null
+          "breakdown": [
+            {
+              "value": "(not set)",
+              "type": "(not set)",
+              "count": 19
+            }
+          ]
         }
       ]
     }
@@ -505,9 +560,9 @@
   "dimensions": {
     "outcome": true,
     "quote_currency": true,
-    "section": false,
-    "result_id": false,
-    "result_type": false
+    "section": true,
+    "result_id": true,
+    "result_type": true
   },
-  "generated_at": "2026-12-15T13:17:45.437Z"
+  "generated_at": "2026-12-15T13:49:56.264Z"
 }
