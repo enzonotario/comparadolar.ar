@@ -1,5 +1,16 @@
 [
   {
+    "date": "20261214",
+    "sections": {
+      "cripto": 3,
+      "dolar": 79,
+      "paginas-amigas": 7,
+      "sponsors": 6,
+      "remesas": 1
+    },
+    "total": 96
+  },
+  {
     "date": "20261213",
     "sections": {
       "paginas-amigas": 2,
@@ -298,16 +309,5 @@
       "cripto": 1
     },
     "total": 13
-  },
-  {
-    "date": "20261114",
-    "sections": {
-      "remesas": 1,
-      "sponsors": 2,
-      "dolar": 12,
-      "paginas-amigas": 1,
-      "cripto": 2
-    },
-    "total": 18
   }
 ]

@@ -2,12 +2,12 @@
   {
     "section": "dolar",
     "label": "Dólar",
-    "total_clicks": 47645,
+    "total_clicks": 47724,
     "provider_count": 63,
     "categories": [
       {
         "category": "Dólar",
-        "total_clicks": 47500
+        "total_clicks": 47579
       },
       {
         "category": "Dólar CCL",
@@ -17,11 +17,11 @@
     "top_providers": [
       {
         "provider": "Plus",
-        "clicks": 10199
+        "clicks": 10202
       },
       {
         "provider": "Cocos",
-        "clicks": 4846
+        "clicks": 4847
       },
       {
         "provider": "Plus Inversiones",
@@ -29,7 +29,7 @@
       },
       {
         "provider": "Tienda Dólar",
-        "clicks": 3030
+        "clicks": 3040
       },
       {
         "provider": "Wallbit",
@@ -40,18 +40,18 @@
   {
     "section": "paginas-amigas",
     "label": "Páginas amigas",
-    "total_clicks": 17820,
+    "total_clicks": 17827,
     "provider_count": 10,
     "categories": [
       {
         "category": "Página Amiga",
-        "total_clicks": 17820
+        "total_clicks": 17827
       }
     ],
     "top_providers": [
       {
         "provider": "comparatasas.ar",
-        "clicks": 6539
+        "clicks": 6544
       },
       {
         "provider": "dolarito.ar",
@@ -59,7 +59,7 @@
       },
       {
         "provider": "dolarya.info",
-        "clicks": 1958
+        "clicks": 1959
       },
       {
         "provider": "comparapix.ar",
@@ -74,18 +74,18 @@
   {
     "section": "sponsors",
     "label": "Sponsors y recursos externos",
-    "total_clicks": 5463,
+    "total_clicks": 5469,
     "provider_count": 6,
     "categories": [
       {
         "category": "Sponsors y recursos externos",
-        "total_clicks": 5463
+        "total_clicks": 5469
       }
     ],
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 3153
+        "clicks": 3158
       },
       {
         "provider": "Cafecito",
@@ -93,7 +93,7 @@
       },
       {
         "provider": "X (Twitter)",
-        "clicks": 793
+        "clicks": 794
       },
       {
         "provider": "DolarApp",
@@ -108,16 +108,16 @@
   {
     "section": "cripto",
     "label": "Cripto y stablecoins",
-    "total_clicks": 3220,
+    "total_clicks": 3223,
     "provider_count": 28,
     "categories": [
       {
         "category": "USDT",
-        "total_clicks": 1548
+        "total_clicks": 1550
       },
       {
         "category": "USDC",
-        "total_clicks": 1393
+        "total_clicks": 1394
       },
       {
         "category": "Bitcoin",
@@ -138,12 +138,12 @@
         "clicks": 459
       },
       {
-        "provider": "DolarApp",
-        "clicks": 309
+        "provider": "Satoshi Tango",
+        "clicks": 310
       },
       {
-        "provider": "Satoshi Tango",
-        "clicks": 308
+        "provider": "DolarApp",
+        "clicks": 309
       },
       {
         "provider": "Binance",
@@ -154,12 +154,12 @@
   {
     "section": "remesas",
     "label": "Remesas",
-    "total_clicks": 70,
+    "total_clicks": 71,
     "provider_count": 10,
     "categories": [
       {
         "category": "Remesas",
-        "total_clicks": 70
+        "total_clicks": 71
       }
     ],
     "top_providers": [
@@ -181,7 +181,7 @@
       },
       {
         "provider": "Wallbit",
-        "clicks": 5
+        "clicks": 6
       }
     ]
   },

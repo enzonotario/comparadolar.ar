@@ -1,6 +1,6 @@
 {
-  "start_date": "20261114",
-  "end_date": "20261213",
+  "start_date": "20261115",
+  "end_date": "20261214",
   "events": [
     {
       "event": "pwa_install",
@@ -35,63 +35,63 @@
     },
     {
       "event": "notification_test",
-      "count": 3,
+      "count": 9,
       "users": 2,
       "param": "outcome",
       "breakdown": [
         {
-          "value": "(not set)",
-          "count": 2
+          "value": "sent",
+          "count": 7
         },
         {
-          "value": "sent",
-          "count": 1
+          "value": "(not set)",
+          "count": 2
         }
       ]
     },
     {
       "event": "section_select",
-      "count": 11,
-      "users": 5,
+      "count": 33,
+      "users": 16,
       "param": "section",
       "breakdown": null
     },
     {
       "event": "currency_select",
-      "count": 450,
-      "users": 139,
+      "count": 1791,
+      "users": 375,
       "param": "quote_currency",
       "breakdown": [
         {
-          "value": "(not set)",
-          "count": 144
-        },
-        {
           "value": "usdt",
-          "count": 125
+          "count": 580
         },
         {
           "value": "usdc",
-          "count": 73
+          "count": 467
         },
         {
           "value": "usd",
-          "count": 71
+          "count": 463
+        },
+        {
+          "value": "(not set)",
+          "count": 148
         },
         {
           "value": "btc",
-          "count": 19
+          "count": 74
         },
         {
           "value": "eth",
-          "count": 18
+          "count": 59
         }
       ]
     },
     {
       "event": "search_select",
-      "count": 10,
-      "users": 4,
+      "count": 19,
+      "users": 9,
       "param": "result_id",
       "breakdown": null
     }
@@ -100,8 +100,8 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261207",
-      "end_date": "20261213",
+      "start_date": "20261208",
+      "end_date": "20261214",
       "events": [
         {
           "event": "pwa_install",
@@ -136,63 +136,63 @@
         },
         {
           "event": "notification_test",
-          "count": 3,
+          "count": 9,
           "users": 2,
           "param": "outcome",
           "breakdown": [
             {
-              "value": "(not set)",
-              "count": 2
+              "value": "sent",
+              "count": 7
             },
             {
-              "value": "sent",
-              "count": 1
+              "value": "(not set)",
+              "count": 2
             }
           ]
         },
         {
           "event": "section_select",
-          "count": 11,
-          "users": 5,
+          "count": 33,
+          "users": 16,
           "param": "section",
           "breakdown": null
         },
         {
           "event": "currency_select",
-          "count": 450,
-          "users": 139,
+          "count": 1791,
+          "users": 375,
           "param": "quote_currency",
           "breakdown": [
             {
-              "value": "(not set)",
-              "count": 144
-            },
-            {
               "value": "usdt",
-              "count": 125
+              "count": 580
             },
             {
               "value": "usdc",
-              "count": 73
+              "count": 467
             },
             {
               "value": "usd",
-              "count": 71
+              "count": 463
+            },
+            {
+              "value": "(not set)",
+              "count": 148
             },
             {
               "value": "btc",
-              "count": 19
+              "count": 74
             },
             {
               "value": "eth",
-              "count": 18
+              "count": 59
             }
           ]
         },
         {
           "event": "search_select",
-          "count": 10,
-          "users": 4,
+          "count": 19,
+          "users": 9,
           "param": "result_id",
           "breakdown": null
         }
@@ -201,8 +201,8 @@
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261114",
-      "end_date": "20261213",
+      "start_date": "20261115",
+      "end_date": "20261214",
       "events": [
         {
           "event": "pwa_install",
@@ -237,63 +237,63 @@
         },
         {
           "event": "notification_test",
-          "count": 3,
+          "count": 9,
           "users": 2,
           "param": "outcome",
           "breakdown": [
             {
-              "value": "(not set)",
-              "count": 2
+              "value": "sent",
+              "count": 7
             },
             {
-              "value": "sent",
-              "count": 1
+              "value": "(not set)",
+              "count": 2
             }
           ]
         },
         {
           "event": "section_select",
-          "count": 11,
-          "users": 5,
+          "count": 33,
+          "users": 16,
           "param": "section",
           "breakdown": null
         },
         {
           "event": "currency_select",
-          "count": 450,
-          "users": 139,
+          "count": 1791,
+          "users": 375,
           "param": "quote_currency",
           "breakdown": [
             {
-              "value": "(not set)",
-              "count": 144
-            },
-            {
               "value": "usdt",
-              "count": 125
+              "count": 580
             },
             {
               "value": "usdc",
-              "count": 73
+              "count": 467
             },
             {
               "value": "usd",
-              "count": 71
+              "count": 463
+            },
+            {
+              "value": "(not set)",
+              "count": 148
             },
             {
               "value": "btc",
-              "count": 19
+              "count": 74
             },
             {
               "value": "eth",
-              "count": 18
+              "count": 59
             }
           ]
         },
         {
           "event": "search_select",
-          "count": 10,
-          "users": 4,
+          "count": 19,
+          "users": 9,
           "param": "result_id",
           "breakdown": null
         }
@@ -302,8 +302,8 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260915",
-      "end_date": "20261213",
+      "start_date": "20260916",
+      "end_date": "20261214",
       "events": [
         {
           "event": "pwa_install",
@@ -338,63 +338,63 @@
         },
         {
           "event": "notification_test",
-          "count": 3,
+          "count": 9,
           "users": 2,
           "param": "outcome",
           "breakdown": [
             {
-              "value": "(not set)",
-              "count": 2
+              "value": "sent",
+              "count": 7
             },
             {
-              "value": "sent",
-              "count": 1
+              "value": "(not set)",
+              "count": 2
             }
           ]
         },
         {
           "event": "section_select",
-          "count": 11,
-          "users": 5,
+          "count": 33,
+          "users": 16,
           "param": "section",
           "breakdown": null
         },
         {
           "event": "currency_select",
-          "count": 450,
-          "users": 139,
+          "count": 1791,
+          "users": 375,
           "param": "quote_currency",
           "breakdown": [
             {
-              "value": "(not set)",
-              "count": 144
-            },
-            {
               "value": "usdt",
-              "count": 125
+              "count": 580
             },
             {
               "value": "usdc",
-              "count": 73
+              "count": 467
             },
             {
               "value": "usd",
-              "count": 71
+              "count": 463
+            },
+            {
+              "value": "(not set)",
+              "count": 148
             },
             {
               "value": "btc",
-              "count": 19
+              "count": 74
             },
             {
               "value": "eth",
-              "count": 18
+              "count": 59
             }
           ]
         },
         {
           "event": "search_select",
-          "count": 10,
-          "users": 4,
+          "count": 19,
+          "users": 9,
           "param": "result_id",
           "breakdown": null
         }
@@ -404,7 +404,7 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261213",
+      "end_date": "20261214",
       "events": [
         {
           "event": "pwa_install",
@@ -439,63 +439,63 @@
         },
         {
           "event": "notification_test",
-          "count": 3,
+          "count": 9,
           "users": 2,
           "param": "outcome",
           "breakdown": [
             {
-              "value": "(not set)",
-              "count": 2
+              "value": "sent",
+              "count": 7
             },
             {
-              "value": "sent",
-              "count": 1
+              "value": "(not set)",
+              "count": 2
             }
           ]
         },
         {
           "event": "section_select",
-          "count": 11,
-          "users": 5,
+          "count": 33,
+          "users": 16,
           "param": "section",
           "breakdown": null
         },
         {
           "event": "currency_select",
-          "count": 450,
-          "users": 139,
+          "count": 1791,
+          "users": 375,
           "param": "quote_currency",
           "breakdown": [
             {
-              "value": "(not set)",
-              "count": 144
-            },
-            {
               "value": "usdt",
-              "count": 125
+              "count": 580
             },
             {
               "value": "usdc",
-              "count": 73
+              "count": 467
             },
             {
               "value": "usd",
-              "count": 71
+              "count": 463
+            },
+            {
+              "value": "(not set)",
+              "count": 148
             },
             {
               "value": "btc",
-              "count": 19
+              "count": 74
             },
             {
               "value": "eth",
-              "count": 18
+              "count": 59
             }
           ]
         },
         {
           "event": "search_select",
-          "count": 10,
-          "users": 4,
+          "count": 19,
+          "users": 9,
           "param": "result_id",
           "breakdown": null
         }
@@ -509,5 +509,5 @@
     "result_id": false,
     "result_type": false
   },
-  "generated_at": "2026-12-14T09:55:26.959Z"
+  "generated_at": "2026-12-15T13:17:45.437Z"
 }
