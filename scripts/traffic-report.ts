@@ -389,6 +389,30 @@ function breakdownMetrics(row: ReportRow) {
 }
 
 /** Users, sessions and views per value of one dimension, top `limit` by sessions. */
+/**
+ * Rows with the same key summed, top by sessions. GA reports an unset dimension as `''` on
+ * fresh days and `(not set)` on processed ones; both map to `(not set)` and must be one row.
+ * Users are summed as an approximation (a user may appear in both raw rows).
+ */
+export function mergeBreakdownRows<T extends BreakdownRow>(
+  rows: readonly T[],
+  identity: (row: T) => string = (row) => row.key,
+): T[] {
+  const merged = new Map<string, T>();
+  for (const row of rows) {
+    const id = identity(row);
+    const current = merged.get(id);
+    if (!current) {
+      merged.set(id, { ...row });
+      continue;
+    }
+    current.active_users += row.active_users;
+    current.sessions += row.sessions;
+    current.page_views += row.page_views;
+  }
+  return [...merged.values()].sort((a, b) => b.sessions - a.sessions);
+}
+
 export async function fetchBreakdown(
   client: ReportClient,
   property: string,
@@ -404,10 +428,12 @@ export async function fetchBreakdown(
     orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
     limit,
   });
-  return rows.map((row) => ({
-    key: row.dimensionValues?.[0]?.value || "(not set)",
-    ...breakdownMetrics(row),
-  }));
+  return mergeBreakdownRows(
+    rows.map((row) => ({
+      key: row.dimensionValues?.[0]?.value || "(not set)",
+      ...breakdownMetrics(row),
+    })),
+  );
 }
 
 export interface RegionRow extends BreakdownRow {
@@ -430,11 +456,14 @@ export async function fetchRegions(
     orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
     limit,
   });
-  return rows.map((row) => ({
-    key: row.dimensionValues?.[0]?.value || "(not set)",
-    country: row.dimensionValues?.[1]?.value || "(not set)",
-    ...breakdownMetrics(row),
-  }));
+  return mergeBreakdownRows(
+    rows.map((row) => ({
+      key: row.dimensionValues?.[0]?.value || "(not set)",
+      country: row.dimensionValues?.[1]?.value || "(not set)",
+      ...breakdownMetrics(row),
+    })),
+    (row) => `${row.country}\u0000${row.key}`,
+  );
 }
 
 /**

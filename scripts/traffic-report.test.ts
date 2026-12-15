@@ -9,6 +9,7 @@ import {
   previousTrafficWindows,
   trafficWindows,
   windowedPayload,
+  mergeBreakdownRows,
 } from "./traffic-report";
 
 describe("traffic windows", () => {
@@ -147,6 +148,25 @@ describe("traffic breakdowns", () => {
       [
         ["/", "usd", 10],
         ["/remesas", "remesas", 7],
+      ],
+    );
+  });
+});
+
+describe("mergeBreakdownRows", () => {
+  it("sums duplicate keys and keeps the order by sessions", () => {
+    const rows = mergeBreakdownRows([
+      { key: "returning", active_users: 10, sessions: 100, page_views: 200 },
+      { key: "(not set)", active_users: 0, sessions: 25, page_views: 23 },
+      { key: "new", active_users: 18, sessions: 18, page_views: 41 },
+      { key: "(not set)", active_users: 0, sessions: 8, page_views: 7 },
+    ]);
+    assert.deepEqual(
+      rows.map((row) => [row.key, row.sessions, row.page_views]),
+      [
+        ["returning", 100, 200],
+        ["(not set)", 33, 30],
+        ["new", 18, 41],
       ],
     );
   });
