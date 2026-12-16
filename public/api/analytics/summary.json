@@ -1,51 +1,51 @@
 {
-  "total_records": 18364,
-  "total_clicks": 74323,
-  "total_events": 90354,
+  "total_records": 18489,
+  "total_clicks": 74505,
+  "total_events": 90704,
   "unique_providers": 85,
-  "days_tracked": 610,
+  "days_tracked": 611,
   "first_date": "20250414",
-  "last_date": "20261214",
+  "last_date": "20261215",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 73309
+      "total_clicks": 73478
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 13678
+      "total_clicks": 13852
     },
     {
       "event_type": "sponsor_click",
-      "total_clicks": 3367
+      "total_clicks": 3374
     }
   ],
   "top_providers": [
     {
       "provider": "Plus",
-      "total_clicks": 10207,
-      "days_active": 489
+      "total_clicks": 10213,
+      "days_active": 490
     },
     {
       "provider": "Cocos",
-      "total_clicks": 5032,
-      "days_active": 421
+      "total_clicks": 5033,
+      "days_active": 422
     },
     {
       "provider": "Plus Inversiones",
-      "total_clicks": 3579,
-      "days_active": 177
+      "total_clicks": 3580,
+      "days_active": 178
     },
     {
       "provider": "ARQ",
-      "total_clicks": 3377,
-      "days_active": 282
+      "total_clicks": 3384,
+      "days_active": 283
     },
     {
       "provider": "Tienda Dólar",
-      "total_clicks": 3040,
-      "days_active": 248
+      "total_clicks": 3044,
+      "days_active": 249
     }
   ],
-  "generated_at": "2026-12-15T15:57:21.688Z"
+  "generated_at": "2026-12-16T09:44:04.188Z"
 }

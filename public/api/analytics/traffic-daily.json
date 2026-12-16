@@ -6091,12 +6091,22 @@
   },
   {
     "date": "20261214",
-    "active_users": 2269,
+    "active_users": 2266,
     "new_users": 632,
-    "sessions": 6303,
+    "sessions": 6289,
     "page_views": 12562,
-    "engaged_sessions": 2787,
-    "avg_session_duration": 273.3,
-    "engagement_rate": 0.442
+    "engaged_sessions": 2947,
+    "avg_session_duration": 354.6,
+    "engagement_rate": 0.469
+  },
+  {
+    "date": "20261215",
+    "active_users": 2347,
+    "new_users": 696,
+    "sessions": 6673,
+    "page_views": 13497,
+    "engaged_sessions": 2798,
+    "avg_session_duration": 253.8,
+    "engagement_rate": 0.419
   }
 ]
