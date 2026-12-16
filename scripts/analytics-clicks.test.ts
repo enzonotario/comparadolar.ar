@@ -251,6 +251,30 @@ describe("sponsor clicks count as provider clicks", () => {
   });
 });
 
+describe("sponsor banner of a known provider", () => {
+  it("counts the click in the provider's category, not the page's", () => {
+    const lookup: ProviderLookup = {
+      resolve: () => "Cocos",
+      categoriesOf: () => ["Dólar"],
+    };
+    const clicks = dedupeOutboundClicks(
+      [
+        row({
+          eventName: "sponsor_click",
+          providerUrl: "https://cocos.capital/",
+          pagePath: "/btc",
+          clicks: 4,
+        }),
+      ],
+      lookup,
+    );
+    assert.deepEqual(
+      clicks.map((c) => [c.provider, c.category, c.source, c.clicks]),
+      [["Cocos", "Dólar", "provider_click", 4]],
+    );
+  });
+});
+
 describe("overall provider rankings", () => {
   const lookup: ProviderLookup = {
     resolve: (url) => new URL(url).hostname.replace(/^www\./, ""),

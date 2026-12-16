@@ -18,7 +18,7 @@
  * they came from (see `scripts/analytics-categories.ts`).
  *
  * A sponsor is a provider too: every output reports `sponsor_click` as `provider_click`
- * (`reportedEventName`). The banner clicks keep their Sponsors category.
+ * (`reportedEventName`) and takes the provider's own category (`resolveCategory`).
  */
 import {
   ANALYTICS_CATEGORY,

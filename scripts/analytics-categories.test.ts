@@ -16,15 +16,46 @@ describe("categoryForPage", () => {
 });
 
 describe("resolveCategory", () => {
-  it("classifies sponsors, friendly pages and resources first", () => {
+  it("gives sponsor_click the provider's own category, without page inference", () => {
+    assert.equal(
+      resolveCategory({
+        eventName: "sponsor_click",
+        providerName: "Cocos",
+        pagePath: "/btc",
+        providerCategories: ["Sponsors y recursos externos", "Dólar", "USDC"],
+      }),
+      "Dólar",
+    );
     assert.equal(
       resolveCategory({
         eventName: "sponsor_click",
         providerName: "ARQ",
+        url: "https://www.arqfinance.com/referrals/arr",
         pagePath: "/",
+        providerCategories: ["Remesas"],
+      }),
+      "Remesas",
+    );
+    assert.equal(
+      resolveCategory({
+        eventName: "sponsor_click",
+        providerName: "Desconocido",
+        pagePath: "/usd",
+        providerCategories: [],
       }),
       "Sponsors y recursos externos",
     );
+    assert.equal(
+      resolveCategory({
+        eventName: "sponsor_click",
+        providerName: "dolarya.info",
+        pagePath: "/usd",
+      }),
+      "Página Amiga",
+    );
+  });
+
+  it("classifies friendly pages and resources first", () => {
     assert.equal(
       resolveCategory({
         eventName: "click",

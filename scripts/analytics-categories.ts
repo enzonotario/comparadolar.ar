@@ -3,8 +3,9 @@
  * (`scripts/generate-analytics-api.ts`), resolved at generation time from what GA4 reports.
  *
  * Sources, in order:
- * 1. `sponsor_click` → sponsors.
- * 2. Non-provider destinations (friendly pages, GitHub, Cafecito…) → their own bucket.
+ * 1. Non-provider destinations (friendly pages, GitHub, Cafecito…) → their own bucket.
+ * 2. `sponsor_click` (counted as a provider click): the provider's own category from the
+ *    catalogs, without page inference (the banner is site-wide); sponsors when unknown.
  * 3. `provider_click` `content_type` when it is a canonical category (sent since c34759c) or
  *    the `remesas` section.
  * 4. The page where the click happened (`pagePath`): `/remesas`, or the currency of `/`,
@@ -79,11 +80,19 @@ export function categoryForPage(pagePath: string): string | undefined {
   return analyticsCategoryForCurrency(currencyForPath(pagePath));
 }
 
-export function resolveCategory(row: CategoryInput): string {
-  if (row.eventName === "sponsor_click") return CATEGORY.sponsors;
+/** First product category of the catalogs that list the provider. */
+function listedCategory(row: CategoryInput): string | undefined {
+  return row.providerCategories?.find((category) =>
+    PRODUCT_CATEGORIES.has(category),
+  );
+}
 
+export function resolveCategory(row: CategoryInput): string {
   const byProvider = PROVIDER_CATEGORY.get(nameKey(row.providerName));
   if (byProvider) return byProvider;
+
+  if (row.eventName === "sponsor_click")
+    return listedCategory(row) ?? CATEGORY.sponsors;
   if (row.url && isSponsorUrl(row.url)) return CATEGORY.sponsors;
 
   if (row.eventName === "provider_click") {
@@ -97,8 +106,5 @@ export function resolveCategory(row: CategoryInput): string {
     return categoryForPage(pagePath) ?? CATEGORY.otrosEnlaces;
   }
 
-  const listed = row.providerCategories?.find((category) =>
-    PRODUCT_CATEGORIES.has(category),
-  );
-  return listed ?? CATEGORY.sinClasificar;
+  return listedCategory(row) ?? CATEGORY.sinClasificar;
 }
