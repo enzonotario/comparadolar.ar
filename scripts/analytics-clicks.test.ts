@@ -8,6 +8,7 @@ import {
   buildTopProviders,
   buildClickWindows,
   buildEventTypeStats,
+  buildEventTypeTotals,
   clickWindowRanges,
   dedupeOutboundClicks,
   totalClicks,
@@ -205,6 +206,51 @@ describe("windows", () => {
   });
 });
 
+describe("sponsor clicks count as provider clicks", () => {
+  const rows = [
+    row({ clicks: 10 }),
+    row({ eventName: "provider_click", clicks: 4, contentType: "USDC" }),
+    row({ eventName: "sponsor_click", clicks: 3 }),
+  ];
+  const clicks = dedupeOutboundClicks(rows, providers);
+
+  it("reports sponsor_click as provider_click in every output", () => {
+    assert.deepEqual([...new Set(clicks.map((c) => c.source))].sort(), [
+      "click",
+      "provider_click",
+    ]);
+    assert.equal(totalClicks(clicks), 10);
+    assert.deepEqual(
+      buildProviderComparison(clicks).map((r) => [
+        r.event_type,
+        r.total_clicks,
+      ]),
+      [
+        ["provider_click", 7],
+        ["click", 3],
+      ],
+    );
+    assert.deepEqual(buildEventTypeTotals(rows), [
+      { event_type: "click", total_clicks: 10 },
+      { event_type: "provider_click", total_clicks: 7 },
+    ]);
+    const stats = buildEventTypeStats(rows, clicks, providers);
+    assert.deepEqual(
+      stats.new_events.map((r) => [r.event_name, r.total_clicks]).sort(),
+      [
+        ["provider_click", 3],
+        ["provider_click", 4],
+      ],
+    );
+    assert.equal(
+      [...stats.legacy, ...stats.new_events].some(
+        (r) => r.event_name === "sponsor_click",
+      ),
+      false,
+    );
+  });
+});
+
 describe("overall provider rankings", () => {
   const lookup: ProviderLookup = {
     resolve: (url) => new URL(url).hostname.replace(/^www\./, ""),
@@ -219,8 +265,7 @@ describe("overall provider rankings", () => {
   );
 
   it("leaves friendly pages out of the top, trend and comparison", () => {
-    const names = (rows: { provider: string }[]) =>
-      rows.map((r) => r.provider);
+    const names = (rows: { provider: string }[]) => rows.map((r) => r.provider);
     assert.deepEqual(names(buildTopProviders(clicks)), ["belo.app"]);
     assert.deepEqual(names(buildProviderTrend(clicks)), ["belo.app"]);
     assert.deepEqual(names(buildProviderComparison(clicks)), ["belo.app"]);

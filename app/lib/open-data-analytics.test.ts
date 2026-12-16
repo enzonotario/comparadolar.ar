@@ -13,6 +13,8 @@ import {
   mergeSectionProviders,
   toDailySectionRows,
   eventTypeLabel,
+  EVENT_TYPE_ORDER,
+  mergeEventTypeTotals,
   formatIsoDayMonth,
   formatYmd,
   OPEN_DATA_DAILY_ENDPOINTS,
@@ -83,15 +85,25 @@ describe("buildDailyEventSeries", () => {
       { date: "20261211", event_type: "click", clicks: 5 },
       { date: "20261210", event_type: "provider_click", clicks: 3 },
     ]);
-    expect(series).toEqual([
-      "Solo automático de GA",
-      "Clic a proveedor",
-      "Clic a sponsor",
-    ]);
+    expect(series).toEqual(["Solo automático de GA", "Clic a proveedor"]);
     expect(points.map((p) => [p.date, p.series, p.value])).toEqual([
       ["2026-12-10", "Clic a proveedor", 3],
       ["2026-12-11", "Solo automático de GA", 5],
-      ["2026-12-11", "Clic a sponsor", 2],
+      ["2026-12-11", "Clic a proveedor", 2],
+    ]);
+  });
+
+  it("has no separate sponsor event type", () => {
+    expect([...EVENT_TYPE_ORDER]).toEqual(["click", "provider_click"]);
+    expect(
+      mergeEventTypeTotals([
+        { event_type: "click", total_clicks: 10 },
+        { event_type: "provider_click", total_clicks: 4 },
+        { event_type: "sponsor_click", total_clicks: 3 },
+      ]),
+    ).toEqual([
+      { event_type: "click", total_clicks: 10 },
+      { event_type: "provider_click", total_clicks: 7 },
     ]);
   });
 

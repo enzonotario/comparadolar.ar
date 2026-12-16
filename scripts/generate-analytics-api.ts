@@ -214,7 +214,7 @@ function generateSummary(rows: EventRow[], clicks: OutboundClick[]) {
     total_records: rows.length,
     // Outbound clicks deduplicated per day and provider (see scripts/analytics-clicks.ts).
     total_clicks: totalClicks(clicks),
-    // Raw sum of all events; `click` overlaps provider_click / sponsor_click.
+    // Raw sum of all events; `click` overlaps provider_click (sponsor clicks included).
     total_events: byEventType.reduce((sum, row) => sum + row.total_clicks, 0),
     unique_providers: new Set(
       clicks.map((click) => click.provider).filter(Boolean),
