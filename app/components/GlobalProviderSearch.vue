@@ -35,6 +35,7 @@ const PROVIDER_SEARCH_ALIASES: Record<string, string> = {
   lbfinanzas: "LB Finanzas Letsbit",
   "banco-columbia": "Columbia",
   "banco-santa-cruz": "BSC Santa Cruz",
+  vitawallet: "Vita",
 };
 
 /** Páginas estáticas del sitio (mapa del sitio / navegación adicional). */
