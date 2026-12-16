@@ -96,6 +96,26 @@ export function nameKey(name: string): string {
     .replace(/[^a-z0-9]/g, "");
 }
 
+/**
+ * Former or alternate names → current provider name, matched by `nameKey` (any casing or
+ * punctuation). ARQ was called DolarApp (stored rows and the `SRvfGi9` short link say
+ * `DolarApp`) and its domain is `arqfinance.com`.
+ */
+const PROVIDER_NAME_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  ARQ: ["DolarApp", "DolarApi", "Arqfinance"],
+};
+
+const ALIAS_BY_KEY = new Map<string, string>(
+  Object.entries(PROVIDER_NAME_ALIASES).flatMap(([name, aliases]) =>
+    aliases.map((alias) => [nameKey(alias), name] as const),
+  ),
+);
+
+/** Current name of a provider (`DolarApp` → `ARQ`); other names are returned unchanged. */
+export function canonicalProviderName(name: string): string {
+  return ALIAS_BY_KEY.get(nameKey(name)) ?? name;
+}
+
 function parseUrl(url: string): URL | null {
   try {
     return new URL(url.trim());
@@ -172,7 +192,8 @@ export function createProviderDirectory(
 ): ProviderDirectory {
   // Display name per key: first seen wins (catalog order = priority).
   const displayByKey = new Map<string, string>();
-  const canonical = (name: string) => {
+  const canonical = (raw: string) => {
+    const name = canonicalProviderName(raw);
     const key = nameKey(name);
     if (!key) return name;
     const known = displayByKey.get(key);

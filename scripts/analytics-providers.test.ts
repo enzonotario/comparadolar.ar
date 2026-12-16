@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  canonicalProviderName,
   catalogEntriesFromApi,
   catalogEntriesFromPublished,
   createProviderDirectory,
@@ -109,6 +110,29 @@ describe("provider resolution", () => {
       UNRESOLVED_SHORT_LINK_PROVIDER,
     );
     assert.equal(resolveShortLink("https://belo.app"), null);
+  });
+
+  it("unifies ARQ's former names (DolarApp, DolarApi, Arqfinance) into ARQ", () => {
+    for (const name of [
+      "DolarApp",
+      "dolarapp",
+      "DolarApi",
+      "DOLARAPI",
+      "Arqfinance",
+    ])
+      assert.equal(canonicalProviderName(name), "ARQ");
+    assert.equal(canonicalProviderName("Belo"), "Belo");
+    assert.equal(directory.resolve("https://dub.link/SRvfGi9"), "ARQ");
+    assert.equal(
+      directory.resolve("https://www.dolarapp.com/es-AR?x=1"),
+      "ARQ",
+    );
+    assert.equal(directory.resolve("https://dolarapi.com/v1/dolares"), "ARQ");
+    assert.equal(
+      directory.resolve("https://arqfinance.com/referrals/arr"),
+      "ARQ",
+    );
+    assert.deepEqual(directory.categoriesOf("DolarApp"), ["Remesas"]);
   });
 
   it("falls back to a readable hostname for unknown hosts", () => {
