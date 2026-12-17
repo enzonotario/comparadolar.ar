@@ -1207,6 +1207,8 @@ await useOpenDataOgImage();
           </ul>
         </div>
       </UCard>
+
+      <OpinaPageFeedback />
     </div>
   </UDashboardPanel>
 </template>
