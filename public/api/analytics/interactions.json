@@ -1,13 +1,17 @@
 {
-  "start_date": "20261116",
-  "end_date": "20261215",
+  "start_date": "20261117",
+  "end_date": "20261216",
   "events": [
     {
       "event": "pwa_install",
-      "count": 1,
-      "users": 1,
+      "count": 3,
+      "users": 3,
       "param": "outcome",
       "breakdown": [
+        {
+          "value": "accepted",
+          "count": 2
+        },
         {
           "value": "(not set)",
           "count": 1
@@ -16,35 +20,52 @@
     },
     {
       "event": "notification_subscribe",
-      "count": 0,
-      "users": 0,
+      "count": 9,
+      "users": 3,
       "param": "quote_currency",
-      "breakdown": []
+      "breakdown": [
+        {
+          "value": "usd",
+          "count": 5
+        },
+        {
+          "value": "usdt",
+          "count": 4
+        }
+      ]
     },
     {
       "event": "notification_unsubscribe",
-      "count": 8,
-      "users": 2,
+      "count": 16,
+      "users": 3,
       "param": "quote_currency",
       "breakdown": [
         {
           "value": "(not set)",
           "count": 8
+        },
+        {
+          "value": "usd",
+          "count": 4
+        },
+        {
+          "value": "usdt",
+          "count": 4
         }
       ]
     },
     {
       "event": "notification_test",
-      "count": 22,
-      "users": 3,
+      "count": 31,
+      "users": 6,
       "param": "outcome",
       "breakdown": [
         {
-          "value": "sent",
-          "count": 10
+          "value": "failed",
+          "count": 19
         },
         {
-          "value": "failed",
+          "value": "sent",
           "count": 10
         },
         {
@@ -55,8 +76,8 @@
     },
     {
       "event": "section_select",
-      "count": 85,
-      "users": 33,
+      "count": 141,
+      "users": 47,
       "param": "section",
       "breakdown": [
         {
@@ -65,58 +86,58 @@
         },
         {
           "value": "terminal",
-          "count": 14
-        },
-        {
-          "value": "charts",
-          "count": 10
+          "count": 36
         },
         {
           "value": "compare",
-          "count": 7
+          "count": 24
+        },
+        {
+          "value": "charts",
+          "count": 22
         },
         {
           "value": "remesas",
-          "count": 5
+          "count": 10
         }
       ]
     },
     {
       "event": "currency_select",
-      "count": 3010,
-      "users": 552,
+      "count": 4176,
+      "users": 691,
       "param": "quote_currency",
       "breakdown": [
         {
           "value": "usdt",
-          "count": 1006
+          "count": 1389
         },
         {
           "value": "usd",
-          "count": 824
+          "count": 1192
         },
         {
           "value": "usdc",
-          "count": 820
-        },
-        {
-          "value": "(not set)",
-          "count": 156
+          "count": 1159
         },
         {
           "value": "btc",
-          "count": 111
+          "count": 164
+        },
+        {
+          "value": "(not set)",
+          "count": 157
         },
         {
           "value": "eth",
-          "count": 93
+          "count": 115
         }
       ]
     },
     {
       "event": "search_select",
-      "count": 25,
-      "users": 13,
+      "count": 43,
+      "users": 17,
       "param": "result_id",
       "breakdown": [
         {
@@ -127,7 +148,42 @@
         {
           "value": "datos-abiertos",
           "type": "page",
-          "count": 1
+          "count": 3
+        },
+        {
+          "value": "usd-global66",
+          "type": "provider",
+          "count": 3
+        },
+        {
+          "value": "usd-nexo",
+          "type": "provider",
+          "count": 2
+        },
+        {
+          "value": "usd-astropay",
+          "type": "provider",
+          "count": 2
+        },
+        {
+          "value": "usd-brubank-ultra",
+          "type": "provider",
+          "count": 2
+        },
+        {
+          "value": "usd-grabrfi",
+          "type": "provider",
+          "count": 2
+        },
+        {
+          "value": "usd-takenos",
+          "type": "provider",
+          "count": 2
+        },
+        {
+          "value": "usdc-arq",
+          "type": "provider",
+          "count": 2
         },
         {
           "value": "usd-balanz",
@@ -140,7 +196,12 @@
           "count": 1
         },
         {
-          "value": "usd-nexo",
+          "value": "usd-cocos",
+          "type": "provider",
+          "count": 1
+        },
+        {
+          "value": "usd-vitawallet",
           "type": "provider",
           "count": 1
         }
@@ -151,15 +212,19 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261209",
-      "end_date": "20261215",
+      "start_date": "20261210",
+      "end_date": "20261216",
       "events": [
         {
           "event": "pwa_install",
-          "count": 1,
-          "users": 1,
+          "count": 3,
+          "users": 3,
           "param": "outcome",
           "breakdown": [
+            {
+              "value": "accepted",
+              "count": 2
+            },
             {
               "value": "(not set)",
               "count": 1
@@ -168,35 +233,52 @@
         },
         {
           "event": "notification_subscribe",
-          "count": 0,
-          "users": 0,
+          "count": 9,
+          "users": 3,
           "param": "quote_currency",
-          "breakdown": []
+          "breakdown": [
+            {
+              "value": "usd",
+              "count": 5
+            },
+            {
+              "value": "usdt",
+              "count": 4
+            }
+          ]
         },
         {
           "event": "notification_unsubscribe",
-          "count": 8,
-          "users": 2,
+          "count": 16,
+          "users": 3,
           "param": "quote_currency",
           "breakdown": [
             {
               "value": "(not set)",
               "count": 8
+            },
+            {
+              "value": "usd",
+              "count": 4
+            },
+            {
+              "value": "usdt",
+              "count": 4
             }
           ]
         },
         {
           "event": "notification_test",
-          "count": 22,
-          "users": 3,
+          "count": 31,
+          "users": 6,
           "param": "outcome",
           "breakdown": [
             {
-              "value": "sent",
-              "count": 10
+              "value": "failed",
+              "count": 19
             },
             {
-              "value": "failed",
+              "value": "sent",
               "count": 10
             },
             {
@@ -207,8 +289,8 @@
         },
         {
           "event": "section_select",
-          "count": 85,
-          "users": 33,
+          "count": 141,
+          "users": 47,
           "param": "section",
           "breakdown": [
             {
@@ -217,58 +299,58 @@
             },
             {
               "value": "terminal",
-              "count": 14
-            },
-            {
-              "value": "charts",
-              "count": 10
+              "count": 36
             },
             {
               "value": "compare",
-              "count": 7
+              "count": 24
+            },
+            {
+              "value": "charts",
+              "count": 22
             },
             {
               "value": "remesas",
-              "count": 5
+              "count": 10
             }
           ]
         },
         {
           "event": "currency_select",
-          "count": 3010,
-          "users": 552,
+          "count": 4176,
+          "users": 691,
           "param": "quote_currency",
           "breakdown": [
             {
               "value": "usdt",
-              "count": 1006
+              "count": 1389
             },
             {
               "value": "usd",
-              "count": 824
+              "count": 1192
             },
             {
               "value": "usdc",
-              "count": 820
-            },
-            {
-              "value": "(not set)",
-              "count": 156
+              "count": 1159
             },
             {
               "value": "btc",
-              "count": 111
+              "count": 164
+            },
+            {
+              "value": "(not set)",
+              "count": 157
             },
             {
               "value": "eth",
-              "count": 93
+              "count": 115
             }
           ]
         },
         {
           "event": "search_select",
-          "count": 25,
-          "users": 13,
+          "count": 43,
+          "users": 17,
           "param": "result_id",
           "breakdown": [
             {
@@ -279,7 +361,42 @@
             {
               "value": "datos-abiertos",
               "type": "page",
-              "count": 1
+              "count": 3
+            },
+            {
+              "value": "usd-global66",
+              "type": "provider",
+              "count": 3
+            },
+            {
+              "value": "usd-nexo",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-astropay",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-brubank-ultra",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-grabrfi",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-takenos",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usdc-arq",
+              "type": "provider",
+              "count": 2
             },
             {
               "value": "usd-balanz",
@@ -292,7 +409,12 @@
               "count": 1
             },
             {
-              "value": "usd-nexo",
+              "value": "usd-cocos",
+              "type": "provider",
+              "count": 1
+            },
+            {
+              "value": "usd-vitawallet",
               "type": "provider",
               "count": 1
             }
@@ -303,15 +425,19 @@
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261116",
-      "end_date": "20261215",
+      "start_date": "20261117",
+      "end_date": "20261216",
       "events": [
         {
           "event": "pwa_install",
-          "count": 1,
-          "users": 1,
+          "count": 3,
+          "users": 3,
           "param": "outcome",
           "breakdown": [
+            {
+              "value": "accepted",
+              "count": 2
+            },
             {
               "value": "(not set)",
               "count": 1
@@ -320,35 +446,52 @@
         },
         {
           "event": "notification_subscribe",
-          "count": 0,
-          "users": 0,
+          "count": 9,
+          "users": 3,
           "param": "quote_currency",
-          "breakdown": []
+          "breakdown": [
+            {
+              "value": "usd",
+              "count": 5
+            },
+            {
+              "value": "usdt",
+              "count": 4
+            }
+          ]
         },
         {
           "event": "notification_unsubscribe",
-          "count": 8,
-          "users": 2,
+          "count": 16,
+          "users": 3,
           "param": "quote_currency",
           "breakdown": [
             {
               "value": "(not set)",
               "count": 8
+            },
+            {
+              "value": "usd",
+              "count": 4
+            },
+            {
+              "value": "usdt",
+              "count": 4
             }
           ]
         },
         {
           "event": "notification_test",
-          "count": 22,
-          "users": 3,
+          "count": 31,
+          "users": 6,
           "param": "outcome",
           "breakdown": [
             {
-              "value": "sent",
-              "count": 10
+              "value": "failed",
+              "count": 19
             },
             {
-              "value": "failed",
+              "value": "sent",
               "count": 10
             },
             {
@@ -359,8 +502,8 @@
         },
         {
           "event": "section_select",
-          "count": 85,
-          "users": 33,
+          "count": 141,
+          "users": 47,
           "param": "section",
           "breakdown": [
             {
@@ -369,58 +512,58 @@
             },
             {
               "value": "terminal",
-              "count": 14
-            },
-            {
-              "value": "charts",
-              "count": 10
+              "count": 36
             },
             {
               "value": "compare",
-              "count": 7
+              "count": 24
+            },
+            {
+              "value": "charts",
+              "count": 22
             },
             {
               "value": "remesas",
-              "count": 5
+              "count": 10
             }
           ]
         },
         {
           "event": "currency_select",
-          "count": 3010,
-          "users": 552,
+          "count": 4176,
+          "users": 691,
           "param": "quote_currency",
           "breakdown": [
             {
               "value": "usdt",
-              "count": 1006
+              "count": 1389
             },
             {
               "value": "usd",
-              "count": 824
+              "count": 1192
             },
             {
               "value": "usdc",
-              "count": 820
-            },
-            {
-              "value": "(not set)",
-              "count": 156
+              "count": 1159
             },
             {
               "value": "btc",
-              "count": 111
+              "count": 164
+            },
+            {
+              "value": "(not set)",
+              "count": 157
             },
             {
               "value": "eth",
-              "count": 93
+              "count": 115
             }
           ]
         },
         {
           "event": "search_select",
-          "count": 25,
-          "users": 13,
+          "count": 43,
+          "users": 17,
           "param": "result_id",
           "breakdown": [
             {
@@ -431,7 +574,42 @@
             {
               "value": "datos-abiertos",
               "type": "page",
-              "count": 1
+              "count": 3
+            },
+            {
+              "value": "usd-global66",
+              "type": "provider",
+              "count": 3
+            },
+            {
+              "value": "usd-nexo",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-astropay",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-brubank-ultra",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-grabrfi",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-takenos",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usdc-arq",
+              "type": "provider",
+              "count": 2
             },
             {
               "value": "usd-balanz",
@@ -444,7 +622,12 @@
               "count": 1
             },
             {
-              "value": "usd-nexo",
+              "value": "usd-cocos",
+              "type": "provider",
+              "count": 1
+            },
+            {
+              "value": "usd-vitawallet",
               "type": "provider",
               "count": 1
             }
@@ -455,15 +638,19 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260917",
-      "end_date": "20261215",
+      "start_date": "20260918",
+      "end_date": "20261216",
       "events": [
         {
           "event": "pwa_install",
-          "count": 1,
-          "users": 1,
+          "count": 3,
+          "users": 3,
           "param": "outcome",
           "breakdown": [
+            {
+              "value": "accepted",
+              "count": 2
+            },
             {
               "value": "(not set)",
               "count": 1
@@ -472,35 +659,52 @@
         },
         {
           "event": "notification_subscribe",
-          "count": 0,
-          "users": 0,
+          "count": 9,
+          "users": 3,
           "param": "quote_currency",
-          "breakdown": []
+          "breakdown": [
+            {
+              "value": "usd",
+              "count": 5
+            },
+            {
+              "value": "usdt",
+              "count": 4
+            }
+          ]
         },
         {
           "event": "notification_unsubscribe",
-          "count": 8,
-          "users": 2,
+          "count": 16,
+          "users": 3,
           "param": "quote_currency",
           "breakdown": [
             {
               "value": "(not set)",
               "count": 8
+            },
+            {
+              "value": "usd",
+              "count": 4
+            },
+            {
+              "value": "usdt",
+              "count": 4
             }
           ]
         },
         {
           "event": "notification_test",
-          "count": 22,
-          "users": 3,
+          "count": 31,
+          "users": 6,
           "param": "outcome",
           "breakdown": [
             {
-              "value": "sent",
-              "count": 10
+              "value": "failed",
+              "count": 19
             },
             {
-              "value": "failed",
+              "value": "sent",
               "count": 10
             },
             {
@@ -511,8 +715,8 @@
         },
         {
           "event": "section_select",
-          "count": 85,
-          "users": 33,
+          "count": 141,
+          "users": 47,
           "param": "section",
           "breakdown": [
             {
@@ -521,58 +725,58 @@
             },
             {
               "value": "terminal",
-              "count": 14
-            },
-            {
-              "value": "charts",
-              "count": 10
+              "count": 36
             },
             {
               "value": "compare",
-              "count": 7
+              "count": 24
+            },
+            {
+              "value": "charts",
+              "count": 22
             },
             {
               "value": "remesas",
-              "count": 5
+              "count": 10
             }
           ]
         },
         {
           "event": "currency_select",
-          "count": 3010,
-          "users": 552,
+          "count": 4176,
+          "users": 691,
           "param": "quote_currency",
           "breakdown": [
             {
               "value": "usdt",
-              "count": 1006
+              "count": 1389
             },
             {
               "value": "usd",
-              "count": 824
+              "count": 1192
             },
             {
               "value": "usdc",
-              "count": 820
-            },
-            {
-              "value": "(not set)",
-              "count": 156
+              "count": 1159
             },
             {
               "value": "btc",
-              "count": 111
+              "count": 164
+            },
+            {
+              "value": "(not set)",
+              "count": 157
             },
             {
               "value": "eth",
-              "count": 93
+              "count": 115
             }
           ]
         },
         {
           "event": "search_select",
-          "count": 25,
-          "users": 13,
+          "count": 43,
+          "users": 17,
           "param": "result_id",
           "breakdown": [
             {
@@ -583,7 +787,42 @@
             {
               "value": "datos-abiertos",
               "type": "page",
-              "count": 1
+              "count": 3
+            },
+            {
+              "value": "usd-global66",
+              "type": "provider",
+              "count": 3
+            },
+            {
+              "value": "usd-nexo",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-astropay",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-brubank-ultra",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-grabrfi",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-takenos",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usdc-arq",
+              "type": "provider",
+              "count": 2
             },
             {
               "value": "usd-balanz",
@@ -596,7 +835,12 @@
               "count": 1
             },
             {
-              "value": "usd-nexo",
+              "value": "usd-cocos",
+              "type": "provider",
+              "count": 1
+            },
+            {
+              "value": "usd-vitawallet",
               "type": "provider",
               "count": 1
             }
@@ -608,14 +852,18 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261215",
+      "end_date": "20261216",
       "events": [
         {
           "event": "pwa_install",
-          "count": 1,
-          "users": 1,
+          "count": 3,
+          "users": 3,
           "param": "outcome",
           "breakdown": [
+            {
+              "value": "accepted",
+              "count": 2
+            },
             {
               "value": "(not set)",
               "count": 1
@@ -624,35 +872,52 @@
         },
         {
           "event": "notification_subscribe",
-          "count": 0,
-          "users": 0,
+          "count": 9,
+          "users": 3,
           "param": "quote_currency",
-          "breakdown": []
+          "breakdown": [
+            {
+              "value": "usd",
+              "count": 5
+            },
+            {
+              "value": "usdt",
+              "count": 4
+            }
+          ]
         },
         {
           "event": "notification_unsubscribe",
-          "count": 8,
-          "users": 2,
+          "count": 16,
+          "users": 3,
           "param": "quote_currency",
           "breakdown": [
             {
               "value": "(not set)",
               "count": 8
+            },
+            {
+              "value": "usd",
+              "count": 4
+            },
+            {
+              "value": "usdt",
+              "count": 4
             }
           ]
         },
         {
           "event": "notification_test",
-          "count": 22,
-          "users": 3,
+          "count": 31,
+          "users": 6,
           "param": "outcome",
           "breakdown": [
             {
-              "value": "sent",
-              "count": 10
+              "value": "failed",
+              "count": 19
             },
             {
-              "value": "failed",
+              "value": "sent",
               "count": 10
             },
             {
@@ -663,8 +928,8 @@
         },
         {
           "event": "section_select",
-          "count": 85,
-          "users": 33,
+          "count": 141,
+          "users": 47,
           "param": "section",
           "breakdown": [
             {
@@ -673,58 +938,58 @@
             },
             {
               "value": "terminal",
-              "count": 14
-            },
-            {
-              "value": "charts",
-              "count": 10
+              "count": 36
             },
             {
               "value": "compare",
-              "count": 7
+              "count": 24
+            },
+            {
+              "value": "charts",
+              "count": 22
             },
             {
               "value": "remesas",
-              "count": 5
+              "count": 10
             }
           ]
         },
         {
           "event": "currency_select",
-          "count": 3010,
-          "users": 552,
+          "count": 4176,
+          "users": 691,
           "param": "quote_currency",
           "breakdown": [
             {
               "value": "usdt",
-              "count": 1006
+              "count": 1389
             },
             {
               "value": "usd",
-              "count": 824
+              "count": 1192
             },
             {
               "value": "usdc",
-              "count": 820
-            },
-            {
-              "value": "(not set)",
-              "count": 156
+              "count": 1159
             },
             {
               "value": "btc",
-              "count": 111
+              "count": 164
+            },
+            {
+              "value": "(not set)",
+              "count": 157
             },
             {
               "value": "eth",
-              "count": 93
+              "count": 115
             }
           ]
         },
         {
           "event": "search_select",
-          "count": 25,
-          "users": 13,
+          "count": 43,
+          "users": 17,
           "param": "result_id",
           "breakdown": [
             {
@@ -735,7 +1000,42 @@
             {
               "value": "datos-abiertos",
               "type": "page",
-              "count": 1
+              "count": 3
+            },
+            {
+              "value": "usd-global66",
+              "type": "provider",
+              "count": 3
+            },
+            {
+              "value": "usd-nexo",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-astropay",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-brubank-ultra",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-grabrfi",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usd-takenos",
+              "type": "provider",
+              "count": 2
+            },
+            {
+              "value": "usdc-arq",
+              "type": "provider",
+              "count": 2
             },
             {
               "value": "usd-balanz",
@@ -748,7 +1048,12 @@
               "count": 1
             },
             {
-              "value": "usd-nexo",
+              "value": "usd-cocos",
+              "type": "provider",
+              "count": 1
+            },
+            {
+              "value": "usd-vitawallet",
               "type": "provider",
               "count": 1
             }
@@ -764,5 +1069,5 @@
     "result_id": true,
     "result_type": true
   },
-  "generated_at": "2026-12-16T09:45:06.522Z"
+  "generated_at": "2026-12-17T02:08:13.606Z"
 }

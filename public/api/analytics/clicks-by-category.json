@@ -2,16 +2,16 @@
   {
     "category": "Dólar",
     "section": "dolar",
-    "total_clicks": 47712,
+    "total_clicks": 47788,
     "provider_count": 63,
     "top_providers": [
       {
         "provider": "Plus",
-        "clicks": 10208
+        "clicks": 10215
       },
       {
         "provider": "Cocos",
-        "clicks": 4847
+        "clicks": 4848
       },
       {
         "provider": "Plus Inversiones",
@@ -19,7 +19,7 @@
       },
       {
         "provider": "Tienda Dólar",
-        "clicks": 3044
+        "clicks": 3046
       },
       {
         "provider": "Wallbit",
@@ -30,16 +30,16 @@
   {
     "category": "Página Amiga",
     "section": "paginas-amigas",
-    "total_clicks": 17861,
+    "total_clicks": 17870,
     "provider_count": 10,
     "top_providers": [
       {
         "provider": "comparatasas.ar",
-        "clicks": 6552
+        "clicks": 6556
       },
       {
         "provider": "dolarito.ar",
-        "clicks": 1990
+        "clicks": 1991
       },
       {
         "provider": "dolarya.info",
@@ -47,7 +47,7 @@
       },
       {
         "provider": "comparapix.ar",
-        "clicks": 1502
+        "clicks": 1504
       },
       {
         "provider": "betece.app",
@@ -56,15 +56,39 @@
     ]
   },
   {
-    "category": "Sponsors y recursos externos",
-    "section": "sponsors",
-    "total_clicks": 5476,
-    "provider_count": 6,
+    "category": "USDC",
+    "section": "cripto",
+    "total_clicks": 4777,
+    "provider_count": 20,
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 3165
+        "clicks": 3828
       },
+      {
+        "provider": "P2P.me",
+        "clicks": 460
+      },
+      {
+        "provider": "Plus Crypto",
+        "clicks": 130
+      },
+      {
+        "provider": "Satoshi Tango",
+        "clicks": 87
+      },
+      {
+        "provider": "Vesseo",
+        "clicks": 85
+      }
+    ]
+  },
+  {
+    "category": "Sponsors y recursos externos",
+    "section": "sponsors",
+    "total_clicks": 2102,
+    "provider_count": 5,
+    "top_providers": [
       {
         "provider": "Cafecito",
         "clicks": 1190
@@ -74,19 +98,23 @@
         "clicks": 794
       },
       {
-        "provider": "DolarApp",
-        "clicks": 216
-      },
-      {
         "provider": "GitHub",
         "clicks": 110
+      },
+      {
+        "provider": "ARQ",
+        "clicks": 7
+      },
+      {
+        "provider": "npm",
+        "clicks": 1
       }
     ]
   },
   {
     "category": "USDT",
     "section": "cripto",
-    "total_clicks": 1557,
+    "total_clicks": 1562,
     "provider_count": 24,
     "top_providers": [
       {
@@ -95,7 +123,7 @@
       },
       {
         "provider": "Satoshi Tango",
-        "clicks": 214
+        "clicks": 216
       },
       {
         "provider": "Binance",
@@ -103,7 +131,7 @@
       },
       {
         "provider": "Cocos",
-        "clicks": 110
+        "clicks": 111
       },
       {
         "provider": "Belo",
@@ -112,37 +140,9 @@
     ]
   },
   {
-    "category": "USDC",
-    "section": "cripto",
-    "total_clicks": 1395,
-    "provider_count": 21,
-    "top_providers": [
-      {
-        "provider": "P2P.me",
-        "clicks": 459
-      },
-      {
-        "provider": "DolarApp",
-        "clicks": 259
-      },
-      {
-        "provider": "ARQ",
-        "clicks": 188
-      },
-      {
-        "provider": "Plus Crypto",
-        "clicks": 130
-      },
-      {
-        "provider": "Satoshi Tango",
-        "clicks": 87
-      }
-    ]
-  },
-  {
     "category": "Bitcoin",
     "section": "cripto",
-    "total_clicks": 217,
+    "total_clicks": 218,
     "provider_count": 13,
     "top_providers": [
       {
@@ -163,7 +163,7 @@
       },
       {
         "provider": "Satoshi Tango",
-        "clicks": 6
+        "clicks": 7
       }
     ]
   },
@@ -190,7 +190,7 @@
         "clicks": 17
       },
       {
-        "provider": "DolarApp",
+        "provider": "ARQ",
         "clicks": 3
       }
     ]

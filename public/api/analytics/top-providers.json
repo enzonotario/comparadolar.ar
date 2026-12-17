@@ -1,13 +1,18 @@
 [
   {
     "provider": "Plus",
-    "total_clicks": 10213,
-    "days_active": 490
+    "total_clicks": 10220,
+    "days_active": 491
   },
   {
     "provider": "Cocos",
-    "total_clicks": 5033,
-    "days_active": 422
+    "total_clicks": 5035,
+    "days_active": 423
+  },
+  {
+    "provider": "ARQ",
+    "total_clicks": 4596,
+    "days_active": 442
   },
   {
     "provider": "Plus Inversiones",
@@ -15,14 +20,9 @@
     "days_active": 178
   },
   {
-    "provider": "ARQ",
-    "total_clicks": 3384,
-    "days_active": 283
-  },
-  {
     "provider": "Tienda Dólar",
-    "total_clicks": 3044,
-    "days_active": 249
+    "total_clicks": 3046,
+    "days_active": 250
   },
   {
     "provider": "Wallbit",
@@ -31,22 +31,22 @@
   },
   {
     "provider": "Brubank",
-    "total_clicks": 2469,
-    "days_active": 206
+    "total_clicks": 2475,
+    "days_active": 207
   },
   {
     "provider": "Ualá",
-    "total_clicks": 1566,
-    "days_active": 348
+    "total_clicks": 1567,
+    "days_active": 349
   },
   {
     "provider": "Fiwind",
-    "total_clicks": 1505,
-    "days_active": 343
+    "total_clicks": 1506,
+    "days_active": 344
   },
   {
     "provider": "Cocos Bank",
-    "total_clicks": 1408,
-    "days_active": 81
+    "total_clicks": 1415,
+    "days_active": 82
   }
 ]

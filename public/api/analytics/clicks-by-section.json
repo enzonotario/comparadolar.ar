@@ -2,12 +2,12 @@
   {
     "section": "dolar",
     "label": "Dólar",
-    "total_clicks": 47857,
+    "total_clicks": 47933,
     "provider_count": 63,
     "categories": [
       {
         "category": "Dólar",
-        "total_clicks": 47712
+        "total_clicks": 47788
       },
       {
         "category": "Dólar CCL",
@@ -17,11 +17,11 @@
     "top_providers": [
       {
         "provider": "Plus",
-        "clicks": 10208
+        "clicks": 10215
       },
       {
         "provider": "Cocos",
-        "clicks": 4847
+        "clicks": 4848
       },
       {
         "provider": "Plus Inversiones",
@@ -29,7 +29,7 @@
       },
       {
         "provider": "Tienda Dólar",
-        "clicks": 3044
+        "clicks": 3046
       },
       {
         "provider": "Wallbit",
@@ -40,22 +40,22 @@
   {
     "section": "paginas-amigas",
     "label": "Páginas amigas",
-    "total_clicks": 17861,
+    "total_clicks": 17870,
     "provider_count": 10,
     "categories": [
       {
         "category": "Página Amiga",
-        "total_clicks": 17861
+        "total_clicks": 17870
       }
     ],
     "top_providers": [
       {
         "provider": "comparatasas.ar",
-        "clicks": 6552
+        "clicks": 6556
       },
       {
         "provider": "dolarito.ar",
-        "clicks": 1990
+        "clicks": 1991
       },
       {
         "provider": "dolarya.info",
@@ -63,7 +63,7 @@
       },
       {
         "provider": "comparapix.ar",
-        "clicks": 1502
+        "clicks": 1504
       },
       {
         "provider": "betece.app",
@@ -72,21 +72,63 @@
     ]
   },
   {
-    "section": "sponsors",
-    "label": "Sponsors y recursos externos",
-    "total_clicks": 5476,
-    "provider_count": 6,
+    "section": "cripto",
+    "label": "Cripto y stablecoins",
+    "total_clicks": 6619,
+    "provider_count": 27,
     "categories": [
       {
-        "category": "Sponsors y recursos externos",
-        "total_clicks": 5476
+        "category": "USDC",
+        "total_clicks": 4777
+      },
+      {
+        "category": "USDT",
+        "total_clicks": 1562
+      },
+      {
+        "category": "Bitcoin",
+        "total_clicks": 218
+      },
+      {
+        "category": "Ethereum",
+        "total_clicks": 62
       }
     ],
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 3165
+        "clicks": 3878
       },
+      {
+        "provider": "Plus Crypto",
+        "clicks": 722
+      },
+      {
+        "provider": "P2P.me",
+        "clicks": 460
+      },
+      {
+        "provider": "Satoshi Tango",
+        "clicks": 315
+      },
+      {
+        "provider": "Binance",
+        "clicks": 198
+      }
+    ]
+  },
+  {
+    "section": "sponsors",
+    "label": "Sponsors y recursos externos",
+    "total_clicks": 2102,
+    "provider_count": 5,
+    "categories": [
+      {
+        "category": "Sponsors y recursos externos",
+        "total_clicks": 2102
+      }
+    ],
+    "top_providers": [
       {
         "provider": "Cafecito",
         "clicks": 1190
@@ -96,58 +138,16 @@
         "clicks": 794
       },
       {
-        "provider": "DolarApp",
-        "clicks": 216
-      },
-      {
         "provider": "GitHub",
         "clicks": 110
-      }
-    ]
-  },
-  {
-    "section": "cripto",
-    "label": "Cripto y stablecoins",
-    "total_clicks": 3231,
-    "provider_count": 28,
-    "categories": [
-      {
-        "category": "USDT",
-        "total_clicks": 1557
       },
       {
-        "category": "USDC",
-        "total_clicks": 1395
+        "provider": "ARQ",
+        "clicks": 7
       },
       {
-        "category": "Bitcoin",
-        "total_clicks": 217
-      },
-      {
-        "category": "Ethereum",
-        "total_clicks": 62
-      }
-    ],
-    "top_providers": [
-      {
-        "provider": "Plus Crypto",
-        "clicks": 722
-      },
-      {
-        "provider": "P2P.me",
-        "clicks": 459
-      },
-      {
-        "provider": "Satoshi Tango",
-        "clicks": 312
-      },
-      {
-        "provider": "DolarApp",
-        "clicks": 309
-      },
-      {
-        "provider": "Binance",
-        "clicks": 198
+        "provider": "npm",
+        "clicks": 1
       }
     ]
   },
