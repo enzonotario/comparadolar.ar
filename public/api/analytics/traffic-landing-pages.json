@@ -1,569 +1,576 @@
 {
-  "start_date": "20261117",
-  "end_date": "20261216",
+  "start_date": "20261118",
+  "end_date": "20261217",
   "pages": [
     {
       "path": "/",
       "section": "usd",
-      "sessions": 140920,
-      "active_users": 22548,
-      "page_views": 284909
+      "sessions": 143037,
+      "active_users": 22910,
+      "page_views": 289766
     },
     {
       "path": "/usdt",
       "section": "usdt",
-      "sessions": 4842,
-      "active_users": 1462,
-      "page_views": 13585
+      "sessions": 4903,
+      "active_users": 1466,
+      "page_views": 13688
     },
     {
       "path": "/usdc",
       "section": "usdc",
-      "sessions": 2888,
-      "active_users": 777,
-      "page_views": 8837
+      "sessions": 2905,
+      "active_users": 785,
+      "page_views": 8935
     },
     {
       "path": "/terminal/usdc",
       "section": "terminal",
-      "sessions": 1261,
-      "active_users": 233,
-      "page_views": 11797
+      "sessions": 1279,
+      "active_users": 208,
+      "page_views": 11838
     },
     {
       "path": "/usd/uala",
       "section": "usd",
-      "sessions": 1004,
-      "active_users": 395,
-      "page_views": 1988
+      "sessions": 988,
+      "active_users": 391,
+      "page_views": 1944
     },
     {
       "path": "/usd",
       "section": "usd",
-      "sessions": 823,
-      "active_users": 196,
-      "page_views": 2133
+      "sessions": 839,
+      "active_users": 194,
+      "page_views": 2147
     },
     {
       "path": "/terminal/usd",
       "section": "terminal",
-      "sessions": 617,
-      "active_users": 142,
-      "page_views": 1851
+      "sessions": 637,
+      "active_users": 146,
+      "page_views": 1893
     },
     {
       "path": "/usd/balanz",
       "section": "usd",
-      "sessions": 562,
-      "active_users": 396,
-      "page_views": 1439
+      "sessions": 573,
+      "active_users": 399,
+      "page_views": 1456
     },
     {
       "path": "/btc",
       "section": "btc",
-      "sessions": 497,
-      "active_users": 136,
-      "page_views": 1479
+      "sessions": 507,
+      "active_users": 141,
+      "page_views": 1504
     },
     {
       "path": "/usdt/lemoncash",
       "section": "usdt",
-      "sessions": 372,
+      "sessions": 346,
       "active_users": 74,
-      "page_views": 461
+      "page_views": 430
     },
     {
       "path": "/usd/cocos",
       "section": "usd",
-      "sessions": 344,
+      "sessions": 342,
       "active_users": 154,
-      "page_views": 763
+      "page_views": 771
     },
     {
       "path": "/usd/cocos-bank",
       "section": "usd",
-      "sessions": 330,
-      "active_users": 194,
-      "page_views": 848
+      "sessions": 340,
+      "active_users": 196,
+      "page_views": 863
     },
     {
       "path": "/usd/takenos",
       "section": "usd",
-      "sessions": 310,
-      "active_users": 123,
-      "page_views": 634
+      "sessions": 317,
+      "active_users": 121,
+      "page_views": 637
     },
     {
       "path": "/usdc/arq",
       "section": "usdc",
-      "sessions": 303,
-      "active_users": 113,
-      "page_views": 732
+      "sessions": 312,
+      "active_users": 115,
+      "page_views": 752
     },
     {
       "path": "/usd/reba",
       "section": "usd",
-      "sessions": 222,
-      "active_users": 137,
-      "page_views": 525
+      "sessions": 231,
+      "active_users": 139,
+      "page_views": 555
     },
     {
       "path": "/usd/banco-supervielle",
       "section": "usd",
-      "sessions": 218,
+      "sessions": 217,
       "active_users": 195,
-      "page_views": 342
+      "page_views": 340
     },
     {
       "path": "/usd/brubank-ultra",
       "section": "usd",
-      "sessions": 208,
-      "active_users": 154,
-      "page_views": 544
+      "sessions": 199,
+      "active_users": 151,
+      "page_views": 519
     },
     {
       "path": "/usd/global66",
       "section": "usd",
-      "sessions": 172,
-      "active_users": 130,
-      "page_views": 495
+      "sessions": 174,
+      "active_users": 132,
+      "page_views": 499
     },
     {
       "path": "/usd/astropay",
       "section": "usd",
-      "sessions": 167,
-      "active_users": 120,
-      "page_views": 295
+      "sessions": 170,
+      "active_users": 122,
+      "page_views": 300
     },
     {
       "path": "/usd/banco-ciudad",
       "section": "usd",
       "sessions": 159,
-      "active_users": 104,
-      "page_views": 204
+      "active_users": 102,
+      "page_views": 202
     }
   ],
   "windows": {
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261210",
-      "end_date": "20261216",
+      "start_date": "20261211",
+      "end_date": "20261217",
       "pages": [
         {
           "path": "/",
           "section": "usd",
-          "sessions": 30606,
-          "active_users": 6962,
-          "page_views": 58885
+          "sessions": 30499,
+          "active_users": 6970,
+          "page_views": 59695
         },
         {
           "path": "/usdt",
           "section": "usdt",
-          "sessions": 916,
-          "active_users": 341,
-          "page_views": 2316
+          "sessions": 905,
+          "active_users": 327,
+          "page_views": 2318
         },
         {
           "path": "/usdc",
           "section": "usdc",
-          "sessions": 537,
-          "active_users": 224,
-          "page_views": 1675
+          "sessions": 519,
+          "active_users": 211,
+          "page_views": 1517
         },
         {
           "path": "/terminal/usdc",
           "section": "terminal",
-          "sessions": 322,
+          "sessions": 323,
           "active_users": 10,
-          "page_views": 4045
+          "page_views": 3610
         },
         {
           "path": "/usd/uala",
           "section": "usd",
-          "sessions": 199,
-          "active_users": 90,
-          "page_views": 429
+          "sessions": 198,
+          "active_users": 93,
+          "page_views": 414
         },
         {
           "path": "/terminal/usd",
           "section": "terminal",
-          "sessions": 163,
+          "sessions": 165,
           "active_users": 44,
-          "page_views": 363
+          "page_views": 367
         },
         {
           "path": "/usd",
           "section": "usd",
-          "sessions": 158,
-          "active_users": 47,
-          "page_views": 459
+          "sessions": 156,
+          "active_users": 44,
+          "page_views": 428
         },
         {
           "path": "/btc",
           "section": "btc",
-          "sessions": 151,
-          "active_users": 43,
-          "page_views": 537
+          "sessions": 130,
+          "active_users": 37,
+          "page_views": 488
         },
         {
           "path": "/usd/balanz",
           "section": "usd",
-          "sessions": 96,
-          "active_users": 64,
-          "page_views": 226
-        },
-        {
-          "path": "/usdc/arq",
-          "section": "usdc",
-          "sessions": 91,
-          "active_users": 26,
-          "page_views": 149
+          "sessions": 106,
+          "active_users": 69,
+          "page_views": 239
         },
         {
           "path": "/usd/cocos-bank",
           "section": "usd",
-          "sessions": 87,
-          "active_users": 51,
-          "page_views": 177
+          "sessions": 95,
+          "active_users": 50,
+          "page_views": 194
+        },
+        {
+          "path": "/usdc/arq",
+          "section": "usdc",
+          "sessions": 89,
+          "active_users": 25,
+          "page_views": 141
         },
         {
           "path": "/usd/takenos",
           "section": "usd",
-          "sessions": 71,
-          "active_users": 30,
-          "page_views": 131
-        },
-        {
-          "path": "/usd/astropay",
-          "section": "usd",
-          "sessions": 58,
-          "active_users": 44,
-          "page_views": 88
+          "sessions": 77,
+          "active_users": 31,
+          "page_views": 128
         },
         {
           "path": "/usd/reba",
           "section": "usd",
-          "sessions": 57,
-          "active_users": 37,
-          "page_views": 119
+          "sessions": 68,
+          "active_users": 43,
+          "page_views": 149
         },
         {
-          "path": "/usd/brubank-ultra",
+          "path": "/usd/astropay",
           "section": "usd",
-          "sessions": 47,
-          "active_users": 34,
-          "page_views": 119
+          "sessions": 60,
+          "active_users": 45,
+          "page_views": 91
         },
         {
           "path": "/usd/cocos",
           "section": "usd",
-          "sessions": 45,
-          "active_users": 21,
-          "page_views": 87
+          "sessions": 49,
+          "active_users": 23,
+          "page_views": 108
+        },
+        {
+          "path": "/usd/brubank-ultra",
+          "section": "usd",
+          "sessions": 42,
+          "active_users": 33,
+          "page_views": 100
         },
         {
           "path": "/usd/banco-ciudad",
           "section": "usd",
           "sessions": 39,
-          "active_users": 24,
-          "page_views": 55
-        },
-        {
-          "path": "/usd/banco-del-sol",
-          "section": "usd",
-          "sessions": 32,
-          "active_users": 26,
-          "page_views": 65
-        },
-        {
-          "path": "/usd/global66",
-          "section": "usd",
-          "sessions": 28,
-          "active_users": 21,
-          "page_views": 104
+          "active_users": 25,
+          "page_views": 54
         },
         {
           "path": "/usdt/lemoncash",
           "section": "usdt",
-          "sessions": 28,
+          "sessions": 31,
           "active_users": 11,
-          "page_views": 33
+          "page_views": 35
+        },
+        {
+          "path": "/usd/banco-del-sol",
+          "section": "usd",
+          "sessions": 30,
+          "active_users": 24,
+          "page_views": 54
+        },
+        {
+          "path": "/usd/global66",
+          "section": "usd",
+          "sessions": 26,
+          "active_users": 20,
+          "page_views": 92
         }
       ]
     },
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261117",
-      "end_date": "20261216",
+      "start_date": "20261118",
+      "end_date": "20261217",
       "pages": [
         {
           "path": "/",
           "section": "usd",
-          "sessions": 140920,
-          "active_users": 22548,
-          "page_views": 284909
+          "sessions": 143037,
+          "active_users": 22910,
+          "page_views": 289766
         },
         {
           "path": "/usdt",
           "section": "usdt",
-          "sessions": 4842,
-          "active_users": 1462,
-          "page_views": 13585
+          "sessions": 4903,
+          "active_users": 1466,
+          "page_views": 13688
         },
         {
           "path": "/usdc",
           "section": "usdc",
-          "sessions": 2888,
-          "active_users": 777,
-          "page_views": 8837
+          "sessions": 2905,
+          "active_users": 785,
+          "page_views": 8935
         },
         {
           "path": "/terminal/usdc",
           "section": "terminal",
-          "sessions": 1261,
-          "active_users": 233,
-          "page_views": 11797
+          "sessions": 1279,
+          "active_users": 208,
+          "page_views": 11838
         },
         {
           "path": "/usd/uala",
           "section": "usd",
-          "sessions": 1004,
-          "active_users": 395,
-          "page_views": 1988
+          "sessions": 988,
+          "active_users": 391,
+          "page_views": 1944
         },
         {
           "path": "/usd",
           "section": "usd",
-          "sessions": 823,
-          "active_users": 196,
-          "page_views": 2133
+          "sessions": 839,
+          "active_users": 194,
+          "page_views": 2147
         },
         {
           "path": "/terminal/usd",
           "section": "terminal",
-          "sessions": 617,
-          "active_users": 142,
-          "page_views": 1851
+          "sessions": 637,
+          "active_users": 146,
+          "page_views": 1893
         },
         {
           "path": "/usd/balanz",
           "section": "usd",
-          "sessions": 562,
-          "active_users": 396,
-          "page_views": 1439
+          "sessions": 573,
+          "active_users": 399,
+          "page_views": 1456
         },
         {
           "path": "/btc",
           "section": "btc",
-          "sessions": 497,
-          "active_users": 136,
-          "page_views": 1479
+          "sessions": 507,
+          "active_users": 141,
+          "page_views": 1504
         },
         {
           "path": "/usdt/lemoncash",
           "section": "usdt",
-          "sessions": 372,
+          "sessions": 346,
           "active_users": 74,
-          "page_views": 461
+          "page_views": 430
         },
         {
           "path": "/usd/cocos",
           "section": "usd",
-          "sessions": 344,
+          "sessions": 342,
           "active_users": 154,
-          "page_views": 763
+          "page_views": 771
         },
         {
           "path": "/usd/cocos-bank",
           "section": "usd",
-          "sessions": 330,
-          "active_users": 194,
-          "page_views": 848
+          "sessions": 340,
+          "active_users": 196,
+          "page_views": 863
         },
         {
           "path": "/usd/takenos",
           "section": "usd",
-          "sessions": 310,
-          "active_users": 123,
-          "page_views": 634
+          "sessions": 317,
+          "active_users": 121,
+          "page_views": 637
         },
         {
           "path": "/usdc/arq",
           "section": "usdc",
-          "sessions": 303,
-          "active_users": 113,
-          "page_views": 732
+          "sessions": 312,
+          "active_users": 115,
+          "page_views": 752
         },
         {
           "path": "/usd/reba",
           "section": "usd",
-          "sessions": 222,
-          "active_users": 137,
-          "page_views": 525
+          "sessions": 231,
+          "active_users": 139,
+          "page_views": 555
         },
         {
           "path": "/usd/banco-supervielle",
           "section": "usd",
-          "sessions": 218,
+          "sessions": 217,
           "active_users": 195,
-          "page_views": 342
+          "page_views": 340
         },
         {
           "path": "/usd/brubank-ultra",
           "section": "usd",
-          "sessions": 208,
-          "active_users": 154,
-          "page_views": 544
+          "sessions": 199,
+          "active_users": 151,
+          "page_views": 519
         },
         {
           "path": "/usd/global66",
           "section": "usd",
-          "sessions": 172,
-          "active_users": 130,
-          "page_views": 495
+          "sessions": 174,
+          "active_users": 132,
+          "page_views": 499
         },
         {
           "path": "/usd/astropay",
           "section": "usd",
-          "sessions": 167,
-          "active_users": 120,
-          "page_views": 295
+          "sessions": 170,
+          "active_users": 122,
+          "page_views": 300
         },
         {
           "path": "/usd/banco-ciudad",
           "section": "usd",
           "sessions": 159,
-          "active_users": 104,
-          "page_views": 204
+          "active_users": 102,
+          "page_views": 202
         }
       ]
     },
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260918",
-      "end_date": "20261216",
+      "start_date": "20260919",
+      "end_date": "20261217",
       "pages": [
         {
           "path": "/",
           "section": "usd",
-          "sessions": 269290,
-          "active_users": 39738,
-          "page_views": 527331
+          "sessions": 272685,
+          "active_users": 40208,
+          "page_views": 535097
         },
         {
           "path": "/usdt",
           "section": "usdt",
-          "sessions": 10580,
-          "active_users": 2735,
-          "page_views": 27646
+          "sessions": 10642,
+          "active_users": 2746,
+          "page_views": 27887
         },
         {
           "path": "/usdc",
           "section": "usdc",
-          "sessions": 5529,
-          "active_users": 1398,
-          "page_views": 15575
+          "sessions": 5573,
+          "active_users": 1406,
+          "page_views": 15705
         },
         {
           "path": "/terminal/usdc",
           "section": "terminal",
-          "sessions": 2539,
+          "sessions": 2584,
           "active_users": 1402,
-          "page_views": 13318
+          "page_views": 13387
         },
         {
           "path": "/usd/uala",
           "section": "usd",
-          "sessions": 2421,
-          "active_users": 1002,
-          "page_views": 4362
+          "sessions": 2412,
+          "active_users": 990,
+          "page_views": 4356
         },
         {
           "path": "/terminal/usd",
           "section": "terminal",
-          "sessions": 1377,
-          "active_users": 232,
-          "page_views": 3984
+          "sessions": 1398,
+          "active_users": 237,
+          "page_views": 4026
         },
         {
           "path": "/usd",
           "section": "usd",
-          "sessions": 1337,
-          "active_users": 328,
-          "page_views": 3259
+          "sessions": 1370,
+          "active_users": 330,
+          "page_views": 3305
         },
         {
           "path": "/usdt/lemoncash",
           "section": "usdt",
-          "sessions": 773,
+          "sessions": 778,
           "active_users": 216,
-          "page_views": 1052
+          "page_views": 1058
         },
         {
           "path": "/btc",
           "section": "btc",
-          "sessions": 737,
-          "active_users": 252,
-          "page_views": 2046
+          "sessions": 746,
+          "active_users": 256,
+          "page_views": 2079
         },
         {
           "path": "/usd/balanz",
           "section": "usd",
-          "sessions": 705,
-          "active_users": 489,
-          "page_views": 1779
+          "sessions": 727,
+          "active_users": 499,
+          "page_views": 1819
         },
         {
           "path": "/usd/cocos",
           "section": "usd",
-          "sessions": 691,
-          "active_users": 274,
-          "page_views": 1579
+          "sessions": 697,
+          "active_users": 275,
+          "page_views": 1599
         },
         {
           "path": "/usdc/arq",
           "section": "usdc",
-          "sessions": 670,
-          "active_users": 259,
-          "page_views": 1331
+          "sessions": 678,
+          "active_users": 260,
+          "page_views": 1346
         },
         {
           "path": "/usd/takenos",
           "section": "usd",
-          "sessions": 640,
-          "active_users": 313,
-          "page_views": 1162
+          "sessions": 650,
+          "active_users": 311,
+          "page_views": 1169
         },
         {
           "path": "/usd/cocos-bank",
           "section": "usd",
-          "sessions": 493,
-          "active_users": 291,
-          "page_views": 1221
+          "sessions": 510,
+          "active_users": 295,
+          "page_views": 1252
         },
         {
           "path": "/usd/reba",
           "section": "usd",
-          "sessions": 472,
-          "active_users": 302,
-          "page_views": 1130
+          "sessions": 482,
+          "active_users": 308,
+          "page_views": 1164
         },
         {
           "path": "/usd/brubank-ultra",
           "section": "usd",
           "sessions": 463,
-          "active_users": 319,
-          "page_views": 1107
+          "active_users": 320,
+          "page_views": 1102
         },
         {
           "path": "/usd/global66",
           "section": "usd",
           "sessions": 390,
-          "active_users": 250,
-          "page_views": 964
+          "active_users": 251,
+          "page_views": 967
+        },
+        {
+          "path": "/usd/banco-ciudad",
+          "section": "usd",
+          "sessions": 384,
+          "active_users": 278,
+          "page_views": 461
         },
         {
           "path": "/usd/voii-oficial",
@@ -573,18 +580,11 @@
           "page_views": 981
         },
         {
-          "path": "/usd/banco-ciudad",
-          "section": "usd",
-          "sessions": 379,
-          "active_users": 275,
-          "page_views": 456
-        },
-        {
           "path": "/usd/banco-supervielle",
           "section": "usd",
-          "sessions": 350,
-          "active_users": 289,
-          "page_views": 514
+          "sessions": 349,
+          "active_users": 288,
+          "page_views": 513
         }
       ]
     },
@@ -592,63 +592,63 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261216",
+      "end_date": "20261217",
       "pages": [
         {
           "path": "/",
           "section": "usd",
-          "sessions": 1639330,
-          "active_users": 218829,
-          "page_views": 3120317
+          "sessions": 1643892,
+          "active_users": 219615,
+          "page_views": 3131740
         },
         {
           "path": "/usdt",
           "section": "usdt",
-          "sessions": 46472,
-          "active_users": 9434,
-          "page_views": 122771
+          "sessions": 46603,
+          "active_users": 9459,
+          "page_views": 123190
         },
         {
           "path": "/usdc",
           "section": "usdc",
-          "sessions": 21486,
-          "active_users": 4903,
-          "page_views": 62490
+          "sessions": 21568,
+          "active_users": 4917,
+          "page_views": 62710
         },
         {
           "path": "/usd/uala",
           "section": "usd",
-          "sessions": 16698,
-          "active_users": 13699,
-          "page_views": 22675
+          "sessions": 16738,
+          "active_users": 13709,
+          "page_views": 22713
         },
         {
           "path": "/usd/astropay",
           "section": "usd",
-          "sessions": 13582,
-          "active_users": 12151,
-          "page_views": 67309
+          "sessions": 13587,
+          "active_users": 12154,
+          "page_views": 67317
         },
         {
           "path": "/usd/cocos",
           "section": "usd",
-          "sessions": 13362,
-          "active_users": 12193,
-          "page_views": 16201
+          "sessions": 13375,
+          "active_users": 12197,
+          "page_views": 16235
         },
         {
           "path": "/usd/reba",
           "section": "usd",
-          "sessions": 12418,
-          "active_users": 11943,
-          "page_views": 14446
+          "sessions": 12434,
+          "active_users": 11952,
+          "page_views": 14490
         },
         {
           "path": "/usd/wallbit",
           "section": "usd",
-          "sessions": 12242,
-          "active_users": 12071,
-          "page_views": 13510
+          "sessions": 12245,
+          "active_users": 12073,
+          "page_views": 13516
         },
         {
           "path": "/usd/banco-santander",
@@ -660,16 +660,16 @@
         {
           "path": "/usd/global66",
           "section": "usd",
-          "sessions": 12151,
-          "active_users": 11693,
-          "page_views": 13735
+          "sessions": 12154,
+          "active_users": 11696,
+          "page_views": 13742
         },
         {
           "path": "/usd/plus",
           "section": "usd",
-          "sessions": 11928,
-          "active_users": 11559,
-          "page_views": 13038
+          "sessions": 11933,
+          "active_users": 11563,
+          "page_views": 13050
         },
         {
           "path": "/usd/naranja",
@@ -682,7 +682,7 @@
           "path": "/usd/tiendadolar",
           "section": "usd",
           "sessions": 11248,
-          "active_users": 11107,
+          "active_users": 11108,
           "page_views": 11474
         },
         {
@@ -709,9 +709,9 @@
         {
           "path": "/terminal/usdc",
           "section": "terminal",
-          "sessions": 3447,
+          "sessions": 3492,
           "active_users": 1462,
-          "page_views": 15071
+          "page_views": 15140
         },
         {
           "path": "/terminal",
@@ -723,16 +723,16 @@
         {
           "path": "/btc",
           "section": "btc",
-          "sessions": 2513,
-          "active_users": 1018,
-          "page_views": 7409
+          "sessions": 2529,
+          "active_users": 1024,
+          "page_views": 7459
         },
         {
           "path": "/terminal/usd",
           "section": "terminal",
-          "sessions": 2149,
-          "active_users": 391,
-          "page_views": 5889
+          "sessions": 2180,
+          "active_users": 396,
+          "page_views": 5963
         }
       ]
     }
