@@ -297,6 +297,17 @@
       "logo": "https://www.eluter.com/brand/elutericon.svg"
     },
     {
+      "name": "Exa",
+      "urls": [
+        "https://www.exactly.app/es/?ref=comparadolar"
+      ],
+      "categories": [
+        "USDC"
+      ],
+      "slug": "exa",
+      "logo": "https://api.argentinadatos.com/static/logos/exa.png"
+    },
+    {
       "name": "Fiwind",
       "urls": [
         "https://www.fiwind.io/?ref=comparadolar"
@@ -639,5 +650,5 @@
       "logo": "https://api.argentinadatos.com/static/logos/wise.svg"
     }
   ],
-  "generated_at": "2026-12-18T01:17:22.154Z"
+  "generated_at": "2026-12-19T01:04:18.659Z"
 }
