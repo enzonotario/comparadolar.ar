@@ -10,6 +10,7 @@ import {
   getExchangeSpreadAbs,
 } from "@/lib/exchange-rate-sort";
 import { getProviderDisplayName } from "@/lib/provider-display";
+import { nextTableSortDesc } from "@/lib/table-sort";
 import { withoutStaleQuotes } from "@/lib/quote-freshness";
 import { omitDuplicateWallbitPro } from "@/lib/wallbit-pro";
 
@@ -125,7 +126,8 @@ const columns = computed<TableColumn<ExchangeRate>[]>(() => {
               : "i-lucide-arrow-down-wide-narrow"
             : "i-heroicons-arrows-up-down",
           class: "-mx-2.5",
-          onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
+          onClick: () =>
+            column.toggleSorting(nextTableSortDesc(column.getIsSorted())),
         });
       },
     },
@@ -148,7 +150,13 @@ const columns = computed<TableColumn<ExchangeRate>[]>(() => {
                 : "i-lucide-arrow-down-wide-narrow"
               : "i-heroicons-arrows-up-down",
             class: "-mx-2.5",
-            onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
+            onClick: () =>
+              column.toggleSorting(
+                nextTableSortDesc(
+                  column.getIsSorted(),
+                  activeTab.value === "sell",
+                ),
+              ),
           }),
         );
       },
@@ -175,7 +183,8 @@ const columns = computed<TableColumn<ExchangeRate>[]>(() => {
                 : "i-lucide-arrow-down-wide-narrow"
               : "i-heroicons-arrows-up-down",
             class: "-mx-2.5",
-            onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
+            onClick: () =>
+              column.toggleSorting(nextTableSortDesc(column.getIsSorted())),
           }),
         );
       },

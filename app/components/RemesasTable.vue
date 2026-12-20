@@ -14,6 +14,7 @@ import {
   simulateRemesaPayout,
   type RemesaMetodoRecepcion,
 } from "~/lib/remesas";
+import { nextTableSortDesc } from "~/lib/table-sort";
 import { withHeaderTooltip } from "~/lib/table-header-tooltip";
 import { getDetail, type RemesaRow } from "~/composables/useRemesasRows";
 
@@ -275,7 +276,11 @@ function renderProviderCell(row: RemesaRow) {
   ]);
 }
 
-function createSortableHeader(label: string, fullLabel?: string) {
+function createSortableHeader(
+  label: string,
+  fullLabel?: string,
+  firstDesc = false,
+) {
   return ({ column }: { column: any }) => {
     const isSorted = column.getIsSorted();
     const button = h(UButton, {
@@ -289,7 +294,10 @@ function createSortableHeader(label: string, fullLabel?: string) {
           : "i-lucide-arrow-down-wide-narrow"
         : "i-lucide-arrow-up-down",
       class: "-mx-1 px-1 text-xs font-semibold",
-      onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
+      onClick: () =>
+        column.toggleSorting(
+          nextTableSortDesc(column.getIsSorted(), firstDesc),
+        ),
     });
     return withHeaderTooltip(button, fullLabel);
   };
@@ -466,14 +474,20 @@ const sortedFilteredRows = computed(() => {
 });
 
 const sortableColumns = computed(() => [
-  ...(isSimulating.value ? [{ id: "arsFinalSort", label: "Te quedan" }] : []),
-  { id: "vendesASort", label: RATE_DISPLAY.bid.label },
-  { id: "retiroArsSort", label: "Retiro ARS" },
-  { id: "costoRecibirPagosSort", label: "Recibir pagos" },
-  { id: "costoMantenimientoTarjetaSort", label: "Mant. tarjeta" },
-  { id: "costoTarjetaSort", label: "Uso tarjeta" },
-  { id: "averageRating", label: "Rating" },
-  { id: "displayName", label: "Nombre" },
+  ...(isSimulating.value
+    ? [{ id: "arsFinalSort", label: "Te quedan", firstDesc: true }]
+    : []),
+  { id: "vendesASort", label: RATE_DISPLAY.bid.label, firstDesc: true },
+  { id: "retiroArsSort", label: "Retiro ARS", firstDesc: false },
+  { id: "costoRecibirPagosSort", label: "Recibir pagos", firstDesc: false },
+  {
+    id: "costoMantenimientoTarjetaSort",
+    label: "Mant. tarjeta",
+    firstDesc: false,
+  },
+  { id: "costoTarjetaSort", label: "Uso tarjeta", firstDesc: false },
+  { id: "averageRating", label: "Rating", firstDesc: true },
+  { id: "displayName", label: "Nombre", firstDesc: false },
 ]);
 
 const activeSortColumn = ref(
@@ -484,7 +498,10 @@ const activeSortColumn = ref(
 const activeSortDesc = ref(sorting.value[0]?.desc ?? true);
 
 watch(activeSortColumn, (col) => {
-  sorting.value = [{ id: col.id, desc: activeSortDesc.value }];
+  if (sorting.value[0]?.id === col.id) return;
+  const desc = col.firstDesc ?? false;
+  activeSortDesc.value = desc;
+  sorting.value = [{ id: col.id, desc }];
 });
 
 watch(activeSortDesc, (desc) => {
@@ -520,7 +537,7 @@ const columns = computed<TableColumn<SimulatedRemesaRow>[]>(() => [
   },
   {
     accessorKey: "cuentaPropia",
-    header: createSortableHeader("Propia", "Cuenta propia"),
+    header: createSortableHeader("Propia", "Cuenta propia", true),
     cell: ({ row }) =>
       renderBooleanCell(
         row.original.cuentaPropia,
@@ -529,7 +546,7 @@ const columns = computed<TableColumn<SimulatedRemesaRow>[]>(() => [
   },
   {
     accessorKey: "inversiones",
-    header: createSortableHeader("Invers.", "Inversiones"),
+    header: createSortableHeader("Invers.", "Inversiones", true),
     cell: ({ row }) =>
       renderBooleanCell(
         row.original.inversiones,
@@ -538,7 +555,11 @@ const columns = computed<TableColumn<SimulatedRemesaRow>[]>(() => [
   },
   {
     accessorKey: "tarjetaUsa",
-    header: createSortableHeader("Tarjeta USA", "Tarjeta de Estados Unidos"),
+    header: createSortableHeader(
+      "Tarjeta USA",
+      "Tarjeta de Estados Unidos",
+      true,
+    ),
     cell: ({ row }) =>
       renderBooleanCell(
         row.original.tarjetaUsa,
@@ -593,12 +614,12 @@ const columns = computed<TableColumn<SimulatedRemesaRow>[]>(() => [
   },
   {
     accessorKey: "vendesASort",
-    header: createSortableHeader(RATE_DISPLAY.bid.label),
+    header: createSortableHeader(RATE_DISPLAY.bid.label, undefined, true),
     cell: ({ row }) => renderVendesACell(row.original),
   },
   {
     accessorKey: "arsFinalSort",
-    header: createSortableHeader("Te quedan"),
+    header: createSortableHeader("Te quedan", undefined, true),
     cell: ({ row }) => renderArsFinalCell(row.original),
   },
   {
@@ -621,7 +642,7 @@ const columns = computed<TableColumn<SimulatedRemesaRow>[]>(() => [
   },
   {
     accessorKey: "averageRating",
-    header: createSortableHeader("Rating", "Rating promedio"),
+    header: createSortableHeader("Rating", "Rating promedio", true),
     cell: ({ row }) =>
       h(
         "span",

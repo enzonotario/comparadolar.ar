@@ -16,6 +16,7 @@ import { getProviderConditions } from "@/lib/provider-conditions";
 import { getResizedImageUrl } from "@/lib/image-url";
 import { withoutStaleQuotes } from "@/lib/quote-freshness";
 import { isProviderOffHours } from "@/lib/trading-hours";
+import { nextTableSortDesc } from "@/lib/table-sort";
 
 interface Props {
   currency: CurrencyType;
@@ -271,7 +272,8 @@ const columns: TableColumn<any>[] = [
               : "i-lucide-arrow-down-wide-narrow"
             : "i-lucide-arrow-up-down",
           class: "-ml-auto",
-          onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
+          onClick: () =>
+            column.toggleSorting(nextTableSortDesc(column.getIsSorted())),
         }),
       ]);
     },
@@ -292,7 +294,8 @@ const columns: TableColumn<any>[] = [
               : "i-lucide-arrow-down-wide-narrow"
             : "i-lucide-arrow-up-down",
           class: "-ml-auto",
-          onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
+          onClick: () =>
+            column.toggleSorting(nextTableSortDesc(column.getIsSorted(), true)),
         }),
       ]);
     },
@@ -313,7 +316,8 @@ const columns: TableColumn<any>[] = [
               : "i-lucide-arrow-down-wide-narrow"
             : "i-lucide-arrow-up-down",
           class: "-ml-auto",
-          onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
+          onClick: () =>
+            column.toggleSorting(nextTableSortDesc(column.getIsSorted())),
         }),
       ]);
     },
@@ -334,7 +338,8 @@ const columns: TableColumn<any>[] = [
               : "i-lucide-arrow-down-wide-narrow"
             : "i-lucide-arrow-up-down",
           class: "-ml-auto",
-          onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
+          onClick: () =>
+            column.toggleSorting(nextTableSortDesc(column.getIsSorted())),
         }),
       ]);
     },
@@ -475,11 +480,11 @@ const isLoading = computed(
 );
 
 const sortableColumns = [
-  { id: "spreadPercentage", label: "Spread %" },
-  { id: "spread", label: RATE_LABELS.spread },
-  { id: "ask", label: RATE_LABELS.ask },
-  { id: "bid", label: RATE_LABELS.bid },
-  { id: "name", label: "Proveedor" },
+  { id: "spreadPercentage", label: "Spread %", firstDesc: false },
+  { id: "spread", label: RATE_LABELS.spread, firstDesc: false },
+  { id: "ask", label: RATE_LABELS.ask, firstDesc: false },
+  { id: "bid", label: RATE_LABELS.bid, firstDesc: true },
+  { id: "name", label: "Proveedor", firstDesc: false },
 ] as const;
 
 const activeSortColumn = ref(
@@ -490,7 +495,10 @@ const activeSortColumn = ref(
 const activeSortDesc = ref(sorting.value[0]?.desc ?? false);
 
 watch(activeSortColumn, (col) => {
-  sorting.value = [{ id: col.id, desc: activeSortDesc.value }];
+  if (sorting.value[0]?.id === col.id) return;
+  const desc = col.firstDesc ?? false;
+  activeSortDesc.value = desc;
+  sorting.value = [{ id: col.id, desc }];
 });
 
 watch(activeSortDesc, (desc) => {
