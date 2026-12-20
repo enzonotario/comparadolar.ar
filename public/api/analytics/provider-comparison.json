@@ -14,8 +14,8 @@
   {
     "provider": "ARQ",
     "event_type": "provider_click",
-    "total_clicks": 3744,
-    "avg_daily_clicks": 11.7
+    "total_clicks": 3747,
+    "avg_daily_clicks": 11.67
   },
   {
     "provider": "Plus Inversiones",
@@ -44,8 +44,8 @@
   {
     "provider": "Cocos Bank",
     "event_type": "provider_click",
-    "total_clicks": 1430,
-    "avg_daily_clicks": 17.02
+    "total_clicks": 1449,
+    "avg_daily_clicks": 17.05
   },
   {
     "provider": "Balanz",
@@ -56,7 +56,7 @@
   {
     "provider": "Reba",
     "event_type": "provider_click",
-    "total_clicks": 1277,
+    "total_clicks": 1278,
     "avg_daily_clicks": 6.62
   },
   {
@@ -68,8 +68,8 @@
   {
     "provider": "Cafecito",
     "event_type": "click",
-    "total_clicks": 1190,
-    "avg_daily_clicks": 4.74
+    "total_clicks": 1191,
+    "avg_daily_clicks": 4.73
   },
   {
     "provider": "Global 66",
@@ -98,8 +98,8 @@
   {
     "provider": "Plus Crypto",
     "event_type": "provider_click",
-    "total_clicks": 854,
-    "avg_daily_clicks": 5.21
+    "total_clicks": 858,
+    "avg_daily_clicks": 5.2
   },
   {
     "provider": "Ualá",
@@ -176,8 +176,8 @@
   {
     "provider": "Cocos",
     "event_type": "provider_click",
-    "total_clicks": 448,
-    "avg_daily_clicks": 2.29
+    "total_clicks": 449,
+    "avg_daily_clicks": 2.28
   },
   {
     "provider": "Usdc",
@@ -230,20 +230,20 @@
   {
     "provider": "Astropay",
     "event_type": "provider_click",
-    "total_clicks": 259,
-    "avg_daily_clicks": 1.8
-  },
-  {
-    "provider": "P2P.me",
-    "event_type": "provider_click",
-    "total_clicks": 254,
-    "avg_daily_clicks": 2.12
+    "total_clicks": 262,
+    "avg_daily_clicks": 1.81
   },
   {
     "provider": "Eluter",
     "event_type": "provider_click",
-    "total_clicks": 254,
-    "avg_daily_clicks": 3.63
+    "total_clicks": 256,
+    "avg_daily_clicks": 3.61
+  },
+  {
+    "provider": "P2P.me",
+    "event_type": "provider_click",
+    "total_clicks": 255,
+    "avg_daily_clicks": 2.11
   },
   {
     "provider": "Ripio",
@@ -260,8 +260,8 @@
   {
     "provider": "Satoshi Tango",
     "event_type": "provider_click",
-    "total_clicks": 224,
-    "avg_daily_clicks": 2.09
+    "total_clicks": 225,
+    "avg_daily_clicks": 2.08
   },
   {
     "provider": "Banco Bica",
@@ -296,8 +296,8 @@
   {
     "provider": "Brubank",
     "event_type": "provider_click",
-    "total_clicks": 194,
-    "avg_daily_clicks": 3.59
+    "total_clicks": 195,
+    "avg_daily_clicks": 3.61
   },
   {
     "provider": "Macro",
@@ -362,8 +362,8 @@
   {
     "provider": "GrabrFi",
     "event_type": "provider_click",
-    "total_clicks": 122,
-    "avg_daily_clicks": 2.77
+    "total_clicks": 123,
+    "avg_daily_clicks": 2.73
   },
   {
     "provider": "Bbva",
@@ -410,8 +410,8 @@
   {
     "provider": "Binance",
     "event_type": "provider_click",
-    "total_clicks": 98,
-    "avg_daily_clicks": 1.23
+    "total_clicks": 99,
+    "avg_daily_clicks": 1.22
   },
   {
     "provider": "Banco Ciudad",
@@ -542,8 +542,8 @@
   {
     "provider": "Vita Wallet",
     "event_type": "provider_click",
-    "total_clicks": 22,
-    "avg_daily_clicks": 7.33
+    "total_clicks": 23,
+    "avg_daily_clicks": 5.75
   },
   {
     "provider": "Banco Comafi",
@@ -630,6 +630,12 @@
     "avg_daily_clicks": 1.33
   },
   {
+    "provider": "Caipi",
+    "event_type": "provider_click",
+    "total_clicks": 4,
+    "avg_daily_clicks": 1
+  },
+  {
     "provider": "Install.apicommons.org",
     "event_type": "click",
     "total_clicks": 4,
@@ -643,12 +649,6 @@
   },
   {
     "provider": "Banco Columbia",
-    "event_type": "provider_click",
-    "total_clicks": 3,
-    "avg_daily_clicks": 1
-  },
-  {
-    "provider": "Caipi",
     "event_type": "provider_click",
     "total_clicks": 3,
     "avg_daily_clicks": 1
@@ -727,6 +727,12 @@
   },
   {
     "provider": "Peanut",
+    "event_type": "provider_click",
+    "total_clicks": 1,
+    "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Exa",
     "event_type": "provider_click",
     "total_clicks": 1,
     "avg_daily_clicks": 1

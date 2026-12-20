@@ -1,13 +1,24 @@
 [
   {
+    "date": "20261219",
+    "categories": {
+      "USDC": 5,
+      "USDT": 1,
+      "Dólar": 27,
+      "Página Amiga": 1
+    },
+    "total": 34
+  },
+  {
     "date": "20261218",
     "categories": {
-      "Dólar": 104,
+      "Sponsors y recursos externos": 1,
+      "Dólar": 110,
       "Página Amiga": 5,
-      "USDT": 4,
-      "USDC": 4
+      "USDT": 5,
+      "USDC": 5
     },
-    "total": 117
+    "total": 126
   },
   {
     "date": "20261217",
@@ -326,15 +337,5 @@
       "USDT": 5
     },
     "total": 215
-  },
-  {
-    "date": "20261119",
-    "categories": {
-      "Dólar": 150,
-      "Página Amiga": 4,
-      "USDC": 13,
-      "USDT": 4
-    },
-    "total": 171
   }
 ]
