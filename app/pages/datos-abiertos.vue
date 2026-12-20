@@ -63,7 +63,10 @@ import {
   eventTypeLabel,
   mergeEventTypeTotals,
   formatYmd,
+  OPEN_DATA_ENDPOINTS,
+  openDataEndpointUrl,
 } from "~/lib/open-data-analytics";
+import { jsonLdScript, openDataDatasetJsonLd } from "~/lib/json-ld";
 
 definePageMeta({
   layout: "datos-abiertos",
@@ -74,6 +77,12 @@ useStaticPage({
     "Datos Abiertos: visitas y clics a bancos, exchanges y billeteras | ComparaDólar",
   description:
     "Estadísticas públicas de ComparaDólar: visitas al sitio y clics hacia bancos, exchanges, billeteras y plataformas de remesas, por día, sección y proveedor. Se actualizan todos los días.",
+});
+
+useHead({
+  script: [
+    jsonLdScript(openDataDatasetJsonLd(OPEN_DATA_ENDPOINTS, openDataEndpointUrl)),
+  ],
 });
 
 const { data, loading, error, refresh } = useOpenDataAnalytics();
@@ -1101,8 +1110,9 @@ await useOpenDataOgImage();
             <p class="text-sm text-muted">
               Todos los datos de esta página están disponibles como archivos
               JSON públicos, sin autenticación. Las fechas usan el formato
-              <code>AAAAMMDD</code>. Se regeneran una vez por día; si los usás,
-              citá a ComparaDólar.ar como fuente.
+              <code>AAAAMMDD</code>. Se regeneran una vez por día. Las
+              condiciones de uso y la cita están en
+              <a href="/uso" class="underline">Uso de los datos</a>.
             </p>
           </div>
         </template>

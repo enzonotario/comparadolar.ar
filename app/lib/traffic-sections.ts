@@ -24,7 +24,7 @@ export const TRAFFIC_SECTIONS = {
   mcp: { label: "MCP / IA", icon: "i-lucide-bot" },
   sumarse: { label: "Sumarse", icon: "i-lucide-user-plus" },
   institucional: {
-    label: "Acerca de, contacto y privacidad",
+    label: "Acerca de, contacto, privacidad y uso de datos",
     icon: "i-lucide-info",
   },
   otras: { label: "Otras páginas" },
@@ -32,7 +32,7 @@ export const TRAFFIC_SECTIONS = {
 
 export type TrafficSectionKey = keyof typeof TRAFFIC_SECTIONS;
 
-const INSTITUTIONAL = new Set(["about", "contact", "privacy"]);
+const INSTITUTIONAL = new Set(["about", "contact", "privacy", "uso"]);
 
 const CURRENCY_SECTIONS = new Set([
   "usd",

@@ -56,6 +56,11 @@ export async function getSitemapUrls() {
     changefreq: "monthly",
     priority: 0.5,
   });
+  urls.push({
+    loc: "/uso",
+    changefreq: "monthly",
+    priority: 0.5,
+  });
 
   for (const currency of currencies) {
     // Rutas de índice de moneda

@@ -30,6 +30,7 @@ const columns: FooterColumn[] = [
       { label: "Acerca de", to: "/about" },
       { label: "Contacto", to: "/contact" },
       { label: "Privacidad", to: "/privacy" },
+      { label: "Uso de los datos", to: "/uso" },
       { label: "Sumarse", to: "/sumarse" },
       { label: "MCP / IA", to: "/mcp" },
       { label: "Datos abiertos", to: "/datos-abiertos" },

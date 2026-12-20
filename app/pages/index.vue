@@ -1,8 +1,14 @@
 <script setup lang="ts">
+import { jsonLdScript, quotesDatasetJsonLd } from "~/lib/json-ld";
+
 const { currency } = await useCompareFiatPage({
   currency: "usd",
   title: getCompareHomeTitle(),
   show24x7Filter: true,
+});
+
+useHead({
+  script: [jsonLdScript(quotesDatasetJsonLd())],
 });
 </script>
 
