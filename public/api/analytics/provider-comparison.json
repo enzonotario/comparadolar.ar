@@ -44,20 +44,20 @@
   {
     "provider": "Cocos Bank",
     "event_type": "provider_click",
-    "total_clicks": 1449,
-    "avg_daily_clicks": 17.05
+    "total_clicks": 1459,
+    "avg_daily_clicks": 16.97
   },
   {
     "provider": "Balanz",
     "event_type": "provider_click",
-    "total_clicks": 1285,
-    "avg_daily_clicks": 9.31
+    "total_clicks": 1287,
+    "avg_daily_clicks": 9.26
   },
   {
     "provider": "Reba",
     "event_type": "provider_click",
-    "total_clicks": 1278,
-    "avg_daily_clicks": 6.62
+    "total_clicks": 1279,
+    "avg_daily_clicks": 6.59
   },
   {
     "provider": "Fiwind",
@@ -98,14 +98,14 @@
   {
     "provider": "Plus Crypto",
     "event_type": "provider_click",
-    "total_clicks": 858,
-    "avg_daily_clicks": 5.2
+    "total_clicks": 859,
+    "avg_daily_clicks": 5.21
   },
   {
     "provider": "Ualá",
     "event_type": "provider_click",
-    "total_clicks": 849,
-    "avg_daily_clicks": 3.19
+    "total_clicks": 850,
+    "avg_daily_clicks": 3.18
   },
   {
     "provider": "X (Twitter)",
@@ -224,8 +224,8 @@
   {
     "provider": "Fiwind",
     "event_type": "provider_click",
-    "total_clicks": 263,
-    "avg_daily_clicks": 1.99
+    "total_clicks": 264,
+    "avg_daily_clicks": 1.98
   },
   {
     "provider": "Astropay",
@@ -236,8 +236,8 @@
   {
     "provider": "Eluter",
     "event_type": "provider_click",
-    "total_clicks": 256,
-    "avg_daily_clicks": 3.61
+    "total_clicks": 258,
+    "avg_daily_clicks": 3.58
   },
   {
     "provider": "P2P.me",
@@ -260,7 +260,7 @@
   {
     "provider": "Satoshi Tango",
     "event_type": "provider_click",
-    "total_clicks": 225,
+    "total_clicks": 227,
     "avg_daily_clicks": 2.08
   },
   {
@@ -348,16 +348,16 @@
     "avg_daily_clicks": 2.45
   },
   {
+    "provider": "LB Finanzas",
+    "event_type": "provider_click",
+    "total_clicks": 130,
+    "avg_daily_clicks": 2.17
+  },
+  {
     "provider": "Plus Crypto",
     "event_type": "click",
     "total_clicks": 129,
     "avg_daily_clicks": 2.02
-  },
-  {
-    "provider": "LB Finanzas",
-    "event_type": "provider_click",
-    "total_clicks": 129,
-    "avg_daily_clicks": 2.19
   },
   {
     "provider": "GrabrFi",
@@ -402,16 +402,16 @@
     "avg_daily_clicks": 1.91
   },
   {
+    "provider": "Binance",
+    "event_type": "provider_click",
+    "total_clicks": 100,
+    "avg_daily_clicks": 1.22
+  },
+  {
     "provider": "Belo",
     "event_type": "click",
     "total_clicks": 99,
     "avg_daily_clicks": 2.15
-  },
-  {
-    "provider": "Binance",
-    "event_type": "provider_click",
-    "total_clicks": 99,
-    "avg_daily_clicks": 1.22
   },
   {
     "provider": "Banco Ciudad",
@@ -542,8 +542,8 @@
   {
     "provider": "Vita Wallet",
     "event_type": "provider_click",
-    "total_clicks": 23,
-    "avg_daily_clicks": 5.75
+    "total_clicks": 24,
+    "avg_daily_clicks": 4.8
   },
   {
     "provider": "Banco Comafi",
@@ -618,6 +618,12 @@
     "avg_daily_clicks": 1
   },
   {
+    "provider": "Install.apicommons.org",
+    "event_type": "click",
+    "total_clicks": 5,
+    "avg_daily_clicks": 2.5
+  },
+  {
     "provider": "Bbva",
     "event_type": "provider_click",
     "total_clicks": 4,
@@ -636,12 +642,6 @@
     "avg_daily_clicks": 1
   },
   {
-    "provider": "Install.apicommons.org",
-    "event_type": "click",
-    "total_clicks": 4,
-    "avg_daily_clicks": 4
-  },
-  {
     "provider": "Banco Macro",
     "event_type": "provider_click",
     "total_clicks": 3,
@@ -652,6 +652,12 @@
     "event_type": "provider_click",
     "total_clicks": 3,
     "avg_daily_clicks": 1
+  },
+  {
+    "provider": "Exa",
+    "event_type": "provider_click",
+    "total_clicks": 3,
+    "avg_daily_clicks": 1.5
   },
   {
     "provider": "Banco Santander",
@@ -727,12 +733,6 @@
   },
   {
     "provider": "Peanut",
-    "event_type": "provider_click",
-    "total_clicks": 1,
-    "avg_daily_clicks": 1
-  },
-  {
-    "provider": "Exa",
     "event_type": "provider_click",
     "total_clicks": 1,
     "avg_daily_clicks": 1
