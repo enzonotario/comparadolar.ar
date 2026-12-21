@@ -195,16 +195,6 @@ const kpis = computed<OpenDataKpi[]>(() => {
       color: KPI_COLORS.clicks,
     },
   ];
-  const events = clicksView.value?.window.total_events;
-  if (events != null) {
-    items.push({
-      label: "Eventos registrados",
-      value: formatNumber(events),
-      hint: "Antes de quitar duplicados",
-      icon: "i-lucide-list",
-      color: KPI_COLORS.clicks,
-    });
-  }
   items.push({
     label: "Días con datos",
     value: formatNumber(summary.days_tracked),
@@ -696,7 +686,7 @@ await useOpenDataOgImage();
       </UCard>
 
       <div v-else class="space-y-4">
-        <div class="grid grid-cols-2 gap-2 lg:grid-cols-3">
+        <div class="grid grid-cols-2 gap-2">
           <OpenDataKpiCard v-for="kpi in kpis" :key="kpi.label" :kpi="kpi" />
         </div>
 
