@@ -75,27 +75,6 @@ export interface CategoryTotal {
   top_providers: Array<{ provider: string; clicks: number }>;
 }
 
-export interface EventTypeStatRow {
-  event_name: AnalyticsEventType;
-  has_category: "con_categoria" | "sin_categoria";
-  total_clicks: number;
-  unique_providers: number;
-  days_tracked: number;
-}
-
-export interface EventTypeStats {
-  legacy: EventTypeStatRow[];
-  new_events: EventTypeStatRow[];
-  summary: {
-    total_legacy: number;
-    total_new: number;
-    total_events?: number;
-    deduplicated_total?: number;
-    with_category: number;
-    without_category: number;
-  };
-}
-
 export interface ProviderComparisonRow {
   provider: string;
   event_type: AnalyticsEventType;
@@ -350,53 +329,6 @@ export function openDataEndpointUrl(file: string): string {
   return `${OPEN_DATA_SITE_URL}${openDataEndpointPath(file)}`;
 }
 
-const EVENT_TYPE_LABELS: Record<string, string> = {
-  click: "Clic saliente (automático de GA)",
-  provider_click: "Clic a proveedor",
-};
-
-/** Sponsor clicks are provider clicks (`sponsor_click` only appears in older JSON). */
-export function reportedEventType(eventType: string): string {
-  return eventType === "sponsor_click" ? "provider_click" : eventType;
-}
-
-/** Sums totals of the same reported event type (`sponsor_click` into `provider_click`). */
-export function mergeEventTypeTotals(
-  rows: readonly EventTypeTotal[],
-): EventTypeTotal[] {
-  const totals = new Map<string, number>();
-  for (const row of rows) {
-    const type = reportedEventType(row.event_type);
-    totals.set(type, (totals.get(type) ?? 0) + Number(row.total_clicks || 0));
-  }
-  return [...totals.entries()].map(([event_type, total_clicks]) => ({
-    event_type,
-    total_clicks,
-  }));
-}
-
-/**
- * Labels for deduplicated click sources (daily trend, provider comparison): there `click`
- * only holds the automatic clicks in excess of the site's own events.
- */
-const CLICK_SOURCE_LABELS: Record<string, string> = {
-  ...EVENT_TYPE_LABELS,
-  click: "Solo automático de GA",
-};
-
-/** Fixed order so each event type keeps its color across charts. */
-export const EVENT_TYPE_ORDER = ["click", "provider_click"] as const;
-
-/** Label for raw event counts. */
-export function eventTypeLabel(eventType: string): string {
-  return EVENT_TYPE_LABELS[eventType] ?? eventType;
-}
-
-/** Label for a deduplicated click source. */
-export function clickSourceLabel(source: string): string {
-  return CLICK_SOURCE_LABELS[source] ?? source;
-}
-
 /** `20261212` → `2026-12-12`. Returns the input unchanged when it is not `YYYYMMDD`. */
 export function ymdToIso(ymd: string): string {
   const match = /^(\d{4})(\d{2})(\d{2})$/.exec(ymd);
@@ -432,40 +364,25 @@ function addIsoDays(iso: string, days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
-export function buildDailyEventSeries(rows: DailyTrendRow[]): {
-  points: SeriesPoint[];
-  series: string[];
-} {
+export const DAILY_TOTAL_LABEL = "Clics";
+
+/**
+ * One series with the deduplicated clicks of each day: the rows split the total by
+ * source (`click` only holds the automatic clicks in excess of the site's own events),
+ * so their sum per date is the deduplicated total.
+ */
+export function buildDailyTotalSeries(
+  rows: DailyTrendRow[],
+  label = DAILY_TOTAL_LABEL,
+): { points: SeriesPoint[]; series: string[] } {
   const totals = new Map<string, number>();
   for (const row of rows) {
-    const key = `${row.date}|${reportedEventType(row.event_type)}`;
-    totals.set(key, (totals.get(key) ?? 0) + Number(row.clicks || 0));
+    totals.set(row.date, (totals.get(row.date) ?? 0) + Number(row.clicks || 0));
   }
-
-  const present = new Set(
-    rows.map((row) => reportedEventType(String(row.event_type))),
-  );
-  const ordered = [
-    ...EVENT_TYPE_ORDER.filter((type) => present.has(type)),
-    ...[...present].filter(
-      (type) => !(EVENT_TYPE_ORDER as readonly string[]).includes(type),
-    ),
-  ];
-
-  const points: SeriesPoint[] = [...totals.entries()].map(([key, value]) => {
-    const [date, eventType] = key.split("|") as [string, string];
-    return { date: ymdToIso(date), series: clickSourceLabel(eventType), value };
-  });
-
-  return {
-    points: points.sort(
-      (a, b) =>
-        a.date.localeCompare(b.date) ||
-        ordered.findIndex((t) => clickSourceLabel(t) === a.series) -
-          ordered.findIndex((t) => clickSourceLabel(t) === b.series),
-    ),
-    series: ordered.map(clickSourceLabel),
-  };
+  const points = [...totals.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([date, value]) => ({ date: ymdToIso(date), series: label, value }));
+  return { points, series: points.length ? [label] : [] };
 }
 
 export const OTHER_CATEGORIES_LABEL = "Resto de categorías";
@@ -512,38 +429,6 @@ export function buildDailyCategorySeries(
   }
 
   return { points, series };
-}
-
-export interface ProviderComparisonEntry {
-  provider: string;
-  total: number;
-  byEventType: Record<string, number>;
-}
-
-/**
- * Merges rows that map to the same provider name (several URLs can resolve
- * to one provider) and sorts by total clicks.
- */
-export function aggregateProviderComparison(
-  rows: ProviderComparisonRow[],
-  limit = 15,
-): ProviderComparisonEntry[] {
-  const byProvider = new Map<string, ProviderComparisonEntry>();
-  for (const row of rows) {
-    const entry = byProvider.get(row.provider) ?? {
-      provider: row.provider,
-      total: 0,
-      byEventType: {},
-    };
-    const clicks = Number(row.total_clicks || 0);
-    entry.total += clicks;
-    const type = reportedEventType(row.event_type);
-    entry.byEventType[type] = (entry.byEventType[type] ?? 0) + clicks;
-    byProvider.set(row.provider, entry);
-  }
-  return [...byProvider.values()]
-    .sort((a, b) => b.total - a.total)
-    .slice(0, limit);
 }
 
 /**

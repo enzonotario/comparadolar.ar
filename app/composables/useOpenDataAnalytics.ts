@@ -4,8 +4,6 @@ import {
   type CategoryTotal,
   type DailyCategoryRow,
   type DailyTrendRow,
-  type EventTypeStats,
-  type ProviderComparisonRow,
   type ProviderTotal,
   type ProviderTrendRow,
   type TopProvider,
@@ -43,8 +41,6 @@ export interface OpenDataAnalytics {
   dailyTrendByCategory: DailyCategoryRow[];
   clicksByCategory: CategoryTotal[];
   clicksByProvider: ProviderTotal[];
-  eventTypeStats: EventTypeStats | null;
-  providerComparison: ProviderComparisonRow[];
   topProviders: TopProvider[];
   topProvidersByCategory: TopProvidersByCategory;
   byWindow: ClicksByWindow | null;
@@ -92,8 +88,6 @@ export function useOpenDataAnalytics() {
         dailyTrendByCategory,
         clicksByCategory,
         clicksByProvider,
-        eventTypeStats,
-        providerComparison,
         topProviders,
         topProvidersByCategory,
         byWindow,
@@ -107,11 +101,6 @@ export function useOpenDataAnalytics() {
         ),
         fetchOptionalFile<CategoryTotal[]>("clicks-by-category.json", isArray),
         fetchOptionalFile<ProviderTotal[]>("clicks-by-provider.json", isArray),
-        fetchOptionalFile<EventTypeStats>("event-type-stats.json", isObject),
-        fetchOptionalFile<ProviderComparisonRow[]>(
-          "provider-comparison.json",
-          isArray,
-        ),
         fetchOptionalFile<TopProvider[]>("top-providers.json", isArray),
         fetchOptionalFile<TopProvidersByCategory>(
           "top-providers-by-category.json",
@@ -127,8 +116,6 @@ export function useOpenDataAnalytics() {
         dailyTrendByCategory: dailyTrendByCategory ?? [],
         clicksByCategory: clicksByCategory ?? [],
         clicksByProvider: clicksByProvider ?? [],
-        eventTypeStats,
-        providerComparison: providerComparison ?? [],
         topProviders: topProviders ?? [],
         topProvidersByCategory: topProvidersByCategory ?? {},
         byWindow,
