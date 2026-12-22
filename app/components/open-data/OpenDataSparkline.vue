@@ -176,6 +176,7 @@ onClickOutside(root, () => {
   z-index: 10;
   pointer-events: none;
   white-space: nowrap;
+  width: max-content;
   padding: var(--ts-chart-tooltip-padding, 0.4rem 0.55rem);
   border: var(
     --ts-chart-tooltip-border,
@@ -195,7 +196,7 @@ onClickOutside(root, () => {
 
 .sparkline-tooltip .ts-chart-tooltip__row {
   display: grid;
-  grid-template-columns: 0.55rem minmax(0, 1fr) auto;
+  grid-template-columns: 0.55rem auto auto;
   align-items: center;
   column-gap: 0.4rem;
 }
