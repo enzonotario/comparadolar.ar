@@ -208,6 +208,11 @@ describe("kpiTrend", () => {
     expect(trend?.describe({ key: "20261211", value: 2 })).toBe(
       "11/12/2026: 2",
     );
+    expect(trend?.tooltip({ key: "20261211", value: 2 })).toEqual({
+      title: "11/12/2026",
+      label: "Usuarios",
+      value: "2",
+    });
     expect(
       kpiTrend({ granularity: "month", points: [] }, "Usuarios", String),
     ).toBeNull();
