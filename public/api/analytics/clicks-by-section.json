@@ -2,12 +2,12 @@
   {
     "section": "dolar",
     "label": "Dólar",
-    "total_clicks": 48211,
+    "total_clicks": 48300,
     "provider_count": 63,
     "categories": [
       {
         "category": "Dólar",
-        "total_clicks": 48066
+        "total_clicks": 48155
       },
       {
         "category": "Dólar CCL",
@@ -17,7 +17,7 @@
     "top_providers": [
       {
         "provider": "Plus",
-        "clicks": 10219
+        "clicks": 10222
       },
       {
         "provider": "Cocos",
@@ -29,7 +29,7 @@
       },
       {
         "provider": "Tienda Dólar",
-        "clicks": 3054
+        "clicks": 3063
       },
       {
         "provider": "Wallbit",
@@ -40,18 +40,18 @@
   {
     "section": "paginas-amigas",
     "label": "Páginas amigas",
-    "total_clicks": 17882,
+    "total_clicks": 17887,
     "provider_count": 10,
     "categories": [
       {
         "category": "Página Amiga",
-        "total_clicks": 17882
+        "total_clicks": 17887
       }
     ],
     "top_providers": [
       {
         "provider": "comparatasas.ar",
-        "clicks": 6564
+        "clicks": 6566
       },
       {
         "provider": "dolarito.ar",
@@ -63,7 +63,7 @@
       },
       {
         "provider": "comparapix.ar",
-        "clicks": 1504
+        "clicks": 1505
       },
       {
         "provider": "betece.app",
@@ -74,12 +74,12 @@
   {
     "section": "cripto",
     "label": "Cripto y stablecoins",
-    "total_clicks": 6648,
-    "provider_count": 28,
+    "total_clicks": 6656,
+    "provider_count": 29,
     "categories": [
       {
         "category": "USDC",
-        "total_clicks": 4797
+        "total_clicks": 4805
       },
       {
         "category": "USDT",
@@ -97,7 +97,7 @@
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 3892
+        "clicks": 3895
       },
       {
         "provider": "Plus Crypto",
@@ -105,7 +105,7 @@
       },
       {
         "provider": "P2P.me",
-        "clicks": 461
+        "clicks": 462
       },
       {
         "provider": "Satoshi Tango",
@@ -154,22 +154,22 @@
   {
     "section": "remesas",
     "label": "Remesas",
-    "total_clicks": 72,
+    "total_clicks": 73,
     "provider_count": 11,
     "categories": [
       {
         "category": "Remesas",
-        "total_clicks": 72
+        "total_clicks": 73
       }
     ],
     "top_providers": [
       {
-        "provider": "Cocos",
+        "provider": "ARQ",
         "clicks": 16
       },
       {
-        "provider": "ARQ",
-        "clicks": 15
+        "provider": "Cocos",
+        "clicks": 16
       },
       {
         "provider": "Global 66",

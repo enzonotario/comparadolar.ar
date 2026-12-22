@@ -1,102 +1,102 @@
 {
-  "start_date": "20261121",
-  "end_date": "20261220",
+  "start_date": "20261122",
+  "end_date": "20261221",
   "rows": [
     {
       "key": "returning",
-      "active_users": 12438,
-      "sessions": 111565,
-      "page_views": 256220
+      "active_users": 12568,
+      "sessions": 114196,
+      "page_views": 261758
     },
     {
       "key": "(not set)",
       "active_users": 0,
-      "sessions": 27727,
-      "page_views": 24983
+      "sessions": 29236,
+      "page_views": 26348
     },
     {
       "key": "new",
-      "active_users": 18190,
-      "sessions": 17837,
-      "page_views": 40639
+      "active_users": 18378,
+      "sessions": 18086,
+      "page_views": 41110
     }
   ],
   "windows": {
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261214",
-      "end_date": "20261220",
+      "start_date": "20261215",
+      "end_date": "20261221",
       "rows": [
         {
           "key": "returning",
-          "active_users": 4959,
-          "sessions": 26609,
-          "page_views": 57135
+          "active_users": 4952,
+          "sessions": 25655,
+          "page_views": 56410
         },
         {
           "key": "(not set)",
           "active_users": 0,
-          "sessions": 6707,
-          "page_views": 6250
+          "sessions": 7980,
+          "page_views": 7332
         },
         {
           "key": "new",
-          "active_users": 3831,
-          "sessions": 3774,
-          "page_views": 8085
+          "active_users": 3913,
+          "sessions": 3873,
+          "page_views": 8320
         }
       ]
     },
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261121",
-      "end_date": "20261220",
+      "start_date": "20261122",
+      "end_date": "20261221",
       "rows": [
         {
           "key": "returning",
-          "active_users": 12438,
-          "sessions": 111565,
-          "page_views": 256220
+          "active_users": 12568,
+          "sessions": 114196,
+          "page_views": 261758
         },
         {
           "key": "(not set)",
           "active_users": 0,
-          "sessions": 27727,
-          "page_views": 24983
+          "sessions": 29236,
+          "page_views": 26348
         },
         {
           "key": "new",
-          "active_users": 18190,
-          "sessions": 17837,
-          "page_views": 40639
+          "active_users": 18378,
+          "sessions": 18086,
+          "page_views": 41110
         }
       ]
     },
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260922",
-      "end_date": "20261220",
+      "start_date": "20260923",
+      "end_date": "20261221",
       "rows": [
         {
           "key": "returning",
-          "active_users": 20071,
-          "sessions": 223892,
-          "page_views": 492600
+          "active_users": 20144,
+          "sessions": 226087,
+          "page_views": 499135
         },
         {
           "key": "(not set)",
           "active_users": 0,
-          "sessions": 63230,
-          "page_views": 57942
+          "sessions": 64788,
+          "page_views": 59385
         },
         {
           "key": "new",
-          "active_users": 42949,
-          "sessions": 43118,
-          "page_views": 91777
+          "active_users": 43028,
+          "sessions": 43548,
+          "page_views": 92463
         }
       ]
     },
@@ -104,25 +104,25 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261220",
+      "end_date": "20261221",
       "rows": [
         {
           "key": "returning",
-          "active_users": 90027,
-          "sessions": 1256477,
-          "page_views": 2721077
+          "active_users": 90238,
+          "sessions": 1260186,
+          "page_views": 2730717
         },
         {
           "key": "new",
-          "active_users": 385738,
-          "sessions": 385936,
-          "page_views": 611780
+          "active_users": 386263,
+          "sessions": 386583,
+          "page_views": 613234
         },
         {
           "key": "(not set)",
           "active_users": 118,
-          "sessions": 365715,
-          "page_views": 331710
+          "sessions": 367754,
+          "page_views": 333770
         }
       ]
     }
