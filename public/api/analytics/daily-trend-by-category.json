@@ -1,15 +1,27 @@
 [
   {
+    "date": "20261223",
+    "categories": {
+      "Página Amiga": 4,
+      "USDC": 12,
+      "Dólar": 67,
+      "Bitcoin": 1,
+      "USDT": 5,
+      "Remesas": 1
+    },
+    "total": 90
+  },
+  {
     "date": "20261222",
     "categories": {
-      "USDC": 32,
+      "USDC": 36,
       "Página Amiga": 4,
-      "USDT": 4,
-      "Dólar": 87,
+      "USDT": 8,
+      "Dólar": 94,
       "Bitcoin": 1,
       "Ethereum": 2
     },
-    "total": 130
+    "total": 145
   },
   {
     "date": "20261221",
@@ -326,17 +338,5 @@
       "USDT": 10
     },
     "total": 259
-  },
-  {
-    "date": "20261123",
-    "categories": {
-      "Página Amiga": 33,
-      "USDC": 10,
-      "Sponsors y recursos externos": 1,
-      "Dólar": 66,
-      "USDT": 12,
-      "Remesas": 2
-    },
-    "total": 124
   }
 ]

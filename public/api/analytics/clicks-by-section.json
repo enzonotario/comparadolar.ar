@@ -2,12 +2,12 @@
   {
     "section": "dolar",
     "label": "Dólar",
-    "total_clicks": 48392,
+    "total_clicks": 48466,
     "provider_count": 63,
     "categories": [
       {
         "category": "Dólar",
-        "total_clicks": 48247
+        "total_clicks": 48321
       },
       {
         "category": "Dólar CCL",
@@ -29,7 +29,7 @@
       },
       {
         "provider": "Tienda Dólar",
-        "clicks": 3080
+        "clicks": 3088
       },
       {
         "provider": "Wallbit",
@@ -40,18 +40,18 @@
   {
     "section": "paginas-amigas",
     "label": "Páginas amigas",
-    "total_clicks": 17891,
+    "total_clicks": 17895,
     "provider_count": 10,
     "categories": [
       {
         "category": "Página Amiga",
-        "total_clicks": 17891
+        "total_clicks": 17895
       }
     ],
     "top_providers": [
       {
         "provider": "comparatasas.ar",
-        "clicks": 6566
+        "clicks": 6567
       },
       {
         "provider": "dolarito.ar",
@@ -67,27 +67,27 @@
       },
       {
         "provider": "betece.app",
-        "clicks": 1450
+        "clicks": 1451
       }
     ]
   },
   {
     "section": "cripto",
     "label": "Cripto y stablecoins",
-    "total_clicks": 6703,
+    "total_clicks": 6729,
     "provider_count": 29,
     "categories": [
       {
         "category": "USDC",
-        "total_clicks": 4845
+        "total_clicks": 4861
       },
       {
         "category": "USDT",
-        "total_clicks": 1574
+        "total_clicks": 1583
       },
       {
         "category": "Bitcoin",
-        "total_clicks": 219
+        "total_clicks": 220
       },
       {
         "category": "Ethereum",
@@ -97,7 +97,7 @@
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 3901
+        "clicks": 3913
       },
       {
         "provider": "Plus Crypto",
@@ -109,7 +109,7 @@
       },
       {
         "provider": "Satoshi Tango",
-        "clicks": 322
+        "clicks": 326
       },
       {
         "provider": "Binance",
@@ -154,12 +154,12 @@
   {
     "section": "remesas",
     "label": "Remesas",
-    "total_clicks": 73,
+    "total_clicks": 74,
     "provider_count": 11,
     "categories": [
       {
         "category": "Remesas",
-        "total_clicks": 73
+        "total_clicks": 74
       }
     ],
     "top_providers": [
