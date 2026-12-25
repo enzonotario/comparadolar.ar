@@ -1,48 +1,48 @@
 {
-  "start_date": "20261124",
-  "end_date": "20261223",
+  "start_date": "20261125",
+  "end_date": "20261224",
   "rows": [
     {
       "key": "Organic Search",
-      "active_users": 15882,
-      "sessions": 97268,
-      "page_views": 209505
+      "active_users": 15161,
+      "sessions": 94763,
+      "page_views": 201684
     },
     {
       "key": "Direct",
-      "active_users": 9045,
-      "sessions": 64869,
-      "page_views": 120978
+      "active_users": 9046,
+      "sessions": 62373,
+      "page_views": 115839
     },
     {
       "key": "Unassigned",
-      "active_users": 1230,
-      "sessions": 2949,
-      "page_views": 6625
+      "active_users": 1017,
+      "sessions": 2501,
+      "page_views": 5425
     },
     {
       "key": "AI Assistant",
-      "active_users": 400,
-      "sessions": 1509,
-      "page_views": 3924
+      "active_users": 378,
+      "sessions": 1455,
+      "page_views": 3794
     },
     {
       "key": "Organic Social",
-      "active_users": 137,
-      "sessions": 303,
-      "page_views": 687
+      "active_users": 178,
+      "sessions": 335,
+      "page_views": 790
+    },
+    {
+      "key": "Mobile Push Notifications",
+      "active_users": 16,
+      "sessions": 252,
+      "page_views": 600
     },
     {
       "key": "Referral",
       "active_users": 29,
-      "sessions": 247,
-      "page_views": 630
-    },
-    {
-      "key": "Mobile Push Notifications",
-      "active_users": 15,
       "sessions": 240,
-      "page_views": 581
+      "page_views": 577
     },
     {
       "key": "Organic Video",
@@ -55,100 +55,100 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261217",
-      "end_date": "20261223",
+      "start_date": "20261218",
+      "end_date": "20261224",
       "rows": [
         {
           "key": "Organic Search",
-          "active_users": 4432,
-          "sessions": 20494,
-          "page_views": 38928
+          "active_users": 4115,
+          "sessions": 18453,
+          "page_views": 35373
         },
         {
           "key": "Direct",
-          "active_users": 3209,
-          "sessions": 13762,
-          "page_views": 24652
+          "active_users": 3103,
+          "sessions": 12573,
+          "page_views": 22593
         },
         {
           "key": "Unassigned",
-          "active_users": 671,
-          "sessions": 1153,
-          "page_views": 2829
+          "active_users": 438,
+          "sessions": 772,
+          "page_views": 1606
         },
         {
           "key": "AI Assistant",
-          "active_users": 50,
-          "sessions": 262,
-          "page_views": 575
-        },
-        {
-          "key": "Mobile Push Notifications",
-          "active_users": 13,
-          "sessions": 156,
-          "page_views": 394
+          "active_users": 45,
+          "sessions": 243,
+          "page_views": 536
         },
         {
           "key": "Organic Social",
-          "active_users": 54,
-          "sessions": 97,
-          "page_views": 209
+          "active_users": 100,
+          "sessions": 140,
+          "page_views": 319
+        },
+        {
+          "key": "Mobile Push Notifications",
+          "active_users": 14,
+          "sessions": 140,
+          "page_views": 347
         },
         {
           "key": "Referral",
-          "active_users": 12,
-          "sessions": 48,
-          "page_views": 58
+          "active_users": 8,
+          "sessions": 39,
+          "page_views": 40
         }
       ]
     },
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261124",
-      "end_date": "20261223",
+      "start_date": "20261125",
+      "end_date": "20261224",
       "rows": [
         {
           "key": "Organic Search",
-          "active_users": 15882,
-          "sessions": 97268,
-          "page_views": 209505
+          "active_users": 15161,
+          "sessions": 94763,
+          "page_views": 201684
         },
         {
           "key": "Direct",
-          "active_users": 9045,
-          "sessions": 64869,
-          "page_views": 120978
+          "active_users": 9046,
+          "sessions": 62373,
+          "page_views": 115839
         },
         {
           "key": "Unassigned",
-          "active_users": 1230,
-          "sessions": 2949,
-          "page_views": 6625
+          "active_users": 1017,
+          "sessions": 2501,
+          "page_views": 5425
         },
         {
           "key": "AI Assistant",
-          "active_users": 400,
-          "sessions": 1509,
-          "page_views": 3924
+          "active_users": 378,
+          "sessions": 1455,
+          "page_views": 3794
         },
         {
           "key": "Organic Social",
-          "active_users": 137,
-          "sessions": 303,
-          "page_views": 687
+          "active_users": 178,
+          "sessions": 335,
+          "page_views": 790
+        },
+        {
+          "key": "Mobile Push Notifications",
+          "active_users": 16,
+          "sessions": 252,
+          "page_views": 600
         },
         {
           "key": "Referral",
           "active_users": 29,
-          "sessions": 247,
-          "page_views": 630
-        },
-        {
-          "key": "Mobile Push Notifications",
-          "active_users": 15,
           "sessions": 240,
-          "page_views": 581
+          "page_views": 577
         },
         {
           "key": "Organic Video",
@@ -161,50 +161,50 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260925",
-      "end_date": "20261223",
+      "start_date": "20260926",
+      "end_date": "20261224",
       "rows": [
         {
           "key": "Organic Search",
-          "active_users": 30417,
-          "sessions": 177215,
-          "page_views": 371814
+          "active_users": 30357,
+          "sessions": 179206,
+          "page_views": 372970
         },
         {
           "key": "Direct",
-          "active_users": 18162,
-          "sessions": 148316,
-          "page_views": 270146
+          "active_users": 18337,
+          "sessions": 149655,
+          "page_views": 269589
         },
         {
           "key": "Unassigned",
-          "active_users": 1786,
-          "sessions": 5089,
-          "page_views": 11535
+          "active_users": 1616,
+          "sessions": 4694,
+          "page_views": 10439
         },
         {
           "key": "AI Assistant",
-          "active_users": 753,
-          "sessions": 2377,
-          "page_views": 5994
+          "active_users": 755,
+          "sessions": 2397,
+          "page_views": 6014
         },
         {
           "key": "Referral",
-          "active_users": 65,
-          "sessions": 849,
-          "page_views": 2079
+          "active_users": 66,
+          "sessions": 832,
+          "page_views": 2006
         },
         {
           "key": "Organic Social",
-          "active_users": 322,
-          "sessions": 657,
-          "page_views": 1499
+          "active_users": 364,
+          "sessions": 697,
+          "page_views": 1606
         },
         {
           "key": "Mobile Push Notifications",
-          "active_users": 15,
-          "sessions": 240,
-          "page_views": 581
+          "active_users": 16,
+          "sessions": 252,
+          "page_views": 600
         },
         {
           "key": "Organic Video",
@@ -224,43 +224,43 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261223",
+      "end_date": "20261224",
       "rows": [
         {
           "key": "Direct",
-          "active_users": 267661,
-          "sessions": 1109025,
-          "page_views": 1891546
+          "active_users": 267996,
+          "sessions": 1110624,
+          "page_views": 1894348
         },
         {
           "key": "Organic Search",
-          "active_users": 113758,
-          "sessions": 832185,
-          "page_views": 1669731
+          "active_users": 113938,
+          "sessions": 834571,
+          "page_views": 1673503
         },
         {
           "key": "Organic Social",
-          "active_users": 10159,
-          "sessions": 36179,
-          "page_views": 66937
+          "active_users": 10206,
+          "sessions": 36230,
+          "page_views": 67064
         },
         {
           "key": "Unassigned",
-          "active_users": 4850,
-          "sessions": 12107,
-          "page_views": 34954
+          "active_users": 4690,
+          "sessions": 11786,
+          "page_views": 33979
         },
         {
           "key": "Referral",
-          "active_users": 1816,
-          "sessions": 11643,
-          "page_views": 22483
+          "active_users": 1817,
+          "sessions": 11650,
+          "page_views": 22487
         },
         {
           "key": "AI Assistant",
-          "active_users": 1060,
-          "sessions": 3476,
-          "page_views": 8660
+          "active_users": 1064,
+          "sessions": 3503,
+          "page_views": 8710
         },
         {
           "key": "Organic Video",
@@ -270,9 +270,9 @@
         },
         {
           "key": "Mobile Push Notifications",
-          "active_users": 15,
-          "sessions": 240,
-          "page_views": 581
+          "active_users": 16,
+          "sessions": 252,
+          "page_views": 600
         },
         {
           "key": "Email",

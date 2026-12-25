@@ -1,19 +1,19 @@
 {
-  "total_records": 18910,
-  "total_clicks": 75277,
-  "total_events": 92167,
+  "total_records": 18968,
+  "total_clicks": 75345,
+  "total_events": 92295,
   "unique_providers": 88,
-  "days_tracked": 619,
+  "days_tracked": 620,
   "first_date": "20250414",
-  "last_date": "20261223",
+  "last_date": "20261224",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 74175
+      "total_clicks": 74236
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 17992
+      "total_clicks": 18059
     }
   ],
   "top_providers": [
@@ -24,13 +24,13 @@
     },
     {
       "provider": "Cocos",
-      "total_clicks": 5041,
-      "days_active": 428
+      "total_clicks": 5043,
+      "days_active": 429
     },
     {
       "provider": "ARQ",
-      "total_clicks": 4632,
-      "days_active": 448
+      "total_clicks": 4636,
+      "days_active": 449
     },
     {
       "provider": "Plus Inversiones",
@@ -43,5 +43,5 @@
       "days_active": 255
     }
   ],
-  "generated_at": "2026-12-24T02:18:33.709Z"
+  "generated_at": "2026-12-25T02:14:48.233Z"
 }

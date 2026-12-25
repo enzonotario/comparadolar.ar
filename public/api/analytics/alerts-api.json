@@ -1,13 +1,13 @@
 {
-  "start_date": "20261124",
-  "end_date": "20261223",
+  "start_date": "20261125",
+  "end_date": "20261224",
   "push": {
-    "deliveries": 1801,
-    "sent": 1783,
+    "deliveries": 1931,
+    "sent": 1912,
     "by_outcome": [
       {
         "value": "sent",
-        "count": 1783
+        "count": 1912
       },
       {
         "value": "failed",
@@ -15,13 +15,13 @@
       },
       {
         "value": "expired",
-        "count": 8
+        "count": 9
       }
     ],
     "by_currency": [
       {
         "value": "usd",
-        "count": 1297
+        "count": 1427
       },
       {
         "value": "usdc",
@@ -43,38 +43,38 @@
     "by_campaign": [
       {
         "value": "top3",
-        "count": 1788
+        "count": 1918
       },
       {
         "value": "test",
         "count": 13
       }
     ],
-    "sessions": 240,
-    "users": 18,
+    "sessions": 252,
+    "users": 19,
     "sessions_by_campaign": [
       {
         "campaign": "top3-usd",
-        "sessions": 155,
-        "users": 12
+        "sessions": 160,
+        "users": 13
       },
       {
         "campaign": "top3-usd-buy",
-        "sessions": 57,
+        "sessions": 61,
         "users": 9
       },
       {
         "campaign": "top3-usd-sell",
-        "sessions": 21,
+        "sessions": 23,
         "users": 1
       },
       {
         "campaign": "top3-usdt",
-        "sessions": 7,
+        "sessions": 8,
         "users": 1
       }
     ],
-    "click_through_rate": 0.1346,
+    "click_through_rate": 0.1318,
     "click_through_basis": "sent"
   },
   "api": {
@@ -131,8 +131,8 @@
     ]
   },
   "previous": {
-    "start_date": "20261025",
-    "end_date": "20261123",
+    "start_date": "20261026",
+    "end_date": "20261124",
     "push_deliveries": 0,
     "push_sent": null,
     "push_sessions": 0,
@@ -144,25 +144,25 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261217",
-      "end_date": "20261223",
+      "start_date": "20261218",
+      "end_date": "20261224",
       "push": {
-        "deliveries": 737,
-        "sent": 733,
+        "deliveries": 775,
+        "sent": 770,
         "by_outcome": [
           {
             "value": "sent",
-            "count": 733
+            "count": 770
           },
           {
             "value": "expired",
-            "count": 4
+            "count": 5
           }
         ],
         "by_currency": [
           {
             "value": "usd",
-            "count": 689
+            "count": 727
           },
           {
             "value": "usdt",
@@ -184,38 +184,38 @@
         "by_campaign": [
           {
             "value": "top3",
-            "count": 734
+            "count": 773
           },
           {
             "value": "test",
-            "count": 3
+            "count": 2
           }
         ],
-        "sessions": 156,
-        "users": 16,
+        "sessions": 140,
+        "users": 17,
         "sessions_by_campaign": [
           {
             "campaign": "top3-usd",
-            "sessions": 86,
-            "users": 9
+            "sessions": 74,
+            "users": 10
           },
           {
             "campaign": "top3-usd-buy",
-            "sessions": 42,
-            "users": 8
+            "sessions": 35,
+            "users": 7
           },
           {
             "campaign": "top3-usd-sell",
-            "sessions": 21,
+            "sessions": 23,
             "users": 1
           },
           {
             "campaign": "top3-usdt",
-            "sessions": 7,
+            "sessions": 8,
             "users": 1
           }
         ],
-        "click_through_rate": 0.2128,
+        "click_through_rate": 0.1818,
         "click_through_basis": "sent"
       },
       "api": {
@@ -251,28 +251,28 @@
         ]
       },
       "previous": {
-        "start_date": "20261210",
-        "end_date": "20261216",
-        "push_deliveries": 1064,
+        "start_date": "20261211",
+        "end_date": "20261217",
+        "push_deliveries": 1156,
         "push_sent": null,
-        "push_sessions": 84,
-        "push_users": 11,
-        "click_through_rate": 0.0789,
+        "push_sessions": 112,
+        "push_users": 12,
+        "click_through_rate": 0.0969,
         "api_requests": 16
       }
     },
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261124",
-      "end_date": "20261223",
+      "start_date": "20261125",
+      "end_date": "20261224",
       "push": {
-        "deliveries": 1801,
-        "sent": 1783,
+        "deliveries": 1931,
+        "sent": 1912,
         "by_outcome": [
           {
             "value": "sent",
-            "count": 1783
+            "count": 1912
           },
           {
             "value": "failed",
@@ -280,13 +280,13 @@
           },
           {
             "value": "expired",
-            "count": 8
+            "count": 9
           }
         ],
         "by_currency": [
           {
             "value": "usd",
-            "count": 1297
+            "count": 1427
           },
           {
             "value": "usdc",
@@ -308,38 +308,38 @@
         "by_campaign": [
           {
             "value": "top3",
-            "count": 1788
+            "count": 1918
           },
           {
             "value": "test",
             "count": 13
           }
         ],
-        "sessions": 240,
-        "users": 18,
+        "sessions": 252,
+        "users": 19,
         "sessions_by_campaign": [
           {
             "campaign": "top3-usd",
-            "sessions": 155,
-            "users": 12
+            "sessions": 160,
+            "users": 13
           },
           {
             "campaign": "top3-usd-buy",
-            "sessions": 57,
+            "sessions": 61,
             "users": 9
           },
           {
             "campaign": "top3-usd-sell",
-            "sessions": 21,
+            "sessions": 23,
             "users": 1
           },
           {
             "campaign": "top3-usdt",
-            "sessions": 7,
+            "sessions": 8,
             "users": 1
           }
         ],
-        "click_through_rate": 0.1346,
+        "click_through_rate": 0.1318,
         "click_through_basis": "sent"
       },
       "api": {
@@ -396,8 +396,8 @@
         ]
       },
       "previous": {
-        "start_date": "20261025",
-        "end_date": "20261123",
+        "start_date": "20261026",
+        "end_date": "20261124",
         "push_deliveries": 0,
         "push_sent": null,
         "push_sessions": 0,
@@ -409,15 +409,15 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260925",
-      "end_date": "20261223",
+      "start_date": "20260926",
+      "end_date": "20261224",
       "push": {
-        "deliveries": 1801,
-        "sent": 1783,
+        "deliveries": 1931,
+        "sent": 1912,
         "by_outcome": [
           {
             "value": "sent",
-            "count": 1783
+            "count": 1912
           },
           {
             "value": "failed",
@@ -425,13 +425,13 @@
           },
           {
             "value": "expired",
-            "count": 8
+            "count": 9
           }
         ],
         "by_currency": [
           {
             "value": "usd",
-            "count": 1297
+            "count": 1427
           },
           {
             "value": "usdc",
@@ -453,38 +453,38 @@
         "by_campaign": [
           {
             "value": "top3",
-            "count": 1788
+            "count": 1918
           },
           {
             "value": "test",
             "count": 13
           }
         ],
-        "sessions": 240,
-        "users": 18,
+        "sessions": 252,
+        "users": 19,
         "sessions_by_campaign": [
           {
             "campaign": "top3-usd",
-            "sessions": 155,
-            "users": 12
+            "sessions": 160,
+            "users": 13
           },
           {
             "campaign": "top3-usd-buy",
-            "sessions": 57,
+            "sessions": 61,
             "users": 9
           },
           {
             "campaign": "top3-usd-sell",
-            "sessions": 21,
+            "sessions": 23,
             "users": 1
           },
           {
             "campaign": "top3-usdt",
-            "sessions": 7,
+            "sessions": 8,
             "users": 1
           }
         ],
-        "click_through_rate": 0.1346,
+        "click_through_rate": 0.1318,
         "click_through_basis": "sent"
       },
       "api": {
@@ -541,8 +541,8 @@
         ]
       },
       "previous": {
-        "start_date": "20260627",
-        "end_date": "20260924",
+        "start_date": "20260628",
+        "end_date": "20260925",
         "push_deliveries": 0,
         "push_sent": null,
         "push_sessions": 0,
@@ -555,14 +555,14 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261223",
+      "end_date": "20261224",
       "push": {
-        "deliveries": 1801,
-        "sent": 1783,
+        "deliveries": 1931,
+        "sent": 1912,
         "by_outcome": [
           {
             "value": "sent",
-            "count": 1783
+            "count": 1912
           },
           {
             "value": "failed",
@@ -570,13 +570,13 @@
           },
           {
             "value": "expired",
-            "count": 8
+            "count": 9
           }
         ],
         "by_currency": [
           {
             "value": "usd",
-            "count": 1297
+            "count": 1427
           },
           {
             "value": "usdc",
@@ -598,38 +598,38 @@
         "by_campaign": [
           {
             "value": "top3",
-            "count": 1788
+            "count": 1918
           },
           {
             "value": "test",
             "count": 13
           }
         ],
-        "sessions": 240,
-        "users": 18,
+        "sessions": 252,
+        "users": 19,
         "sessions_by_campaign": [
           {
             "campaign": "top3-usd",
-            "sessions": 155,
-            "users": 12
+            "sessions": 160,
+            "users": 13
           },
           {
             "campaign": "top3-usd-buy",
-            "sessions": 57,
+            "sessions": 61,
             "users": 9
           },
           {
             "campaign": "top3-usd-sell",
-            "sessions": 21,
+            "sessions": 23,
             "users": 1
           },
           {
             "campaign": "top3-usdt",
-            "sessions": 7,
+            "sessions": 8,
             "users": 1
           }
         ],
-        "click_through_rate": 0.1346,
+        "click_through_rate": 0.1318,
         "click_through_basis": "sent"
       },
       "api": {
@@ -752,7 +752,13 @@
     {
       "date": "20261223",
       "push_deliveries": 129,
-      "push_sessions": 30,
+      "push_sessions": 31,
+      "api_requests": 0
+    },
+    {
+      "date": "20261224",
+      "push_deliveries": 130,
+      "push_sessions": 11,
       "api_requests": 0
     }
   ],
@@ -765,5 +771,5 @@
     "endpoint": true,
     "status_class": true
   },
-  "generated_at": "2026-12-24T02:19:57.939Z"
+  "generated_at": "2026-12-25T02:16:38.178Z"
 }

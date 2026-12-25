@@ -1,92 +1,92 @@
 {
-  "start_date": "20261124",
-  "end_date": "20261223",
+  "start_date": "20261125",
+  "end_date": "20261224",
   "rows": [
     {
       "key": "Android",
-      "active_users": 8220,
-      "sessions": 65347,
-      "page_views": 147088
+      "active_users": 7966,
+      "sessions": 63306,
+      "page_views": 141619
     },
     {
       "key": "Windows",
-      "active_users": 9599,
-      "sessions": 54240,
-      "page_views": 104656
+      "active_users": 9394,
+      "sessions": 52301,
+      "page_views": 99574
     },
     {
       "key": "iOS",
-      "active_users": 5881,
-      "sessions": 35711,
-      "page_views": 62785
+      "active_users": 5696,
+      "sessions": 34616,
+      "page_views": 59783
     },
     {
       "key": "Macintosh",
-      "active_users": 1134,
-      "sessions": 6680,
-      "page_views": 11622
+      "active_users": 1101,
+      "sessions": 6409,
+      "page_views": 11080
     },
     {
       "key": "Linux",
-      "active_users": 498,
-      "sessions": 3772,
-      "page_views": 16671
+      "active_users": 445,
+      "sessions": 3709,
+      "page_views": 16565
     },
     {
       "key": "Chrome OS",
       "active_users": 13,
-      "sessions": 64,
-      "page_views": 108
+      "sessions": 59,
+      "page_views": 89
     },
     {
       "key": "(not set)",
-      "active_users": 3,
-      "sessions": 3,
-      "page_views": 4
+      "active_users": 2,
+      "sessions": 2,
+      "page_views": 3
     }
   ],
   "windows": {
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261217",
-      "end_date": "20261223",
+      "start_date": "20261218",
+      "end_date": "20261224",
       "rows": [
         {
           "key": "Android",
-          "active_users": 2600,
-          "sessions": 13558,
-          "page_views": 29379
+          "active_users": 2449,
+          "sessions": 12205,
+          "page_views": 26835
         },
         {
           "key": "Windows",
-          "active_users": 3086,
-          "sessions": 12669,
-          "page_views": 22053
+          "active_users": 2929,
+          "sessions": 11018,
+          "page_views": 19201
         },
         {
           "key": "iOS",
-          "active_users": 1620,
-          "sessions": 7103,
-          "page_views": 12235
+          "active_users": 1570,
+          "sessions": 6741,
+          "page_views": 11126
         },
         {
           "key": "Macintosh",
-          "active_users": 340,
-          "sessions": 1504,
-          "page_views": 2418
+          "active_users": 318,
+          "sessions": 1359,
+          "page_views": 2193
         },
         {
           "key": "Linux",
-          "active_users": 142,
-          "sessions": 917,
-          "page_views": 1532
+          "active_users": 134,
+          "sessions": 886,
+          "page_views": 1436
         },
         {
           "key": "Chrome OS",
           "active_users": 7,
-          "sessions": 20,
-          "page_views": 26
+          "sessions": 17,
+          "page_views": 21
         },
         {
           "key": "(not set)",
@@ -99,100 +99,100 @@
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261124",
-      "end_date": "20261223",
+      "start_date": "20261125",
+      "end_date": "20261224",
       "rows": [
         {
           "key": "Android",
-          "active_users": 8220,
-          "sessions": 65347,
-          "page_views": 147088
+          "active_users": 7966,
+          "sessions": 63306,
+          "page_views": 141619
         },
         {
           "key": "Windows",
-          "active_users": 9599,
-          "sessions": 54240,
-          "page_views": 104656
+          "active_users": 9394,
+          "sessions": 52301,
+          "page_views": 99574
         },
         {
           "key": "iOS",
-          "active_users": 5881,
-          "sessions": 35711,
-          "page_views": 62785
+          "active_users": 5696,
+          "sessions": 34616,
+          "page_views": 59783
         },
         {
           "key": "Macintosh",
-          "active_users": 1134,
-          "sessions": 6680,
-          "page_views": 11622
+          "active_users": 1101,
+          "sessions": 6409,
+          "page_views": 11080
         },
         {
           "key": "Linux",
-          "active_users": 498,
-          "sessions": 3772,
-          "page_views": 16671
+          "active_users": 445,
+          "sessions": 3709,
+          "page_views": 16565
         },
         {
           "key": "Chrome OS",
           "active_users": 13,
-          "sessions": 64,
-          "page_views": 108
+          "sessions": 59,
+          "page_views": 89
         },
         {
           "key": "(not set)",
-          "active_users": 3,
-          "sessions": 3,
-          "page_views": 4
+          "active_users": 2,
+          "sessions": 2,
+          "page_views": 3
         }
       ]
     },
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260925",
-      "end_date": "20261223",
+      "start_date": "20260926",
+      "end_date": "20261224",
       "rows": [
         {
           "key": "Android",
-          "active_users": 15426,
-          "sessions": 128384,
-          "page_views": 280484
+          "active_users": 15435,
+          "sessions": 128360,
+          "page_views": 280657
         },
         {
           "key": "Windows",
-          "active_users": 17420,
-          "sessions": 114419,
-          "page_views": 205596
+          "active_users": 17579,
+          "sessions": 114089,
+          "page_views": 205129
         },
         {
           "key": "iOS",
-          "active_users": 11877,
-          "sessions": 75144,
-          "page_views": 128465
+          "active_users": 11893,
+          "sessions": 75643,
+          "page_views": 128399
         },
         {
           "key": "Macintosh",
-          "active_users": 2270,
-          "sessions": 14653,
-          "page_views": 25642
+          "active_users": 2263,
+          "sessions": 14545,
+          "page_views": 25476
         },
         {
           "key": "Linux",
-          "active_users": 2236,
-          "sessions": 7711,
-          "page_views": 23163
+          "active_users": 2237,
+          "sessions": 7791,
+          "page_views": 23267
         },
         {
           "key": "Chrome OS",
           "active_users": 17,
-          "sessions": 146,
-          "page_views": 295
+          "sessions": 145,
+          "page_views": 294
         },
         {
           "key": "(not set)",
-          "active_users": 13,
-          "sessions": 13,
-          "page_views": 14
+          "active_users": 12,
+          "sessions": 12,
+          "page_views": 13
         }
       ]
     },
@@ -200,37 +200,37 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261223",
+      "end_date": "20261224",
       "rows": [
         {
           "key": "Android",
-          "active_users": 65857,
-          "sessions": 679877,
-          "page_views": 1400039
+          "active_users": 65990,
+          "sessions": 680433,
+          "page_views": 1402752
         },
         {
           "key": "Windows",
-          "active_users": 94826,
-          "sessions": 662287,
-          "page_views": 1182279
+          "active_users": 95111,
+          "sessions": 663484,
+          "page_views": 1183829
         },
         {
           "key": "iOS",
-          "active_users": 64232,
-          "sessions": 419658,
-          "page_views": 694261
+          "active_users": 64337,
+          "sessions": 420994,
+          "page_views": 695415
         },
         {
           "key": "Macintosh",
-          "active_users": 156739,
-          "sessions": 225180,
-          "page_views": 355774
+          "active_users": 156750,
+          "sessions": 225331,
+          "page_views": 355988
         },
         {
           "key": "Linux",
-          "active_users": 4656,
-          "sessions": 28963,
-          "page_views": 67182
+          "active_users": 4662,
+          "sessions": 29069,
+          "page_views": 67350
         },
         {
           "key": "Chrome OS",
