@@ -1,19 +1,19 @@
 {
-  "total_records": 18968,
-  "total_clicks": 75345,
-  "total_events": 92295,
+  "total_records": 19005,
+  "total_clicks": 75375,
+  "total_events": 92351,
   "unique_providers": 88,
-  "days_tracked": 620,
+  "days_tracked": 621,
   "first_date": "20250414",
-  "last_date": "20261224",
+  "last_date": "20261225",
   "by_event_type": [
     {
       "event_type": "click",
-      "total_clicks": 74236
+      "total_clicks": 74262
     },
     {
       "event_type": "provider_click",
-      "total_clicks": 18059
+      "total_clicks": 18089
     }
   ],
   "top_providers": [
@@ -29,8 +29,8 @@
     },
     {
       "provider": "ARQ",
-      "total_clicks": 4636,
-      "days_active": 449
+      "total_clicks": 4640,
+      "days_active": 450
     },
     {
       "provider": "Plus Inversiones",
@@ -43,5 +43,5 @@
       "days_active": 255
     }
   ],
-  "generated_at": "2026-12-25T02:14:48.233Z"
+  "generated_at": "2026-12-26T02:05:34.868Z"
 }

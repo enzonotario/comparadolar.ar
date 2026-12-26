@@ -14,8 +14,8 @@
   {
     "provider": "ARQ",
     "event_type": "provider_click",
-    "total_clicks": 3773,
-    "avg_daily_clicks": 11.61
+    "total_clicks": 3777,
+    "avg_daily_clicks": 11.59
   },
   {
     "provider": "Plus Inversiones",
@@ -44,8 +44,8 @@
   {
     "provider": "Cocos Bank",
     "event_type": "provider_click",
-    "total_clicks": 1495,
-    "avg_daily_clicks": 16.61
+    "total_clicks": 1499,
+    "avg_daily_clicks": 16.47
   },
   {
     "provider": "Balanz",
@@ -74,8 +74,8 @@
   {
     "provider": "Global 66",
     "event_type": "provider_click",
-    "total_clicks": 1149,
-    "avg_daily_clicks": 5
+    "total_clicks": 1153,
+    "avg_daily_clicks": 4.99
   },
   {
     "provider": "Banco Nación",
@@ -224,14 +224,14 @@
   {
     "provider": "Fiwind",
     "event_type": "provider_click",
-    "total_clicks": 273,
+    "total_clicks": 274,
     "avg_daily_clicks": 1.99
   },
   {
     "provider": "Eluter",
     "event_type": "provider_click",
-    "total_clicks": 267,
-    "avg_daily_clicks": 3.61
+    "total_clicks": 269,
+    "avg_daily_clicks": 3.59
   },
   {
     "provider": "Astropay",
@@ -260,7 +260,7 @@
   {
     "provider": "Satoshi Tango",
     "event_type": "provider_click",
-    "total_clicks": 236,
+    "total_clicks": 238,
     "avg_daily_clicks": 2.09
   },
   {
@@ -282,16 +282,16 @@
     "avg_daily_clicks": 4.64
   },
   {
+    "provider": "Brubank",
+    "event_type": "provider_click",
+    "total_clicks": 202,
+    "avg_daily_clicks": 3.42
+  },
+  {
     "provider": "Bancocredicoop.coop",
     "event_type": "click",
     "total_clicks": 201,
     "avg_daily_clicks": 20.1
-  },
-  {
-    "provider": "Brubank",
-    "event_type": "provider_click",
-    "total_clicks": 201,
-    "avg_daily_clicks": 3.47
   },
   {
     "provider": "Naranja X",
@@ -332,8 +332,8 @@
   {
     "provider": "Banco del Sol",
     "event_type": "provider_click",
-    "total_clicks": 137,
-    "avg_daily_clicks": 6.52
+    "total_clicks": 138,
+    "avg_daily_clicks": 6.27
   },
   {
     "provider": "Binance",
@@ -498,6 +498,12 @@
     "avg_daily_clicks": 1.39
   },
   {
+    "provider": "Ripio Trade",
+    "event_type": "provider_click",
+    "total_clicks": 36,
+    "avg_daily_clicks": 9
+  },
+  {
     "provider": "Belo",
     "event_type": "provider_click",
     "total_clicks": 35,
@@ -514,12 +520,6 @@
     "event_type": "provider_click",
     "total_clicks": 33,
     "avg_daily_clicks": 2.54
-  },
-  {
-    "provider": "Ripio Trade",
-    "event_type": "provider_click",
-    "total_clicks": 33,
-    "avg_daily_clicks": 11
   },
   {
     "provider": "Vita Wallet",

@@ -1,5 +1,14 @@
 [
   {
+    "date": "20261225",
+    "categories": {
+      "USDC": 9,
+      "Página Amiga": 8,
+      "Dólar": 13
+    },
+    "total": 30
+  },
+  {
     "date": "20261224",
     "categories": {
       "Página Amiga": 8,
@@ -326,18 +335,5 @@
       "Remesas": 2
     },
     "total": 242
-  },
-  {
-    "date": "20261125",
-    "categories": {
-      "USDC": 28,
-      "Página Amiga": 5,
-      "Dólar": 204,
-      "Sponsors y recursos externos": 4,
-      "Remesas": 2,
-      "USDT": 8,
-      "Ethereum": 1
-    },
-    "total": 252
   }
 ]
