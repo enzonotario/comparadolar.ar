@@ -2,12 +2,12 @@
   {
     "section": "dolar",
     "label": "Dólar",
-    "total_clicks": 48518,
+    "total_clicks": 48542,
     "provider_count": 63,
     "categories": [
       {
         "category": "Dólar",
-        "total_clicks": 48373
+        "total_clicks": 48397
       },
       {
         "category": "Dólar CCL",
@@ -40,22 +40,22 @@
   {
     "section": "paginas-amigas",
     "label": "Páginas amigas",
-    "total_clicks": 17911,
+    "total_clicks": 17916,
     "provider_count": 10,
     "categories": [
       {
         "category": "Página Amiga",
-        "total_clicks": 17911
+        "total_clicks": 17916
       }
     ],
     "top_providers": [
       {
         "provider": "comparatasas.ar",
-        "clicks": 6571
+        "clicks": 6573
       },
       {
         "provider": "dolarito.ar",
-        "clicks": 1995
+        "clicks": 1996
       },
       {
         "provider": "dolarya.info",
@@ -63,7 +63,7 @@
       },
       {
         "provider": "comparapix.ar",
-        "clicks": 1510
+        "clicks": 1511
       },
       {
         "provider": "betece.app",
@@ -74,16 +74,16 @@
   {
     "section": "cripto",
     "label": "Cripto y stablecoins",
-    "total_clicks": 6758,
+    "total_clicks": 6772,
     "provider_count": 29,
     "categories": [
       {
         "category": "USDC",
-        "total_clicks": 4885
+        "total_clicks": 4893
       },
       {
         "category": "USDT",
-        "total_clicks": 1588
+        "total_clicks": 1594
       },
       {
         "category": "Bitcoin",
@@ -97,7 +97,7 @@
     "top_providers": [
       {
         "provider": "ARQ",
-        "clicks": 3921
+        "clicks": 3923
       },
       {
         "provider": "Plus Crypto",
@@ -109,23 +109,23 @@
       },
       {
         "provider": "Satoshi Tango",
-        "clicks": 330
+        "clicks": 335
       },
       {
         "provider": "Binance",
-        "clicks": 200
+        "clicks": 201
       }
     ]
   },
   {
     "section": "sponsors",
     "label": "Sponsors y recursos externos",
-    "total_clicks": 2104,
+    "total_clicks": 2105,
     "provider_count": 5,
     "categories": [
       {
         "category": "Sponsors y recursos externos",
-        "total_clicks": 2104
+        "total_clicks": 2105
       }
     ],
     "top_providers": [
@@ -143,7 +143,7 @@
       },
       {
         "provider": "ARQ",
-        "clicks": 7
+        "clicks": 8
       },
       {
         "provider": "npm",

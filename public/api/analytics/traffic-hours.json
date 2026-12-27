@@ -1,606 +1,606 @@
 {
-  "start_date": "20261126",
-  "end_date": "20261225",
+  "start_date": "20261127",
+  "end_date": "20261226",
   "hours": [
     {
       "hour": 0,
-      "active_users": 1685,
-      "sessions": 3459,
-      "page_views": 6247
+      "active_users": 1652,
+      "sessions": 3379,
+      "page_views": 6136
     },
     {
       "hour": 1,
-      "active_users": 1206,
-      "sessions": 2174,
-      "page_views": 4140
+      "active_users": 1199,
+      "sessions": 2152,
+      "page_views": 4095
     },
     {
       "hour": 2,
-      "active_users": 770,
-      "sessions": 1369,
-      "page_views": 2856
+      "active_users": 776,
+      "sessions": 1370,
+      "page_views": 2833
     },
     {
       "hour": 3,
-      "active_users": 542,
-      "sessions": 961,
-      "page_views": 2102
+      "active_users": 557,
+      "sessions": 970,
+      "page_views": 2035
     },
     {
       "hour": 4,
-      "active_users": 435,
-      "sessions": 758,
-      "page_views": 1700
+      "active_users": 447,
+      "sessions": 764,
+      "page_views": 1685
     },
     {
       "hour": 5,
-      "active_users": 447,
-      "sessions": 785,
-      "page_views": 1677
+      "active_users": 442,
+      "sessions": 768,
+      "page_views": 1642
     },
     {
       "hour": 6,
-      "active_users": 758,
-      "sessions": 1401,
-      "page_views": 2779
+      "active_users": 731,
+      "sessions": 1364,
+      "page_views": 2693
     },
     {
       "hour": 7,
-      "active_users": 1410,
-      "sessions": 2786,
-      "page_views": 5038
+      "active_users": 1349,
+      "sessions": 2687,
+      "page_views": 4867
     },
     {
       "hour": 8,
-      "active_users": 2330,
-      "sessions": 4843,
-      "page_views": 8584
+      "active_users": 2250,
+      "sessions": 4650,
+      "page_views": 8196
     },
     {
       "hour": 9,
-      "active_users": 3618,
-      "sessions": 8573,
-      "page_views": 15195
+      "active_users": 3491,
+      "sessions": 8169,
+      "page_views": 14431
     },
     {
       "hour": 10,
-      "active_users": 5431,
-      "sessions": 14598,
-      "page_views": 34105
+      "active_users": 5232,
+      "sessions": 13916,
+      "page_views": 32360
     },
     {
       "hour": 11,
-      "active_users": 5987,
-      "sessions": 17566,
-      "page_views": 36290
+      "active_users": 5798,
+      "sessions": 16671,
+      "page_views": 34407
     },
     {
       "hour": 12,
-      "active_users": 5792,
-      "sessions": 16089,
-      "page_views": 30880
+      "active_users": 5657,
+      "sessions": 15394,
+      "page_views": 29582
     },
     {
       "hour": 13,
-      "active_users": 5345,
-      "sessions": 14076,
-      "page_views": 25896
+      "active_users": 5177,
+      "sessions": 13593,
+      "page_views": 24520
     },
     {
       "hour": 14,
-      "active_users": 5196,
-      "sessions": 13414,
-      "page_views": 24124
+      "active_users": 5003,
+      "sessions": 12740,
+      "page_views": 22945
     },
     {
       "hour": 15,
-      "active_users": 4840,
-      "sessions": 12447,
-      "page_views": 22126
+      "active_users": 4691,
+      "sessions": 11813,
+      "page_views": 20968
     },
     {
       "hour": 16,
-      "active_users": 4385,
-      "sessions": 10523,
-      "page_views": 18151
+      "active_users": 4244,
+      "sessions": 9948,
+      "page_views": 17338
     },
     {
       "hour": 17,
-      "active_users": 3801,
-      "sessions": 8226,
-      "page_views": 13950
+      "active_users": 3697,
+      "sessions": 7961,
+      "page_views": 13435
     },
     {
       "hour": 18,
-      "active_users": 3375,
-      "sessions": 7233,
-      "page_views": 12069
+      "active_users": 3282,
+      "sessions": 6898,
+      "page_views": 11704
     },
     {
       "hour": 19,
-      "active_users": 2989,
-      "sessions": 6087,
-      "page_views": 10118
+      "active_users": 2900,
+      "sessions": 5945,
+      "page_views": 9823
     },
     {
       "hour": 20,
-      "active_users": 2744,
-      "sessions": 5498,
-      "page_views": 9479
+      "active_users": 2647,
+      "sessions": 5260,
+      "page_views": 9068
     },
     {
       "hour": 21,
-      "active_users": 2426,
-      "sessions": 4703,
-      "page_views": 8419
+      "active_users": 2338,
+      "sessions": 4511,
+      "page_views": 8088
     },
     {
       "hour": 22,
-      "active_users": 2324,
-      "sessions": 4453,
-      "page_views": 7967
+      "active_users": 2256,
+      "sessions": 4369,
+      "page_views": 7734
     },
     {
       "hour": 23,
-      "active_users": 2173,
-      "sessions": 4169,
-      "page_views": 7361
+      "active_users": 2104,
+      "sessions": 4114,
+      "page_views": 7187
     }
   ],
   "windows": {
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261219",
-      "end_date": "20261225",
+      "start_date": "20261220",
+      "end_date": "20261226",
       "hours": [
         {
           "hour": 0,
-          "active_users": 453,
-          "sessions": 802,
-          "page_views": 1195
+          "active_users": 451,
+          "sessions": 782,
+          "page_views": 1193
         },
         {
           "hour": 1,
-          "active_users": 295,
+          "active_users": 305,
           "sessions": 453,
-          "page_views": 691
+          "page_views": 707
         },
         {
           "hour": 2,
-          "active_users": 192,
-          "sessions": 298,
-          "page_views": 469
+          "active_users": 217,
+          "sessions": 322,
+          "page_views": 515
         },
         {
           "hour": 3,
-          "active_users": 146,
-          "sessions": 233,
-          "page_views": 344
+          "active_users": 159,
+          "sessions": 237,
+          "page_views": 352
         },
         {
           "hour": 4,
-          "active_users": 111,
-          "sessions": 176,
-          "page_views": 270
+          "active_users": 117,
+          "sessions": 181,
+          "page_views": 251
         },
         {
           "hour": 5,
-          "active_users": 117,
-          "sessions": 168,
-          "page_views": 269
+          "active_users": 125,
+          "sessions": 176,
+          "page_views": 267
         },
         {
           "hour": 6,
-          "active_users": 169,
-          "sessions": 273,
-          "page_views": 440
+          "active_users": 177,
+          "sessions": 272,
+          "page_views": 441
         },
         {
           "hour": 7,
-          "active_users": 314,
-          "sessions": 508,
-          "page_views": 758
+          "active_users": 318,
+          "sessions": 518,
+          "page_views": 771
         },
         {
           "hour": 8,
-          "active_users": 531,
-          "sessions": 862,
-          "page_views": 1309
+          "active_users": 526,
+          "sessions": 859,
+          "page_views": 1315
         },
         {
           "hour": 9,
-          "active_users": 962,
-          "sessions": 1586,
-          "page_views": 2609
+          "active_users": 963,
+          "sessions": 1571,
+          "page_views": 2574
         },
         {
           "hour": 10,
-          "active_users": 1482,
-          "sessions": 2692,
-          "page_views": 5918
+          "active_users": 1488,
+          "sessions": 2683,
+          "page_views": 5919
         },
         {
           "hour": 11,
-          "active_users": 1739,
-          "sessions": 3027,
-          "page_views": 6193
+          "active_users": 1737,
+          "sessions": 3042,
+          "page_views": 6213
         },
         {
           "hour": 12,
-          "active_users": 1565,
-          "sessions": 2739,
-          "page_views": 4871
+          "active_users": 1589,
+          "sessions": 2759,
+          "page_views": 4932
         },
         {
           "hour": 13,
-          "active_users": 1393,
-          "sessions": 2353,
-          "page_views": 4121
+          "active_users": 1409,
+          "sessions": 2380,
+          "page_views": 4135
         },
         {
           "hour": 14,
-          "active_users": 1379,
-          "sessions": 2310,
-          "page_views": 3917
+          "active_users": 1382,
+          "sessions": 2316,
+          "page_views": 3954
         },
         {
           "hour": 15,
-          "active_users": 1186,
-          "sessions": 2031,
-          "page_views": 3389
+          "active_users": 1206,
+          "sessions": 2049,
+          "page_views": 3415
         },
         {
           "hour": 16,
-          "active_users": 1039,
-          "sessions": 1702,
-          "page_views": 2808
+          "active_users": 1067,
+          "sessions": 1726,
+          "page_views": 2864
         },
         {
           "hour": 17,
-          "active_users": 918,
-          "sessions": 1476,
-          "page_views": 2319
+          "active_users": 942,
+          "sessions": 1491,
+          "page_views": 2343
         },
         {
           "hour": 18,
-          "active_users": 865,
-          "sessions": 1401,
-          "page_views": 2186
+          "active_users": 878,
+          "sessions": 1415,
+          "page_views": 2236
         },
         {
           "hour": 19,
-          "active_users": 643,
-          "sessions": 1012,
-          "page_views": 1608
+          "active_users": 658,
+          "sessions": 1035,
+          "page_views": 1679
         },
         {
           "hour": 20,
-          "active_users": 569,
-          "sessions": 902,
-          "page_views": 1343
+          "active_users": 555,
+          "sessions": 833,
+          "page_views": 1260
         },
         {
           "hour": 21,
-          "active_users": 488,
-          "sessions": 752,
-          "page_views": 1164
+          "active_users": 478,
+          "sessions": 711,
+          "page_views": 1114
         },
         {
           "hour": 22,
-          "active_users": 493,
-          "sessions": 741,
-          "page_views": 1136
+          "active_users": 499,
+          "sessions": 726,
+          "page_views": 1166
         },
         {
           "hour": 23,
-          "active_users": 496,
-          "sessions": 794,
-          "page_views": 1268
+          "active_users": 523,
+          "sessions": 865,
+          "page_views": 1352
         }
       ]
     },
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261126",
-      "end_date": "20261225",
+      "start_date": "20261127",
+      "end_date": "20261226",
       "hours": [
         {
           "hour": 0,
-          "active_users": 1685,
-          "sessions": 3459,
-          "page_views": 6247
+          "active_users": 1652,
+          "sessions": 3379,
+          "page_views": 6136
         },
         {
           "hour": 1,
-          "active_users": 1206,
-          "sessions": 2174,
-          "page_views": 4140
+          "active_users": 1199,
+          "sessions": 2152,
+          "page_views": 4095
         },
         {
           "hour": 2,
-          "active_users": 770,
-          "sessions": 1369,
-          "page_views": 2856
+          "active_users": 776,
+          "sessions": 1370,
+          "page_views": 2833
         },
         {
           "hour": 3,
-          "active_users": 542,
-          "sessions": 961,
-          "page_views": 2102
+          "active_users": 557,
+          "sessions": 970,
+          "page_views": 2035
         },
         {
           "hour": 4,
-          "active_users": 435,
-          "sessions": 758,
-          "page_views": 1700
+          "active_users": 447,
+          "sessions": 764,
+          "page_views": 1685
         },
         {
           "hour": 5,
-          "active_users": 447,
-          "sessions": 785,
-          "page_views": 1677
+          "active_users": 442,
+          "sessions": 768,
+          "page_views": 1642
         },
         {
           "hour": 6,
-          "active_users": 758,
-          "sessions": 1401,
-          "page_views": 2779
+          "active_users": 731,
+          "sessions": 1364,
+          "page_views": 2693
         },
         {
           "hour": 7,
-          "active_users": 1410,
-          "sessions": 2786,
-          "page_views": 5038
+          "active_users": 1349,
+          "sessions": 2687,
+          "page_views": 4867
         },
         {
           "hour": 8,
-          "active_users": 2330,
-          "sessions": 4843,
-          "page_views": 8584
+          "active_users": 2250,
+          "sessions": 4650,
+          "page_views": 8196
         },
         {
           "hour": 9,
-          "active_users": 3618,
-          "sessions": 8573,
-          "page_views": 15195
+          "active_users": 3491,
+          "sessions": 8169,
+          "page_views": 14431
         },
         {
           "hour": 10,
-          "active_users": 5431,
-          "sessions": 14598,
-          "page_views": 34105
+          "active_users": 5232,
+          "sessions": 13916,
+          "page_views": 32360
         },
         {
           "hour": 11,
-          "active_users": 5987,
-          "sessions": 17566,
-          "page_views": 36290
+          "active_users": 5798,
+          "sessions": 16671,
+          "page_views": 34407
         },
         {
           "hour": 12,
-          "active_users": 5792,
-          "sessions": 16089,
-          "page_views": 30880
+          "active_users": 5657,
+          "sessions": 15394,
+          "page_views": 29582
         },
         {
           "hour": 13,
-          "active_users": 5345,
-          "sessions": 14076,
-          "page_views": 25896
+          "active_users": 5177,
+          "sessions": 13593,
+          "page_views": 24520
         },
         {
           "hour": 14,
-          "active_users": 5196,
-          "sessions": 13414,
-          "page_views": 24124
+          "active_users": 5003,
+          "sessions": 12740,
+          "page_views": 22945
         },
         {
           "hour": 15,
-          "active_users": 4840,
-          "sessions": 12447,
-          "page_views": 22126
+          "active_users": 4691,
+          "sessions": 11813,
+          "page_views": 20968
         },
         {
           "hour": 16,
-          "active_users": 4385,
-          "sessions": 10523,
-          "page_views": 18151
+          "active_users": 4244,
+          "sessions": 9948,
+          "page_views": 17338
         },
         {
           "hour": 17,
-          "active_users": 3801,
-          "sessions": 8226,
-          "page_views": 13950
+          "active_users": 3697,
+          "sessions": 7961,
+          "page_views": 13435
         },
         {
           "hour": 18,
-          "active_users": 3375,
-          "sessions": 7233,
-          "page_views": 12069
+          "active_users": 3282,
+          "sessions": 6898,
+          "page_views": 11704
         },
         {
           "hour": 19,
-          "active_users": 2989,
-          "sessions": 6087,
-          "page_views": 10118
+          "active_users": 2900,
+          "sessions": 5945,
+          "page_views": 9823
         },
         {
           "hour": 20,
-          "active_users": 2744,
-          "sessions": 5498,
-          "page_views": 9479
+          "active_users": 2647,
+          "sessions": 5260,
+          "page_views": 9068
         },
         {
           "hour": 21,
-          "active_users": 2426,
-          "sessions": 4703,
-          "page_views": 8419
+          "active_users": 2338,
+          "sessions": 4511,
+          "page_views": 8088
         },
         {
           "hour": 22,
-          "active_users": 2324,
-          "sessions": 4453,
-          "page_views": 7967
+          "active_users": 2256,
+          "sessions": 4369,
+          "page_views": 7734
         },
         {
           "hour": 23,
-          "active_users": 2173,
-          "sessions": 4169,
-          "page_views": 7361
+          "active_users": 2104,
+          "sessions": 4114,
+          "page_views": 7187
         }
       ]
     },
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260927",
-      "end_date": "20261225",
+      "start_date": "20260928",
+      "end_date": "20261226",
       "hours": [
         {
           "hour": 0,
-          "active_users": 3222,
-          "sessions": 7186,
-          "page_views": 12554
+          "active_users": 3244,
+          "sessions": 7237,
+          "page_views": 12649
         },
         {
           "hour": 1,
-          "active_users": 2241,
-          "sessions": 4533,
-          "page_views": 8226
+          "active_users": 2263,
+          "sessions": 4598,
+          "page_views": 8300
         },
         {
           "hour": 2,
-          "active_users": 1494,
-          "sessions": 2894,
-          "page_views": 5477
+          "active_users": 1522,
+          "sessions": 2956,
+          "page_views": 5563
         },
         {
           "hour": 3,
-          "active_users": 1098,
-          "sessions": 1987,
-          "page_views": 3890
+          "active_users": 1120,
+          "sessions": 2018,
+          "page_views": 3915
         },
         {
           "hour": 4,
-          "active_users": 862,
-          "sessions": 1561,
-          "page_views": 3040
+          "active_users": 879,
+          "sessions": 1586,
+          "page_views": 3069
         },
         {
           "hour": 5,
-          "active_users": 860,
-          "sessions": 1583,
-          "page_views": 3045
+          "active_users": 877,
+          "sessions": 1610,
+          "page_views": 3089
         },
         {
           "hour": 6,
-          "active_users": 1413,
-          "sessions": 2806,
-          "page_views": 5101
+          "active_users": 1430,
+          "sessions": 2775,
+          "page_views": 5143
         },
         {
           "hour": 7,
-          "active_users": 2664,
-          "sessions": 5843,
-          "page_views": 9766
+          "active_users": 2685,
+          "sessions": 5884,
+          "page_views": 9840
         },
         {
           "hour": 8,
-          "active_users": 4594,
-          "sessions": 10697,
-          "page_views": 17902
+          "active_users": 4613,
+          "sessions": 10727,
+          "page_views": 17982
         },
         {
           "hour": 9,
-          "active_users": 6879,
-          "sessions": 18803,
-          "page_views": 30951
+          "active_users": 6899,
+          "sessions": 18900,
+          "page_views": 31078
         },
         {
           "hour": 10,
-          "active_users": 9960,
-          "sessions": 31850,
-          "page_views": 68231
+          "active_users": 9982,
+          "sessions": 31964,
+          "page_views": 68397
         },
         {
           "hour": 11,
-          "active_users": 11163,
-          "sessions": 37560,
-          "page_views": 75779
+          "active_users": 11189,
+          "sessions": 37804,
+          "page_views": 75948
         },
         {
           "hour": 12,
-          "active_users": 10966,
-          "sessions": 36127,
-          "page_views": 66505
+          "active_users": 10998,
+          "sessions": 36245,
+          "page_views": 66699
         },
         {
           "hour": 13,
-          "active_users": 10126,
-          "sessions": 31575,
-          "page_views": 56552
+          "active_users": 10165,
+          "sessions": 31784,
+          "page_views": 56677
         },
         {
           "hour": 14,
-          "active_users": 9707,
-          "sessions": 30194,
-          "page_views": 53256
+          "active_users": 9729,
+          "sessions": 30225,
+          "page_views": 53372
         },
         {
           "hour": 15,
-          "active_users": 9188,
-          "sessions": 27698,
-          "page_views": 49148
+          "active_users": 9211,
+          "sessions": 27747,
+          "page_views": 49221
         },
         {
           "hour": 16,
-          "active_users": 8566,
-          "sessions": 24172,
-          "page_views": 41069
+          "active_users": 8593,
+          "sessions": 24123,
+          "page_views": 41195
         },
         {
           "hour": 17,
-          "active_users": 7473,
-          "sessions": 19209,
-          "page_views": 31454
+          "active_users": 7485,
+          "sessions": 19215,
+          "page_views": 31519
         },
         {
           "hour": 18,
-          "active_users": 6797,
-          "sessions": 16350,
-          "page_views": 26484
+          "active_users": 6831,
+          "sessions": 16353,
+          "page_views": 26596
         },
         {
           "hour": 19,
-          "active_users": 5944,
-          "sessions": 14065,
-          "page_views": 22471
+          "active_users": 5975,
+          "sessions": 14171,
+          "page_views": 22606
         },
         {
           "hour": 20,
           "active_users": 5603,
-          "sessions": 12735,
-          "page_views": 20861
+          "sessions": 12752,
+          "page_views": 20816
         },
         {
           "hour": 21,
-          "active_users": 5083,
-          "sessions": 11262,
-          "page_views": 18803
+          "active_users": 5089,
+          "sessions": 11302,
+          "page_views": 18816
         },
         {
           "hour": 22,
-          "active_users": 4825,
-          "sessions": 10651,
-          "page_views": 17661
+          "active_users": 4836,
+          "sessions": 10705,
+          "page_views": 17734
         },
         {
           "hour": 23,
-          "active_users": 4319,
-          "sessions": 9458,
-          "page_views": 15836
+          "active_users": 4329,
+          "sessions": 9524,
+          "page_views": 15941
         }
       ]
     },
@@ -608,151 +608,151 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261225",
+      "end_date": "20261226",
       "hours": [
         {
           "hour": 0,
-          "active_users": 18559,
-          "sessions": 39284,
-          "page_views": 67299
+          "active_users": 18593,
+          "sessions": 39351,
+          "page_views": 67449
         },
         {
           "hour": 1,
-          "active_users": 13969,
-          "sessions": 26515,
-          "page_views": 46931
+          "active_users": 14000,
+          "sessions": 26615,
+          "page_views": 47048
         },
         {
           "hour": 2,
-          "active_users": 9413,
-          "sessions": 16465,
-          "page_views": 30713
+          "active_users": 9446,
+          "sessions": 16534,
+          "page_views": 30814
         },
         {
           "hour": 3,
-          "active_users": 8206,
-          "sessions": 11995,
-          "page_views": 21598
+          "active_users": 8232,
+          "sessions": 12038,
+          "page_views": 21652
         },
         {
           "hour": 4,
-          "active_users": 7477,
-          "sessions": 10644,
-          "page_views": 16617
+          "active_users": 7498,
+          "sessions": 10674,
+          "page_views": 16653
         },
         {
           "hour": 5,
-          "active_users": 7828,
-          "sessions": 11312,
-          "page_views": 17084
+          "active_users": 7847,
+          "sessions": 11344,
+          "page_views": 17137
         },
         {
           "hour": 6,
-          "active_users": 9961,
-          "sessions": 16478,
-          "page_views": 26062
+          "active_users": 9979,
+          "sessions": 16510,
+          "page_views": 26107
         },
         {
           "hour": 7,
-          "active_users": 15301,
-          "sessions": 31015,
-          "page_views": 46720
+          "active_users": 15325,
+          "sessions": 31046,
+          "page_views": 46803
         },
         {
           "hour": 8,
-          "active_users": 24291,
-          "sessions": 58984,
-          "page_views": 87522
+          "active_users": 24316,
+          "sessions": 59057,
+          "page_views": 87636
         },
         {
           "hour": 9,
-          "active_users": 40540,
-          "sessions": 104380,
-          "page_views": 160293
+          "active_users": 40574,
+          "sessions": 104516,
+          "page_views": 160470
         },
         {
           "hour": 10,
-          "active_users": 52975,
-          "sessions": 176319,
-          "page_views": 359102
+          "active_users": 53024,
+          "sessions": 176427,
+          "page_views": 359338
         },
         {
           "hour": 11,
-          "active_users": 60174,
-          "sessions": 220398,
-          "page_views": 430806
+          "active_users": 60221,
+          "sessions": 220706,
+          "page_views": 431093
         },
         {
           "hour": 12,
-          "active_users": 59056,
-          "sessions": 212910,
-          "page_views": 382609
+          "active_users": 59120,
+          "sessions": 213002,
+          "page_views": 382901
         },
         {
           "hour": 13,
-          "active_users": 56782,
-          "sessions": 191953,
-          "page_views": 332175
+          "active_users": 56820,
+          "sessions": 192093,
+          "page_views": 332391
         },
         {
           "hour": 14,
-          "active_users": 54442,
-          "sessions": 180584,
-          "page_views": 314028
+          "active_users": 54480,
+          "sessions": 180653,
+          "page_views": 314257
         },
         {
           "hour": 15,
-          "active_users": 52224,
-          "sessions": 166336,
-          "page_views": 282406
+          "active_users": 52265,
+          "sessions": 166483,
+          "page_views": 282620
         },
         {
           "hour": 16,
-          "active_users": 48673,
-          "sessions": 145713,
-          "page_views": 229634
+          "active_users": 48720,
+          "sessions": 145745,
+          "page_views": 229846
         },
         {
           "hour": 17,
-          "active_users": 46076,
-          "sessions": 116160,
-          "page_views": 175153
+          "active_users": 46122,
+          "sessions": 116240,
+          "page_views": 175342
         },
         {
           "hour": 18,
-          "active_users": 37040,
-          "sessions": 94119,
-          "page_views": 140595
+          "active_users": 37097,
+          "sessions": 94256,
+          "page_views": 140819
         },
         {
           "hour": 19,
-          "active_users": 34515,
-          "sessions": 83547,
-          "page_views": 126236
+          "active_users": 34555,
+          "sessions": 83630,
+          "page_views": 126459
         },
         {
           "hour": 20,
-          "active_users": 33350,
-          "sessions": 76177,
-          "page_views": 117623
+          "active_users": 33371,
+          "sessions": 76208,
+          "page_views": 117688
         },
         {
           "hour": 21,
-          "active_users": 30090,
-          "sessions": 67055,
-          "page_views": 107450
+          "active_users": 30124,
+          "sessions": 67139,
+          "page_views": 107571
         },
         {
           "hour": 22,
-          "active_users": 28345,
-          "sessions": 60847,
-          "page_views": 98214
+          "active_users": 28419,
+          "sessions": 60978,
+          "page_views": 98382
         },
         {
           "hour": 23,
-          "active_users": 24314,
-          "sessions": 52545,
-          "page_views": 86479
+          "active_users": 24345,
+          "sessions": 52708,
+          "page_views": 86683
         }
       ]
     }

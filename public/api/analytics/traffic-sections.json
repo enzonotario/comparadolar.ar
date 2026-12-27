@@ -1,68 +1,68 @@
 {
-  "start_date": "20261126",
-  "end_date": "20261225",
+  "start_date": "20261127",
+  "end_date": "20261226",
   "sections": [
     {
       "section": "usd",
       "label": "Dólar",
-      "page_views": 256778,
-      "share": 0.825,
-      "pages": 49
+      "page_views": 245353,
+      "share": 0.824,
+      "pages": 48
     },
     {
       "section": "usdt",
       "label": "USDT",
-      "page_views": 18933,
+      "page_views": 18115,
       "share": 0.0608,
-      "pages": 18
+      "pages": 19
     },
     {
       "section": "usdc",
       "label": "USDC",
-      "page_views": 15674,
-      "share": 0.0504,
-      "pages": 22
+      "page_views": 15053,
+      "share": 0.0506,
+      "pages": 21
     },
     {
       "section": "terminal",
       "label": "Terminal",
-      "page_views": 14208,
-      "share": 0.0456,
+      "page_views": 13712,
+      "share": 0.046,
       "pages": 5
     },
     {
       "section": "btc",
       "label": "Bitcoin",
-      "page_views": 2658,
-      "share": 0.0085,
+      "page_views": 2619,
+      "share": 0.0088,
       "pages": 13
     },
     {
       "section": "graficos",
       "label": "Gráficos",
-      "page_views": 1262,
+      "page_views": 1222,
       "share": 0.0041,
       "pages": 5
     },
     {
       "section": "eth",
       "label": "Ethereum",
-      "page_views": 838,
-      "share": 0.0027,
+      "page_views": 831,
+      "share": 0.0028,
       "pages": 6
     },
     {
       "section": "remesas",
       "label": "Remesas",
-      "page_views": 655,
+      "page_views": 623,
       "share": 0.0021,
       "pages": 1
     },
     {
       "section": "datos-abiertos",
       "label": "Datos abiertos",
-      "page_views": 77,
-      "share": 0.0002,
+      "page_views": 78,
+      "share": 0.0003,
       "pages": 1
     },
     {
@@ -75,16 +75,16 @@
     {
       "section": "institucional",
       "label": "Acerca de, contacto, privacidad y uso de datos",
-      "page_views": 56,
+      "page_views": 51,
       "share": 0.0002,
       "pages": 4
     },
     {
       "section": "otras",
       "label": "Otras páginas",
-      "page_views": 28,
+      "page_views": 29,
       "share": 0.0001,
-      "pages": 20
+      "pages": 19
     },
     {
       "section": "sumarse",
@@ -105,56 +105,56 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261219",
-      "end_date": "20261225",
+      "start_date": "20261220",
+      "end_date": "20261226",
       "sections": [
         {
           "section": "usd",
           "label": "Dólar",
-          "page_views": 43787,
-          "share": 0.8654,
+          "page_views": 44076,
+          "share": 0.8648,
           "pages": 41
-        },
-        {
-          "section": "usdt",
-          "label": "USDT",
-          "page_views": 2673,
-          "share": 0.0528,
-          "pages": 17
         },
         {
           "section": "usdc",
           "label": "USDC",
-          "page_views": 2670,
-          "share": 0.0528,
+          "page_views": 2712,
+          "share": 0.0532,
           "pages": 15
+        },
+        {
+          "section": "usdt",
+          "label": "USDT",
+          "page_views": 2694,
+          "share": 0.0529,
+          "pages": 18
         },
         {
           "section": "terminal",
           "label": "Terminal",
-          "page_views": 609,
-          "share": 0.012,
-          "pages": 3
+          "page_views": 620,
+          "share": 0.0122,
+          "pages": 5
         },
         {
           "section": "btc",
           "label": "Bitcoin",
-          "page_views": 387,
-          "share": 0.0076,
-          "pages": 5
+          "page_views": 400,
+          "share": 0.0078,
+          "pages": 6
         },
         {
           "section": "graficos",
           "label": "Gráficos",
-          "page_views": 175,
-          "share": 0.0035,
-          "pages": 3
+          "page_views": 163,
+          "share": 0.0032,
+          "pages": 4
         },
         {
           "section": "eth",
           "label": "Ethereum",
-          "page_views": 142,
-          "share": 0.0028,
+          "page_views": 152,
+          "share": 0.003,
           "pages": 4
         },
         {
@@ -167,30 +167,37 @@
         {
           "section": "datos-abiertos",
           "label": "Datos abiertos",
-          "page_views": 17,
+          "page_views": 16,
           "share": 0.0003,
           "pages": 1
         },
         {
           "section": "institucional",
           "label": "Acerca de, contacto, privacidad y uso de datos",
-          "page_views": 10,
+          "page_views": 12,
           "share": 0.0002,
           "pages": 3
         },
         {
           "section": "sumarse",
           "label": "Sumarse",
-          "page_views": 8,
-          "share": 0.0002,
+          "page_views": 6,
+          "share": 0.0001,
           "pages": 1
         },
         {
           "section": "mcp",
           "label": "MCP / IA",
-          "page_views": 7,
+          "page_views": 5,
           "share": 0.0001,
           "pages": 1
+        },
+        {
+          "section": "otras",
+          "label": "Otras páginas",
+          "page_views": 5,
+          "share": 0.0001,
+          "pages": 3
         },
         {
           "section": "usd-ccl",
@@ -198,83 +205,76 @@
           "page_views": 4,
           "share": 0.0001,
           "pages": 1
-        },
-        {
-          "section": "otras",
-          "label": "Otras páginas",
-          "page_views": 3,
-          "share": 0.0001,
-          "pages": 2
         }
       ]
     },
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261126",
-      "end_date": "20261225",
+      "start_date": "20261127",
+      "end_date": "20261226",
       "sections": [
         {
           "section": "usd",
           "label": "Dólar",
-          "page_views": 256778,
-          "share": 0.825,
-          "pages": 49
+          "page_views": 245353,
+          "share": 0.824,
+          "pages": 48
         },
         {
           "section": "usdt",
           "label": "USDT",
-          "page_views": 18933,
+          "page_views": 18115,
           "share": 0.0608,
-          "pages": 18
+          "pages": 19
         },
         {
           "section": "usdc",
           "label": "USDC",
-          "page_views": 15674,
-          "share": 0.0504,
-          "pages": 22
+          "page_views": 15053,
+          "share": 0.0506,
+          "pages": 21
         },
         {
           "section": "terminal",
           "label": "Terminal",
-          "page_views": 14208,
-          "share": 0.0456,
+          "page_views": 13712,
+          "share": 0.046,
           "pages": 5
         },
         {
           "section": "btc",
           "label": "Bitcoin",
-          "page_views": 2658,
-          "share": 0.0085,
+          "page_views": 2619,
+          "share": 0.0088,
           "pages": 13
         },
         {
           "section": "graficos",
           "label": "Gráficos",
-          "page_views": 1262,
+          "page_views": 1222,
           "share": 0.0041,
           "pages": 5
         },
         {
           "section": "eth",
           "label": "Ethereum",
-          "page_views": 838,
-          "share": 0.0027,
+          "page_views": 831,
+          "share": 0.0028,
           "pages": 6
         },
         {
           "section": "remesas",
           "label": "Remesas",
-          "page_views": 655,
+          "page_views": 623,
           "share": 0.0021,
           "pages": 1
         },
         {
           "section": "datos-abiertos",
           "label": "Datos abiertos",
-          "page_views": 77,
-          "share": 0.0002,
+          "page_views": 78,
+          "share": 0.0003,
           "pages": 1
         },
         {
@@ -287,16 +287,16 @@
         {
           "section": "institucional",
           "label": "Acerca de, contacto, privacidad y uso de datos",
-          "page_views": 56,
+          "page_views": 51,
           "share": 0.0002,
           "pages": 4
         },
         {
           "section": "otras",
           "label": "Otras páginas",
-          "page_views": 28,
+          "page_views": 29,
           "share": 0.0001,
-          "pages": 20
+          "pages": 19
         },
         {
           "section": "sumarse",
@@ -317,55 +317,55 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20260927",
-      "end_date": "20261225",
+      "start_date": "20260928",
+      "end_date": "20261226",
       "sections": [
         {
           "section": "usd",
           "label": "Dólar",
-          "page_views": 554072,
-          "share": 0.8344,
+          "page_views": 555800,
+          "share": 0.8343,
           "pages": 60
         },
         {
           "section": "usdt",
           "label": "USDT",
-          "page_views": 45708,
+          "page_views": 45800,
           "share": 0.0688,
-          "pages": 22
+          "pages": 23
         },
         {
           "section": "usdc",
           "label": "USDC",
-          "page_views": 32480,
-          "share": 0.0489,
+          "page_views": 32657,
+          "share": 0.049,
           "pages": 23
         },
         {
           "section": "terminal",
           "label": "Terminal",
-          "page_views": 19885,
+          "page_views": 19947,
           "share": 0.0299,
           "pages": 7
         },
         {
           "section": "btc",
           "label": "Bitcoin",
-          "page_views": 4820,
+          "page_views": 4855,
           "share": 0.0073,
           "pages": 15
         },
         {
           "section": "graficos",
           "label": "Gráficos",
-          "page_views": 3164,
-          "share": 0.0048,
+          "page_views": 3157,
+          "share": 0.0047,
           "pages": 5
         },
         {
           "section": "eth",
           "label": "Ethereum",
-          "page_views": 1697,
+          "page_views": 1719,
           "share": 0.0026,
           "pages": 12
         },
@@ -379,21 +379,21 @@
         {
           "section": "otras",
           "label": "Otras páginas",
-          "page_views": 359,
+          "page_views": 350,
           "share": 0.0005,
           "pages": 47
         },
         {
           "section": "institucional",
           "label": "Acerca de, contacto, privacidad y uso de datos",
-          "page_views": 120,
+          "page_views": 122,
           "share": 0.0002,
           "pages": 4
         },
         {
           "section": "datos-abiertos",
           "label": "Datos abiertos",
-          "page_views": 77,
+          "page_views": 78,
           "share": 0.0001,
           "pages": 1
         },
@@ -424,47 +424,47 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261225",
+      "end_date": "20261226",
       "sections": [
         {
           "section": "usd",
           "label": "Dólar",
-          "page_views": 3230320,
-          "share": 0.8723,
+          "page_views": 3233308,
+          "share": 0.8722,
           "pages": 82
         },
         {
           "section": "usdt",
           "label": "USDT",
-          "page_views": 215211,
+          "page_views": 215534,
           "share": 0.0581,
-          "pages": 49
+          "pages": 50
         },
         {
           "section": "usdc",
           "label": "USDC",
-          "page_views": 134301,
+          "page_views": 134612,
           "share": 0.0363,
           "pages": 27
         },
         {
           "section": "terminal",
           "label": "Terminal",
-          "page_views": 47539,
+          "page_views": 47612,
           "share": 0.0128,
           "pages": 10
         },
         {
           "section": "btc",
           "label": "Bitcoin",
-          "page_views": 22970,
+          "page_views": 23021,
           "share": 0.0062,
           "pages": 18
         },
         {
           "section": "graficos",
           "label": "Gráficos",
-          "page_views": 18137,
+          "page_views": 18156,
           "share": 0.0049,
           "pages": 7
         },
@@ -478,21 +478,21 @@
         {
           "section": "eth",
           "label": "Ethereum",
-          "page_views": 11411,
+          "page_views": 11438,
           "share": 0.0031,
           "pages": 15
         },
         {
           "section": "otras",
           "label": "Otras páginas",
-          "page_views": 2847,
+          "page_views": 2849,
           "share": 0.0008,
           "pages": 251
         },
         {
           "section": "remesas",
           "label": "Remesas",
-          "page_views": 2170,
+          "page_views": 2183,
           "share": 0.0006,
           "pages": 1
         },
@@ -506,14 +506,14 @@
         {
           "section": "institucional",
           "label": "Acerca de, contacto, privacidad y uso de datos",
-          "page_views": 123,
+          "page_views": 125,
           "share": 0,
           "pages": 4
         },
         {
           "section": "datos-abiertos",
           "label": "Datos abiertos",
-          "page_views": 77,
+          "page_views": 78,
           "share": 0,
           "pages": 1
         },
