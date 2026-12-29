@@ -1,8 +1,13 @@
 [
   {
+    "date": "20261228",
+    "event_type": "provider_click",
+    "clicks": 108
+  },
+  {
     "date": "20261227",
     "event_type": "provider_click",
-    "clicks": 38
+    "clicks": 46
   },
   {
     "date": "20261226",
@@ -256,16 +261,6 @@
   },
   {
     "date": "20261129",
-    "event_type": "provider_click",
-    "clicks": 60
-  },
-  {
-    "date": "20261128",
-    "event_type": "click",
-    "clicks": 4
-  },
-  {
-    "date": "20261128",
     "event_type": "provider_click",
     "clicks": 60
   }

@@ -1,13 +1,24 @@
 [
   {
+    "date": "20261228",
+    "categories": {
+      "USDC": 21,
+      "Página Amiga": 20,
+      "Remesas": 2,
+      "Dólar": 60,
+      "USDT": 5
+    },
+    "total": 108
+  },
+  {
     "date": "20261227",
     "categories": {
-      "USDC": 12,
-      "Dólar": 19,
-      "Página Amiga": 6,
-      "USDT": 1
+      "USDC": 15,
+      "Dólar": 23,
+      "USDT": 2,
+      "Página Amiga": 6
     },
-    "total": 38
+    "total": 46
   },
   {
     "date": "20261226",
@@ -322,16 +333,5 @@
       "USDT": 2
     },
     "total": 66
-  },
-  {
-    "date": "20261128",
-    "categories": {
-      "Remesas": 3,
-      "Dólar": 50,
-      "Página Amiga": 2,
-      "USDT": 2,
-      "USDC": 7
-    },
-    "total": 64
   }
 ]
