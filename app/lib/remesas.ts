@@ -68,6 +68,7 @@ const COMPANY_DISPLAY_NAMES: Record<string, string> = {
   lbfinanzas: "LB Finanzas",
   letsbit: "LB Finanzas",
   peanut: "Peanut",
+  vitawallet: "Vita Wallet",
 };
 
 /** Mapeo remesa → cotización ComparaDolar para la columna "Vendes a". */
@@ -85,6 +86,7 @@ export const REMESA_QUOTE_MAP: Record<string, RemesaQuoteMapping> = {
   lbfinanzas: { asset: "usdc", slug: "letsbit" },
   letsbit: { asset: "usdc", slug: "letsbit" },
   peanut: { asset: "usdc", slug: "peanut" },
+  vitawallet: { asset: "usd", slug: "vitawallet" },
 };
 
 export const REMESA_INSTITUTIONS: Record<string, RemesaInstitutionMeta> = {
@@ -167,6 +169,11 @@ export const REMESA_INSTITUTIONS: Record<string, RemesaInstitutionMeta> = {
     displayName: "Peanut",
     logo: "https://api.argentinadatos.com/static/logos/peanut.svg",
     url: "https://peanut.me/?ref=comparadolar",
+  },
+  vitawallet: {
+    displayName: "Vita Wallet",
+    logo: "https://api.argentinadatos.com/static/logos/vitawallet.svg",
+    url: "https://vitawallet.io/ar?ref=comparadolar",
   },
 };
 
