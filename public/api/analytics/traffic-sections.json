@@ -1,60 +1,60 @@
 {
-  "start_date": "20261130",
-  "end_date": "20261229",
+  "start_date": "20261201",
+  "end_date": "20261230",
   "sections": [
     {
       "section": "usd",
       "label": "Dólar",
-      "page_views": 247578,
-      "share": 0.8288,
-      "pages": 48
+      "page_views": 241103,
+      "share": 0.8292,
+      "pages": 47
     },
     {
       "section": "usdt",
       "label": "USDT",
-      "page_views": 17877,
-      "share": 0.0598,
+      "page_views": 17414,
+      "share": 0.0599,
       "pages": 19
     },
     {
       "section": "usdc",
       "label": "USDC",
-      "page_views": 15076,
+      "page_views": 14676,
       "share": 0.0505,
       "pages": 20
     },
     {
       "section": "terminal",
       "label": "Terminal",
-      "page_views": 12496,
-      "share": 0.0418,
+      "page_views": 12021,
+      "share": 0.0413,
       "pages": 5
     },
     {
       "section": "btc",
       "label": "Bitcoin",
-      "page_views": 2726,
-      "share": 0.0091,
+      "page_views": 2711,
+      "share": 0.0093,
       "pages": 14
     },
     {
       "section": "graficos",
       "label": "Gráficos",
-      "page_views": 1214,
-      "share": 0.0041,
+      "page_views": 1125,
+      "share": 0.0039,
       "pages": 5
     },
     {
       "section": "eth",
       "label": "Ethereum",
-      "page_views": 868,
+      "page_views": 851,
       "share": 0.0029,
       "pages": 8
     },
     {
       "section": "remesas",
       "label": "Remesas",
-      "page_views": 605,
+      "page_views": 592,
       "share": 0.002,
       "pages": 1
     },
@@ -68,35 +68,35 @@
     {
       "section": "mcp",
       "label": "MCP / IA",
-      "page_views": 63,
+      "page_views": 66,
       "share": 0.0002,
       "pages": 2
     },
     {
       "section": "institucional",
       "label": "Acerca de, contacto, privacidad y uso de datos",
-      "page_views": 52,
+      "page_views": 45,
       "share": 0.0002,
-      "pages": 4
+      "pages": 3
     },
     {
       "section": "otras",
       "label": "Otras páginas",
-      "page_views": 35,
+      "page_views": 33,
       "share": 0.0001,
       "pages": 20
     },
     {
       "section": "sumarse",
       "label": "Sumarse",
-      "page_views": 21,
+      "page_views": 20,
       "share": 0.0001,
       "pages": 1
     },
     {
       "section": "usd-ccl",
       "label": "Dólar CCL",
-      "page_views": 10,
+      "page_views": 11,
       "share": 0,
       "pages": 1
     }
@@ -105,104 +105,104 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261223",
-      "end_date": "20261229",
+      "start_date": "20261224",
+      "end_date": "20261230",
       "sections": [
         {
           "section": "usd",
           "label": "Dólar",
-          "page_views": 41092,
-          "share": 0.8564,
+          "page_views": 39416,
+          "share": 0.8495,
           "pages": 42
         },
         {
           "section": "usdt",
           "label": "USDT",
-          "page_views": 2809,
-          "share": 0.0585,
-          "pages": 17
+          "page_views": 2933,
+          "share": 0.0632,
+          "pages": 18
         },
         {
           "section": "usdc",
           "label": "USDC",
-          "page_views": 2624,
-          "share": 0.0547,
-          "pages": 14
+          "page_views": 2587,
+          "share": 0.0558,
+          "pages": 16
         },
         {
           "section": "terminal",
           "label": "Terminal",
-          "page_views": 587,
-          "share": 0.0122,
+          "page_views": 607,
+          "share": 0.0131,
           "pages": 5
         },
         {
           "section": "btc",
           "label": "Bitcoin",
-          "page_views": 429,
-          "share": 0.0089,
-          "pages": 7
+          "page_views": 427,
+          "share": 0.0092,
+          "pages": 8
         },
         {
           "section": "eth",
           "label": "Ethereum",
-          "page_views": 159,
+          "page_views": 155,
           "share": 0.0033,
           "pages": 3
         },
         {
           "section": "graficos",
           "label": "Gráficos",
-          "page_views": 136,
-          "share": 0.0028,
+          "page_views": 148,
+          "share": 0.0032,
           "pages": 5
         },
         {
           "section": "remesas",
           "label": "Remesas",
-          "page_views": 101,
-          "share": 0.0021,
+          "page_views": 85,
+          "share": 0.0018,
           "pages": 1
         },
         {
           "section": "datos-abiertos",
           "label": "Datos abiertos",
-          "page_views": 11,
+          "page_views": 10,
+          "share": 0.0002,
+          "pages": 1
+        },
+        {
+          "section": "mcp",
+          "label": "MCP / IA",
+          "page_views": 8,
           "share": 0.0002,
           "pages": 1
         },
         {
           "section": "institucional",
           "label": "Acerca de, contacto, privacidad y uso de datos",
-          "page_views": 11,
+          "page_views": 8,
           "share": 0.0002,
-          "pages": 3
+          "pages": 2
         },
         {
           "section": "otras",
           "label": "Otras páginas",
-          "page_views": 9,
+          "page_views": 8,
           "share": 0.0002,
           "pages": 4
         },
         {
-          "section": "mcp",
-          "label": "MCP / IA",
-          "page_views": 6,
+          "section": "usd-ccl",
+          "label": "Dólar CCL",
+          "page_views": 4,
           "share": 0.0001,
           "pages": 1
         },
         {
           "section": "sumarse",
           "label": "Sumarse",
-          "page_views": 6,
-          "share": 0.0001,
-          "pages": 1
-        },
-        {
-          "section": "usd-ccl",
-          "label": "Dólar CCL",
-          "page_views": 4,
+          "page_views": 3,
           "share": 0.0001,
           "pages": 1
         }
@@ -211,62 +211,62 @@
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261130",
-      "end_date": "20261229",
+      "start_date": "20261201",
+      "end_date": "20261230",
       "sections": [
         {
           "section": "usd",
           "label": "Dólar",
-          "page_views": 247578,
-          "share": 0.8288,
-          "pages": 48
+          "page_views": 241103,
+          "share": 0.8292,
+          "pages": 47
         },
         {
           "section": "usdt",
           "label": "USDT",
-          "page_views": 17877,
-          "share": 0.0598,
+          "page_views": 17414,
+          "share": 0.0599,
           "pages": 19
         },
         {
           "section": "usdc",
           "label": "USDC",
-          "page_views": 15076,
+          "page_views": 14676,
           "share": 0.0505,
           "pages": 20
         },
         {
           "section": "terminal",
           "label": "Terminal",
-          "page_views": 12496,
-          "share": 0.0418,
+          "page_views": 12021,
+          "share": 0.0413,
           "pages": 5
         },
         {
           "section": "btc",
           "label": "Bitcoin",
-          "page_views": 2726,
-          "share": 0.0091,
+          "page_views": 2711,
+          "share": 0.0093,
           "pages": 14
         },
         {
           "section": "graficos",
           "label": "Gráficos",
-          "page_views": 1214,
-          "share": 0.0041,
+          "page_views": 1125,
+          "share": 0.0039,
           "pages": 5
         },
         {
           "section": "eth",
           "label": "Ethereum",
-          "page_views": 868,
+          "page_views": 851,
           "share": 0.0029,
           "pages": 8
         },
         {
           "section": "remesas",
           "label": "Remesas",
-          "page_views": 605,
+          "page_views": 592,
           "share": 0.002,
           "pages": 1
         },
@@ -280,35 +280,35 @@
         {
           "section": "mcp",
           "label": "MCP / IA",
-          "page_views": 63,
+          "page_views": 66,
           "share": 0.0002,
           "pages": 2
         },
         {
           "section": "institucional",
           "label": "Acerca de, contacto, privacidad y uso de datos",
-          "page_views": 52,
+          "page_views": 45,
           "share": 0.0002,
-          "pages": 4
+          "pages": 3
         },
         {
           "section": "otras",
           "label": "Otras páginas",
-          "page_views": 35,
+          "page_views": 33,
           "share": 0.0001,
           "pages": 20
         },
         {
           "section": "sumarse",
           "label": "Sumarse",
-          "page_views": 21,
+          "page_views": 20,
           "share": 0.0001,
           "pages": 1
         },
         {
           "section": "usd-ccl",
           "label": "Dólar CCL",
-          "page_views": 10,
+          "page_views": 11,
           "share": 0,
           "pages": 1
         }
@@ -317,69 +317,69 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20261001",
-      "end_date": "20261229",
+      "start_date": "20261002",
+      "end_date": "20261230",
       "sections": [
         {
           "section": "usd",
           "label": "Dólar",
-          "page_views": 561593,
-          "share": 0.835,
+          "page_views": 563847,
+          "share": 0.8352,
           "pages": 59
         },
         {
           "section": "usdt",
           "label": "USDT",
-          "page_views": 45801,
-          "share": 0.0681,
+          "page_views": 45863,
+          "share": 0.0679,
           "pages": 23
         },
         {
           "section": "usdc",
           "label": "USDC",
-          "page_views": 33200,
+          "page_views": 33379,
           "share": 0.0494,
           "pages": 23
         },
         {
           "section": "terminal",
           "label": "Terminal",
-          "page_views": 19937,
+          "page_views": 19955,
           "share": 0.0296,
           "pages": 6
         },
         {
           "section": "btc",
           "label": "Bitcoin",
-          "page_views": 4999,
-          "share": 0.0074,
+          "page_views": 5033,
+          "share": 0.0075,
           "pages": 16
         },
         {
           "section": "graficos",
           "label": "Gráficos",
-          "page_views": 3071,
+          "page_views": 3077,
           "share": 0.0046,
           "pages": 5
         },
         {
           "section": "eth",
           "label": "Ethereum",
-          "page_views": 1763,
+          "page_views": 1761,
           "share": 0.0026,
           "pages": 12
         },
         {
           "section": "remesas",
           "label": "Remesas",
-          "page_views": 1549,
+          "page_views": 1550,
           "share": 0.0023,
           "pages": 1
         },
         {
           "section": "otras",
           "label": "Otras páginas",
-          "page_views": 283,
+          "page_views": 263,
           "share": 0.0004,
           "pages": 44
         },
@@ -400,14 +400,14 @@
         {
           "section": "mcp",
           "label": "MCP / IA",
-          "page_views": 63,
+          "page_views": 66,
           "share": 0.0001,
           "pages": 2
         },
         {
           "section": "sumarse",
           "label": "Sumarse",
-          "page_views": 53,
+          "page_views": 51,
           "share": 0.0001,
           "pages": 1
         },
@@ -424,61 +424,61 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261229",
+      "end_date": "20261230",
       "sections": [
         {
           "section": "usd",
           "label": "Dólar",
-          "page_views": 3255134,
+          "page_views": 3263368,
           "share": 0.8721,
           "pages": 82
         },
         {
           "section": "usdt",
           "label": "USDT",
-          "page_views": 217048,
+          "page_views": 217607,
           "share": 0.0582,
           "pages": 50
         },
         {
           "section": "usdc",
           "label": "USDC",
-          "page_views": 135926,
+          "page_views": 136351,
           "share": 0.0364,
           "pages": 27
         },
         {
           "section": "terminal",
           "label": "Terminal",
-          "page_views": 47905,
+          "page_views": 48026,
           "share": 0.0128,
           "pages": 10
         },
         {
           "section": "btc",
           "label": "Bitcoin",
-          "page_views": 23246,
+          "page_views": 23314,
           "share": 0.0062,
           "pages": 19
         },
         {
           "section": "graficos",
           "label": "Gráficos",
-          "page_views": 18216,
+          "page_views": 18263,
           "share": 0.0049,
           "pages": 7
         },
         {
           "section": "usd-ccl",
           "label": "Dólar CCL",
-          "page_views": 17943,
+          "page_views": 17944,
           "share": 0.0048,
           "pages": 12
         },
         {
           "section": "eth",
           "label": "Ethereum",
-          "page_views": 11525,
+          "page_views": 11545,
           "share": 0.0031,
           "pages": 15
         },
@@ -492,7 +492,7 @@
         {
           "section": "remesas",
           "label": "Remesas",
-          "page_views": 2227,
+          "page_views": 2241,
           "share": 0.0006,
           "pages": 1
         },
@@ -520,7 +520,7 @@
         {
           "section": "mcp",
           "label": "MCP / IA",
-          "page_views": 63,
+          "page_views": 66,
           "share": 0,
           "pages": 2
         }
