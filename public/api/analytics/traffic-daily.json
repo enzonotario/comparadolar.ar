@@ -6261,12 +6261,22 @@
   },
   {
     "date": "20261231",
-    "active_users": 1029,
-    "new_users": 310,
-    "sessions": 2465,
-    "page_views": 4493,
-    "engaged_sessions": 1047,
-    "avg_session_duration": 152.3,
-    "engagement_rate": 0.425
+    "active_users": 1055,
+    "new_users": 326,
+    "sessions": 2604,
+    "page_views": 4692,
+    "engaged_sessions": 1169,
+    "avg_session_duration": 255.7,
+    "engagement_rate": 0.449
+  },
+  {
+    "date": "20270101",
+    "active_users": 628,
+    "new_users": 182,
+    "sessions": 1547,
+    "page_views": 2558,
+    "engaged_sessions": 590,
+    "avg_session_duration": 80.1,
+    "engagement_rate": 0.381
   }
 ]

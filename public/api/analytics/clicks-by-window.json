@@ -3,42 +3,42 @@
     "7d": {
       "key": "7d",
       "label": "Últimos 7 días",
-      "start_date": "20261225",
-      "end_date": "20261231",
-      "total_clicks": 484,
-      "total_events": 930,
-      "unique_providers": 47,
+      "start_date": "20261226",
+      "end_date": "20270101",
+      "total_clicks": 471,
+      "total_events": 907,
+      "unique_providers": 49,
       "days_tracked": 7,
       "previous": {
-        "start_date": "20261218",
-        "end_date": "20261224",
-        "total_clicks": 606,
-        "unique_providers": 46
+        "start_date": "20261219",
+        "end_date": "20261225",
+        "total_clicks": 518,
+        "unique_providers": 44
       },
       "by_event_type": [
         {
           "event_type": "provider_click",
-          "total_clicks": 476
+          "total_clicks": 463
         },
         {
           "event_type": "click",
-          "total_clicks": 454
+          "total_clicks": 444
         }
       ],
       "clicks_by_category": [
         {
           "category": "Dólar",
           "section": "dolar",
-          "total_clicks": 291,
+          "total_clicks": 285,
           "provider_count": 24,
           "top_providers": [
             {
               "provider": "Cocos Bank",
-              "clicks": 85
+              "clicks": 83
             },
             {
               "provider": "Global 66",
-              "clicks": 31
+              "clicks": 28
             },
             {
               "provider": "Tienda Dólar",
@@ -46,7 +46,7 @@
             },
             {
               "provider": "Banco del Sol",
-              "clicks": 25
+              "clicks": 24
             },
             {
               "provider": "Reba",
@@ -57,20 +57,20 @@
         {
           "category": "USDC",
           "section": "cripto",
-          "total_clicks": 82,
-          "provider_count": 8,
+          "total_clicks": 84,
+          "provider_count": 10,
           "top_providers": [
             {
               "provider": "ARQ",
-              "clicks": 36
+              "clicks": 34
             },
             {
               "provider": "Ripio Trade",
-              "clicks": 25
+              "clicks": 29
             },
             {
               "provider": "Satoshi Tango",
-              "clicks": 8
+              "clicks": 6
             },
             {
               "provider": "P2P.me",
@@ -85,16 +85,16 @@
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 78,
+          "total_clicks": 69,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "comparatasas.ar",
-              "clicks": 29
+              "clicks": 26
             },
             {
               "provider": "dolarito.ar",
-              "clicks": 9
+              "clicks": 8
             },
             {
               "provider": "comparatiendas.com.ar",
@@ -102,11 +102,11 @@
             },
             {
               "provider": "argentinadatos.com",
-              "clicks": 7
+              "clicks": 6
             },
             {
-              "provider": "comparapix.ar",
-              "clicks": 6
+              "provider": "dolarya.info",
+              "clicks": 5
             }
           ]
         },
@@ -118,14 +118,14 @@
           "top_providers": [
             {
               "provider": "Satoshi Tango",
-              "clicks": 7
-            },
-            {
-              "provider": "Cocos",
-              "clicks": 4
+              "clicks": 6
             },
             {
               "provider": "Binance",
+              "clicks": 5
+            },
+            {
+              "provider": "Cocos",
               "clicks": 4
             },
             {
@@ -198,17 +198,22 @@
       "top_providers": [
         {
           "provider": "Cocos Bank",
-          "total_clicks": 85,
+          "total_clicks": 83,
           "days_active": 7
         },
         {
           "provider": "ARQ",
-          "total_clicks": 39,
+          "total_clicks": 37,
+          "days_active": 7
+        },
+        {
+          "provider": "Ripio Trade",
+          "total_clicks": 29,
           "days_active": 7
         },
         {
           "provider": "Global 66",
-          "total_clicks": 31,
+          "total_clicks": 28,
           "days_active": 7
         },
         {
@@ -218,13 +223,8 @@
         },
         {
           "provider": "Banco del Sol",
-          "total_clicks": 25,
-          "days_active": 6
-        },
-        {
-          "provider": "Ripio Trade",
-          "total_clicks": 25,
-          "days_active": 7
+          "total_clicks": 24,
+          "days_active": 5
         },
         {
           "provider": "Reba",
@@ -232,234 +232,40 @@
           "days_active": 5
         },
         {
-          "provider": "Satoshi Tango",
-          "total_clicks": 15,
-          "days_active": 5
-        },
-        {
           "provider": "Vita Wallet",
-          "total_clicks": 14,
-          "days_active": 5
+          "total_clicks": 15,
+          "days_active": 6
         },
         {
           "provider": "Cocos",
           "total_clicks": 12,
           "days_active": 5
+        },
+        {
+          "provider": "Satoshi Tango",
+          "total_clicks": 12,
+          "days_active": 4
         }
       ],
       "top_providers_by_category": {
-        "Página Amiga": [
+        "Sponsors y recursos externos": [
           {
-            "provider": "comparatasas.ar",
-            "total_clicks": 29,
-            "days_active": 7
-          },
-          {
-            "provider": "dolarito.ar",
-            "total_clicks": 9,
-            "days_active": 5
-          },
-          {
-            "provider": "comparatiendas.com.ar",
-            "total_clicks": 8,
-            "days_active": 4
-          },
-          {
-            "provider": "argentinadatos.com",
-            "total_clicks": 7,
-            "days_active": 4
-          },
-          {
-            "provider": "comparapix.ar",
-            "total_clicks": 6,
-            "days_active": 3
-          },
-          {
-            "provider": "dolarya.info",
-            "total_clicks": 5,
-            "days_active": 4
-          },
-          {
-            "provider": "impuestito.org",
-            "total_clicks": 5,
-            "days_active": 3
-          },
-          {
-            "provider": "enqueinvierto.ar",
-            "total_clicks": 4,
-            "days_active": 4
-          },
-          {
-            "provider": "betece.app",
+            "provider": "Cafecito",
             "total_clicks": 3,
-            "days_active": 3
-          },
-          {
-            "provider": "icons.com.ar",
-            "total_clicks": 2,
             "days_active": 2
-          }
-        ],
-        "USDC": [
+          },
           {
             "provider": "ARQ",
-            "total_clicks": 36,
-            "days_active": 7
-          },
-          {
-            "provider": "Ripio Trade",
-            "total_clicks": 25,
-            "days_active": 7
-          },
-          {
-            "provider": "Satoshi Tango",
-            "total_clicks": 8,
-            "days_active": 3
-          },
-          {
-            "provider": "P2P.me",
-            "total_clicks": 5,
-            "days_active": 2
-          },
-          {
-            "provider": "Cocos",
-            "total_clicks": 3,
-            "days_active": 2
-          },
-          {
-            "provider": "Binance",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Lemon",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Ripio",
-            "total_clicks": 1,
-            "days_active": 1
-          }
-        ],
-        "Dólar": [
-          {
-            "provider": "Cocos Bank",
-            "total_clicks": 85,
-            "days_active": 7
-          },
-          {
-            "provider": "Global 66",
-            "total_clicks": 31,
-            "days_active": 7
-          },
-          {
-            "provider": "Tienda Dólar",
-            "total_clicks": 27,
-            "days_active": 4
-          },
-          {
-            "provider": "Banco del Sol",
-            "total_clicks": 25,
-            "days_active": 6
-          },
-          {
-            "provider": "Reba",
-            "total_clicks": 24,
-            "days_active": 5
-          },
-          {
-            "provider": "Vita Wallet",
-            "total_clicks": 13,
-            "days_active": 5
-          },
-          {
-            "provider": "Ualá",
-            "total_clicks": 11,
-            "days_active": 6
-          },
-          {
-            "provider": "Plus",
-            "total_clicks": 10,
-            "days_active": 2
-          },
-          {
-            "provider": "Brubank",
-            "total_clicks": 9,
-            "days_active": 4
-          },
-          {
-            "provider": "Eluter",
-            "total_clicks": 9,
-            "days_active": 4
-          },
-          {
-            "provider": "GrabrFi",
-            "total_clicks": 7,
-            "days_active": 4
-          },
-          {
-            "provider": "Nexo",
-            "total_clicks": 6,
-            "days_active": 3
-          },
-          {
-            "provider": "Plus Crypto",
-            "total_clicks": 6,
-            "days_active": 2
-          },
-          {
-            "provider": "Astropay",
-            "total_clicks": 5,
-            "days_active": 4
-          },
-          {
-            "provider": "Balanz",
-            "total_clicks": 5,
-            "days_active": 4
-          },
-          {
-            "provider": "Cocos",
-            "total_clicks": 4,
-            "days_active": 2
-          },
-          {
-            "provider": "Fiwind",
-            "total_clicks": 3,
-            "days_active": 3
-          },
-          {
-            "provider": "LB Finanzas",
-            "total_clicks": 3,
-            "days_active": 2
-          },
-          {
-            "provider": "Ripio",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Takenos",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Banco Hipotecario",
             "total_clicks": 1,
             "days_active": 1
           },
           {
-            "provider": "Bancor",
+            "provider": "GitHub",
             "total_clicks": 1,
             "days_active": 1
           },
           {
-            "provider": "Plus Inversiones",
-            "total_clicks": 1,
-            "days_active": 1
-          },
-          {
-            "provider": "Wallbit",
+            "provider": "X (Twitter)",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -467,13 +273,13 @@
         "USDT": [
           {
             "provider": "Satoshi Tango",
-            "total_clicks": 7,
-            "days_active": 5
+            "total_clicks": 6,
+            "days_active": 4
           },
           {
             "provider": "Binance",
-            "total_clicks": 4,
-            "days_active": 4
+            "total_clicks": 5,
+            "days_active": 5
           },
           {
             "provider": "Cocos",
@@ -516,24 +322,228 @@
             "days_active": 1
           }
         ],
-        "Sponsors y recursos externos": [
+        "Página Amiga": [
           {
-            "provider": "Cafecito",
+            "provider": "comparatasas.ar",
+            "total_clicks": 26,
+            "days_active": 7
+          },
+          {
+            "provider": "comparatiendas.com.ar",
+            "total_clicks": 8,
+            "days_active": 4
+          },
+          {
+            "provider": "dolarito.ar",
+            "total_clicks": 8,
+            "days_active": 4
+          },
+          {
+            "provider": "argentinadatos.com",
+            "total_clicks": 6,
+            "days_active": 3
+          },
+          {
+            "provider": "comparapix.ar",
+            "total_clicks": 5,
+            "days_active": 3
+          },
+          {
+            "provider": "dolarya.info",
+            "total_clicks": 5,
+            "days_active": 4
+          },
+          {
+            "provider": "impuestito.org",
+            "total_clicks": 5,
+            "days_active": 3
+          },
+          {
+            "provider": "enqueinvierto.ar",
+            "total_clicks": 3,
+            "days_active": 3
+          },
+          {
+            "provider": "betece.app",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "icons.com.ar",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
+        "USDC": [
+          {
+            "provider": "ARQ",
+            "total_clicks": 34,
+            "days_active": 7
+          },
+          {
+            "provider": "Ripio Trade",
+            "total_clicks": 29,
+            "days_active": 7
+          },
+          {
+            "provider": "Satoshi Tango",
+            "total_clicks": 6,
+            "days_active": 2
+          },
+          {
+            "provider": "P2P.me",
+            "total_clicks": 5,
+            "days_active": 2
+          },
+          {
+            "provider": "Cocos",
             "total_clicks": 3,
             "days_active": 2
           },
           {
-            "provider": "ARQ",
+            "provider": "Binance",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Lemon",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Exa",
             "total_clicks": 1,
             "days_active": 1
           },
           {
-            "provider": "GitHub",
+            "provider": "Ripio",
             "total_clicks": 1,
             "days_active": 1
           },
           {
-            "provider": "X (Twitter)",
+            "provider": "SOVN",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
+        "Dólar": [
+          {
+            "provider": "Cocos Bank",
+            "total_clicks": 83,
+            "days_active": 7
+          },
+          {
+            "provider": "Global 66",
+            "total_clicks": 28,
+            "days_active": 7
+          },
+          {
+            "provider": "Tienda Dólar",
+            "total_clicks": 27,
+            "days_active": 4
+          },
+          {
+            "provider": "Banco del Sol",
+            "total_clicks": 24,
+            "days_active": 5
+          },
+          {
+            "provider": "Reba",
+            "total_clicks": 24,
+            "days_active": 5
+          },
+          {
+            "provider": "Vita Wallet",
+            "total_clicks": 14,
+            "days_active": 6
+          },
+          {
+            "provider": "Ualá",
+            "total_clicks": 12,
+            "days_active": 7
+          },
+          {
+            "provider": "Plus",
+            "total_clicks": 11,
+            "days_active": 3
+          },
+          {
+            "provider": "Brubank",
+            "total_clicks": 9,
+            "days_active": 4
+          },
+          {
+            "provider": "Eluter",
+            "total_clicks": 8,
+            "days_active": 4
+          },
+          {
+            "provider": "GrabrFi",
+            "total_clicks": 7,
+            "days_active": 4
+          },
+          {
+            "provider": "Nexo",
+            "total_clicks": 6,
+            "days_active": 3
+          },
+          {
+            "provider": "Plus Crypto",
+            "total_clicks": 6,
+            "days_active": 2
+          },
+          {
+            "provider": "Astropay",
+            "total_clicks": 5,
+            "days_active": 4
+          },
+          {
+            "provider": "Balanz",
+            "total_clicks": 4,
+            "days_active": 3
+          },
+          {
+            "provider": "Cocos",
+            "total_clicks": 4,
+            "days_active": 2
+          },
+          {
+            "provider": "LB Finanzas",
+            "total_clicks": 3,
+            "days_active": 2
+          },
+          {
+            "provider": "Fiwind",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Ripio",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Takenos",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Banco Hipotecario",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "Bancor",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "Plus Inversiones",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "Wallbit",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -567,20 +577,26 @@
         {
           "provider": "Cocos Bank",
           "event_type": "provider_click",
-          "total_clicks": 85,
-          "avg_daily_clicks": 12.14
+          "total_clicks": 83,
+          "avg_daily_clicks": 11.86
         },
         {
           "provider": "ARQ",
           "event_type": "provider_click",
-          "total_clicks": 38,
-          "avg_daily_clicks": 5.43
+          "total_clicks": 36,
+          "avg_daily_clicks": 5.14
+        },
+        {
+          "provider": "Ripio Trade",
+          "event_type": "provider_click",
+          "total_clicks": 29,
+          "avg_daily_clicks": 4.14
         },
         {
           "provider": "Global 66",
           "event_type": "provider_click",
-          "total_clicks": 31,
-          "avg_daily_clicks": 4.43
+          "total_clicks": 28,
+          "avg_daily_clicks": 4
         },
         {
           "provider": "Tienda Dólar",
@@ -589,16 +605,10 @@
           "avg_daily_clicks": 6.75
         },
         {
-          "provider": "Ripio Trade",
-          "event_type": "provider_click",
-          "total_clicks": 25,
-          "avg_daily_clicks": 3.57
-        },
-        {
           "provider": "Banco del Sol",
           "event_type": "provider_click",
-          "total_clicks": 25,
-          "avg_daily_clicks": 4.17
+          "total_clicks": 24,
+          "avg_daily_clicks": 4.8
         },
         {
           "provider": "Reba",
@@ -607,16 +617,10 @@
           "avg_daily_clicks": 4.8
         },
         {
-          "provider": "Satoshi Tango",
-          "event_type": "provider_click",
-          "total_clicks": 15,
-          "avg_daily_clicks": 3
-        },
-        {
           "provider": "Vita Wallet",
           "event_type": "provider_click",
-          "total_clicks": 14,
-          "avg_daily_clicks": 2.8
+          "total_clicks": 15,
+          "avg_daily_clicks": 2.5
         },
         {
           "provider": "Cocos",
@@ -625,16 +629,22 @@
           "avg_daily_clicks": 2.4
         },
         {
+          "provider": "Satoshi Tango",
+          "event_type": "provider_click",
+          "total_clicks": 12,
+          "avg_daily_clicks": 3
+        },
+        {
           "provider": "Ualá",
           "event_type": "provider_click",
-          "total_clicks": 10,
-          "avg_daily_clicks": 1.67
+          "total_clicks": 11,
+          "avg_daily_clicks": 1.57
         },
         {
           "provider": "Plus",
           "event_type": "provider_click",
-          "total_clicks": 10,
-          "avg_daily_clicks": 5
+          "total_clicks": 11,
+          "avg_daily_clicks": 3.67
         },
         {
           "provider": "Brubank",
@@ -645,14 +655,20 @@
         {
           "provider": "Eluter",
           "event_type": "provider_click",
-          "total_clicks": 9,
-          "avg_daily_clicks": 2.25
+          "total_clicks": 8,
+          "avg_daily_clicks": 2
         },
         {
           "provider": "Nexo",
           "event_type": "provider_click",
           "total_clicks": 7,
           "avg_daily_clicks": 1.75
+        },
+        {
+          "provider": "Binance",
+          "event_type": "provider_click",
+          "total_clicks": 7,
+          "avg_daily_clicks": 1.17
         },
         {
           "provider": "GrabrFi",
@@ -667,22 +683,10 @@
           "avg_daily_clicks": 3
         },
         {
-          "provider": "Binance",
-          "event_type": "provider_click",
-          "total_clicks": 6,
-          "avg_daily_clicks": 1.2
-        },
-        {
           "provider": "Astropay",
           "event_type": "provider_click",
           "total_clicks": 6,
           "avg_daily_clicks": 1.5
-        },
-        {
-          "provider": "Balanz",
-          "event_type": "provider_click",
-          "total_clicks": 5,
-          "avg_daily_clicks": 1.25
         },
         {
           "provider": "P2P.me",
@@ -691,16 +695,16 @@
           "avg_daily_clicks": 2.5
         },
         {
-          "provider": "LB Finanzas",
+          "provider": "Balanz",
           "event_type": "provider_click",
           "total_clicks": 4,
           "avg_daily_clicks": 1.33
         },
         {
-          "provider": "Fiwind",
+          "provider": "LB Finanzas",
           "event_type": "provider_click",
-          "total_clicks": 3,
-          "avg_daily_clicks": 1
+          "total_clicks": 4,
+          "avg_daily_clicks": 1.33
         },
         {
           "provider": "Cafecito",
@@ -722,6 +726,12 @@
         },
         {
           "provider": "Takenos",
+          "event_type": "provider_click",
+          "total_clicks": 2,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Fiwind",
           "event_type": "provider_click",
           "total_clicks": 2,
           "avg_daily_clicks": 1
@@ -797,132 +807,144 @@
           "event_type": "provider_click",
           "total_clicks": 1,
           "avg_daily_clicks": 1
+        },
+        {
+          "provider": "SOVN",
+          "event_type": "provider_click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Exa",
+          "event_type": "provider_click",
+          "total_clicks": 1,
+          "avg_daily_clicks": 1
         }
       ]
     },
     "30d": {
       "key": "30d",
       "label": "Últimos 30 días",
-      "start_date": "20261202",
-      "end_date": "20261231",
-      "total_clicks": 3161,
-      "total_events": 5686,
+      "start_date": "20261203",
+      "end_date": "20270101",
+      "total_clicks": 2937,
+      "total_events": 5347,
       "unique_providers": 62,
       "days_tracked": 30,
       "previous": {
-        "start_date": "20261102",
-        "end_date": "20261201",
-        "total_clicks": 3275,
+        "start_date": "20261103",
+        "end_date": "20261202",
+        "total_clicks": 3471,
         "unique_providers": 55
       },
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 2935
+          "total_clicks": 2728
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 2751
+          "total_clicks": 2619
         }
       ],
       "clicks_by_category": [
         {
           "category": "Dólar",
           "section": "dolar",
-          "total_clicks": 2098,
-          "provider_count": 33,
+          "total_clicks": 1973,
+          "provider_count": 32,
           "top_providers": [
             {
               "provider": "Balanz",
-              "clicks": 484
+              "clicks": 454
             },
             {
               "provider": "Cocos Bank",
-              "clicks": 321
-            },
-            {
-              "provider": "Reba",
-              "clicks": 174
+              "clicks": 320
             },
             {
               "provider": "Global 66",
-              "clicks": 157
+              "clicks": 145
+            },
+            {
+              "provider": "Reba",
+              "clicks": 140
             },
             {
               "provider": "Banco del Sol",
-              "clicks": 130
+              "clicks": 125
             }
           ]
         },
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 538,
+          "total_clicks": 454,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "betece.app",
-              "clicks": 296
+              "clicks": 228
             },
             {
               "provider": "comparatasas.ar",
-              "clicks": 98
-            },
-            {
-              "provider": "comparapix.ar",
-              "clicks": 25
+              "clicks": 91
             },
             {
               "provider": "comparatiendas.com.ar",
               "clicks": 24
             },
             {
+              "provider": "comparapix.ar",
+              "clicks": 23
+            },
+            {
               "provider": "dolarito.ar",
-              "clicks": 21
+              "clicks": 20
             }
           ]
         },
         {
           "category": "USDC",
           "section": "cripto",
-          "total_clicks": 356,
-          "provider_count": 15,
+          "total_clicks": 349,
+          "provider_count": 16,
           "top_providers": [
             {
               "provider": "ARQ",
-              "clicks": 197
+              "clicks": 184
             },
             {
               "provider": "Ripio Trade",
-              "clicks": 58
+              "clicks": 65
             },
             {
               "provider": "Satoshi Tango",
-              "clicks": 35
+              "clicks": 33
             },
             {
               "provider": "P2P.me",
-              "clicks": 27
+              "clicks": 26
             },
             {
               "provider": "Exa",
-              "clicks": 11
+              "clicks": 12
             }
           ]
         },
         {
           "category": "USDT",
           "section": "cripto",
-          "total_clicks": 112,
+          "total_clicks": 110,
           "provider_count": 15,
           "top_providers": [
             {
               "provider": "Satoshi Tango",
-              "clicks": 34
+              "clicks": 33
             },
             {
               "provider": "Saldoar",
-              "clicks": 18
+              "clicks": 16
             },
             {
               "provider": "Cocos",
@@ -930,7 +952,7 @@
             },
             {
               "provider": "Binance",
-              "clicks": 11
+              "clicks": 12
             },
             {
               "provider": "LB Finanzas",
@@ -941,8 +963,8 @@
         {
           "category": "Remesas",
           "section": "remesas",
-          "total_clicks": 20,
-          "provider_count": 8,
+          "total_clicks": 16,
+          "provider_count": 6,
           "top_providers": [
             {
               "provider": "ARQ",
@@ -953,35 +975,35 @@
               "clicks": 5
             },
             {
-              "provider": "Global 66",
-              "clicks": 3
-            },
-            {
               "provider": "Takenos",
               "clicks": 2
             },
             {
               "provider": "Peanut",
               "clicks": 2
+            },
+            {
+              "provider": "Wallbit",
+              "clicks": 1
             }
           ]
         },
         {
           "category": "Sponsors y recursos externos",
           "section": "sponsors",
-          "total_clicks": 16,
+          "total_clicks": 14,
           "provider_count": 5,
           "top_providers": [
             {
               "provider": "Cafecito",
-              "clicks": 7
-            },
-            {
-              "provider": "GitHub",
-              "clicks": 4
+              "clicks": 6
             },
             {
               "provider": "X (Twitter)",
+              "clicks": 3
+            },
+            {
+              "provider": "GitHub",
               "clicks": 3
             },
             {
@@ -1054,33 +1076,33 @@
       "top_providers": [
         {
           "provider": "Balanz",
-          "total_clicks": 484,
-          "days_active": 22
+          "total_clicks": 454,
+          "days_active": 21
         },
         {
           "provider": "Cocos Bank",
-          "total_clicks": 321,
+          "total_clicks": 320,
           "days_active": 30
         },
         {
           "provider": "ARQ",
-          "total_clicks": 203,
+          "total_clicks": 190,
           "days_active": 29
         },
         {
-          "provider": "Reba",
-          "total_clicks": 174,
-          "days_active": 22
-        },
-        {
           "provider": "Global 66",
-          "total_clicks": 160,
+          "total_clicks": 145,
           "days_active": 26
         },
         {
+          "provider": "Reba",
+          "total_clicks": 140,
+          "days_active": 21
+        },
+        {
           "provider": "Banco del Sol",
-          "total_clicks": 130,
-          "days_active": 23
+          "total_clicks": 125,
+          "days_active": 22
         },
         {
           "provider": "Tienda Dólar",
@@ -1089,46 +1111,46 @@
         },
         {
           "provider": "Eluter",
-          "total_clicks": 96,
+          "total_clicks": 91,
           "days_active": 24
         },
         {
           "provider": "Takenos",
-          "total_clicks": 83,
-          "days_active": 23
+          "total_clicks": 79,
+          "days_active": 22
         },
         {
-          "provider": "Plus",
-          "total_clicks": 74,
-          "days_active": 16
+          "provider": "Ualá",
+          "total_clicks": 73,
+          "days_active": 27
         }
       ],
       "top_providers_by_category": {
         "USDC": [
           {
             "provider": "ARQ",
-            "total_clicks": 197,
+            "total_clicks": 184,
             "days_active": 29
           },
           {
             "provider": "Ripio Trade",
-            "total_clicks": 58,
-            "days_active": 10
+            "total_clicks": 65,
+            "days_active": 11
           },
           {
             "provider": "Satoshi Tango",
-            "total_clicks": 35,
-            "days_active": 17
+            "total_clicks": 33,
+            "days_active": 16
           },
           {
             "provider": "P2P.me",
-            "total_clicks": 27,
-            "days_active": 14
+            "total_clicks": 26,
+            "days_active": 13
           },
           {
             "provider": "Exa",
-            "total_clicks": 11,
-            "days_active": 4
+            "total_clicks": 12,
+            "days_active": 5
           },
           {
             "provider": "Cocos",
@@ -1179,23 +1201,55 @@
             "provider": "Eluter",
             "total_clicks": 1,
             "days_active": 1
+          },
+          {
+            "provider": "SOVN",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
+        "Remesas": [
+          {
+            "provider": "ARQ",
+            "total_clicks": 5,
+            "days_active": 5
+          },
+          {
+            "provider": "Cocos",
+            "total_clicks": 5,
+            "days_active": 4
+          },
+          {
+            "provider": "Peanut",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Takenos",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Belo",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "Wallbit",
+            "total_clicks": 1,
+            "days_active": 1
           }
         ],
         "Página Amiga": [
           {
             "provider": "betece.app",
-            "total_clicks": 296,
-            "days_active": 12
+            "total_clicks": 228,
+            "days_active": 11
           },
           {
             "provider": "comparatasas.ar",
-            "total_clicks": 98,
+            "total_clicks": 91,
             "days_active": 27
-          },
-          {
-            "provider": "comparapix.ar",
-            "total_clicks": 25,
-            "days_active": 14
           },
           {
             "provider": "comparatiendas.com.ar",
@@ -1203,88 +1257,66 @@
             "days_active": 15
           },
           {
-            "provider": "argentinadatos.com",
-            "total_clicks": 21,
-            "days_active": 15
+            "provider": "comparapix.ar",
+            "total_clicks": 23,
+            "days_active": 14
           },
           {
             "provider": "dolarito.ar",
-            "total_clicks": 21,
-            "days_active": 13
+            "total_clicks": 20,
+            "days_active": 12
+          },
+          {
+            "provider": "argentinadatos.com",
+            "total_clicks": 19,
+            "days_active": 14
           },
           {
             "provider": "enqueinvierto.ar",
-            "total_clicks": 17,
-            "days_active": 15
+            "total_clicks": 16,
+            "days_active": 14
           },
           {
             "provider": "dolarya.info",
-            "total_clicks": 15,
-            "days_active": 11
+            "total_clicks": 14,
+            "days_active": 10
           },
           {
             "provider": "impuestito.org",
-            "total_clicks": 12,
-            "days_active": 8
+            "total_clicks": 11,
+            "days_active": 7
           },
           {
             "provider": "icons.com.ar",
-            "total_clicks": 9,
-            "days_active": 8
-          }
-        ],
-        "Sponsors y recursos externos": [
-          {
-            "provider": "Cafecito",
-            "total_clicks": 7,
-            "days_active": 6
-          },
-          {
-            "provider": "GitHub",
-            "total_clicks": 4,
-            "days_active": 4
-          },
-          {
-            "provider": "X (Twitter)",
-            "total_clicks": 3,
-            "days_active": 3
-          },
-          {
-            "provider": "ARQ",
-            "total_clicks": 1,
-            "days_active": 1
-          },
-          {
-            "provider": "npm",
-            "total_clicks": 1,
-            "days_active": 1
+            "total_clicks": 8,
+            "days_active": 7
           }
         ],
         "Dólar": [
           {
             "provider": "Balanz",
-            "total_clicks": 484,
-            "days_active": 22
+            "total_clicks": 454,
+            "days_active": 21
           },
           {
             "provider": "Cocos Bank",
-            "total_clicks": 321,
+            "total_clicks": 320,
             "days_active": 30
           },
           {
-            "provider": "Reba",
-            "total_clicks": 174,
-            "days_active": 22
-          },
-          {
             "provider": "Global 66",
-            "total_clicks": 157,
+            "total_clicks": 145,
             "days_active": 26
           },
           {
+            "provider": "Reba",
+            "total_clicks": 140,
+            "days_active": 21
+          },
+          {
             "provider": "Banco del Sol",
-            "total_clicks": 130,
-            "days_active": 23
+            "total_clicks": 125,
+            "days_active": 22
           },
           {
             "provider": "Tienda Dólar",
@@ -1293,18 +1325,13 @@
           },
           {
             "provider": "Eluter",
-            "total_clicks": 91,
+            "total_clicks": 86,
             "days_active": 24
           },
           {
             "provider": "Takenos",
-            "total_clicks": 81,
-            "days_active": 23
-          },
-          {
-            "provider": "Plus",
-            "total_clicks": 74,
-            "days_active": 16
+            "total_clicks": 77,
+            "days_active": 22
           },
           {
             "provider": "Ualá",
@@ -1312,34 +1339,39 @@
             "days_active": 27
           },
           {
-            "provider": "Brubank",
-            "total_clicks": 60,
-            "days_active": 19
+            "provider": "Plus",
+            "total_clicks": 71,
+            "days_active": 16
           },
           {
-            "provider": "GrabrFi",
-            "total_clicks": 44,
+            "provider": "Brubank",
+            "total_clicks": 52,
             "days_active": 19
           },
           {
             "provider": "Vita Wallet",
-            "total_clicks": 43,
-            "days_active": 13
+            "total_clicks": 44,
+            "days_active": 14
           },
           {
             "provider": "Astropay",
-            "total_clicks": 41,
-            "days_active": 20
+            "total_clicks": 39,
+            "days_active": 19
+          },
+          {
+            "provider": "GrabrFi",
+            "total_clicks": 38,
+            "days_active": 18
           },
           {
             "provider": "Fiwind",
-            "total_clicks": 32,
-            "days_active": 20
+            "total_clicks": 30,
+            "days_active": 19
           },
           {
             "provider": "LB Finanzas",
-            "total_clicks": 30,
-            "days_active": 16
+            "total_clicks": 28,
+            "days_active": 15
           },
           {
             "provider": "Nexo",
@@ -1353,18 +1385,18 @@
           },
           {
             "provider": "Banco Bica",
-            "total_clicks": 25,
-            "days_active": 4
+            "total_clicks": 21,
+            "days_active": 3
           },
           {
             "provider": "Cocos",
-            "total_clicks": 19,
-            "days_active": 13
+            "total_clicks": 17,
+            "days_active": 12
           },
           {
             "provider": "Wallbit",
-            "total_clicks": 16,
-            "days_active": 10
+            "total_clicks": 14,
+            "days_active": 9
           },
           {
             "provider": "ICBC",
@@ -1387,58 +1419,16 @@
             "days_active": 3
           }
         ],
-        "Remesas": [
-          {
-            "provider": "ARQ",
-            "total_clicks": 5,
-            "days_active": 5
-          },
-          {
-            "provider": "Cocos",
-            "total_clicks": 5,
-            "days_active": 4
-          },
-          {
-            "provider": "Global 66",
-            "total_clicks": 3,
-            "days_active": 1
-          },
-          {
-            "provider": "Peanut",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Takenos",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Astropay",
-            "total_clicks": 1,
-            "days_active": 1
-          },
-          {
-            "provider": "Belo",
-            "total_clicks": 1,
-            "days_active": 1
-          },
-          {
-            "provider": "Wallbit",
-            "total_clicks": 1,
-            "days_active": 1
-          }
-        ],
         "USDT": [
           {
             "provider": "Satoshi Tango",
-            "total_clicks": 34,
-            "days_active": 18
+            "total_clicks": 33,
+            "days_active": 17
           },
           {
             "provider": "Saldoar",
-            "total_clicks": 18,
-            "days_active": 10
+            "total_clicks": 16,
+            "days_active": 9
           },
           {
             "provider": "Cocos",
@@ -1447,8 +1437,8 @@
           },
           {
             "provider": "Binance",
-            "total_clicks": 11,
-            "days_active": 8
+            "total_clicks": 12,
+            "days_active": 9
           },
           {
             "provider": "LB Finanzas",
@@ -1538,6 +1528,33 @@
             "days_active": 1
           }
         ],
+        "Sponsors y recursos externos": [
+          {
+            "provider": "Cafecito",
+            "total_clicks": 6,
+            "days_active": 5
+          },
+          {
+            "provider": "GitHub",
+            "total_clicks": 3,
+            "days_active": 3
+          },
+          {
+            "provider": "X (Twitter)",
+            "total_clicks": 3,
+            "days_active": 3
+          },
+          {
+            "provider": "ARQ",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "npm",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
         "Otros enlaces": [
           {
             "provider": "Install.apicommons.org",
@@ -1562,38 +1579,38 @@
         {
           "provider": "Balanz",
           "event_type": "provider_click",
-          "total_clicks": 484,
-          "avg_daily_clicks": 22
+          "total_clicks": 454,
+          "avg_daily_clicks": 21.62
         },
         {
           "provider": "Cocos Bank",
           "event_type": "provider_click",
-          "total_clicks": 321,
-          "avg_daily_clicks": 10.7
+          "total_clicks": 320,
+          "avg_daily_clicks": 10.67
         },
         {
           "provider": "ARQ",
           "event_type": "provider_click",
-          "total_clicks": 202,
-          "avg_daily_clicks": 6.97
-        },
-        {
-          "provider": "Reba",
-          "event_type": "provider_click",
-          "total_clicks": 174,
-          "avg_daily_clicks": 7.91
+          "total_clicks": 189,
+          "avg_daily_clicks": 6.52
         },
         {
           "provider": "Global 66",
           "event_type": "provider_click",
-          "total_clicks": 156,
-          "avg_daily_clicks": 6
+          "total_clicks": 143,
+          "avg_daily_clicks": 5.5
+        },
+        {
+          "provider": "Reba",
+          "event_type": "provider_click",
+          "total_clicks": 140,
+          "avg_daily_clicks": 6.67
         },
         {
           "provider": "Banco del Sol",
           "event_type": "provider_click",
-          "total_clicks": 129,
-          "avg_daily_clicks": 5.61
+          "total_clicks": 124,
+          "avg_daily_clicks": 5.64
         },
         {
           "provider": "Tienda Dólar",
@@ -1604,26 +1621,14 @@
         {
           "provider": "Eluter",
           "event_type": "provider_click",
-          "total_clicks": 96,
-          "avg_daily_clicks": 4
+          "total_clicks": 91,
+          "avg_daily_clicks": 3.79
         },
         {
           "provider": "Takenos",
           "event_type": "provider_click",
-          "total_clicks": 82,
-          "avg_daily_clicks": 3.57
-        },
-        {
-          "provider": "Plus",
-          "event_type": "provider_click",
-          "total_clicks": 74,
-          "avg_daily_clicks": 4.63
-        },
-        {
-          "provider": "Satoshi Tango",
-          "event_type": "provider_click",
-          "total_clicks": 72,
-          "avg_daily_clicks": 3.13
+          "total_clicks": 79,
+          "avg_daily_clicks": 3.59
         },
         {
           "provider": "Ualá",
@@ -1632,52 +1637,64 @@
           "avg_daily_clicks": 2.67
         },
         {
-          "provider": "Brubank",
+          "provider": "Plus",
           "event_type": "provider_click",
-          "total_clicks": 58,
-          "avg_daily_clicks": 3.05
+          "total_clicks": 71,
+          "avg_daily_clicks": 4.44
+        },
+        {
+          "provider": "Satoshi Tango",
+          "event_type": "provider_click",
+          "total_clicks": 69,
+          "avg_daily_clicks": 3.14
         },
         {
           "provider": "Ripio Trade",
           "event_type": "provider_click",
-          "total_clicks": 58,
-          "avg_daily_clicks": 5.8
+          "total_clicks": 65,
+          "avg_daily_clicks": 5.91
+        },
+        {
+          "provider": "Brubank",
+          "event_type": "provider_click",
+          "total_clicks": 50,
+          "avg_daily_clicks": 2.63
         },
         {
           "provider": "Cocos",
           "event_type": "provider_click",
-          "total_clicks": 47,
+          "total_clicks": 45,
           "avg_daily_clicks": 1.96
-        },
-        {
-          "provider": "GrabrFi",
-          "event_type": "provider_click",
-          "total_clicks": 44,
-          "avg_daily_clicks": 2.32
         },
         {
           "provider": "Vita Wallet",
           "event_type": "provider_click",
-          "total_clicks": 44,
-          "avg_daily_clicks": 3.38
-        },
-        {
-          "provider": "Astropay",
-          "event_type": "provider_click",
-          "total_clicks": 43,
-          "avg_daily_clicks": 2.15
+          "total_clicks": 45,
+          "avg_daily_clicks": 3.21
         },
         {
           "provider": "Fiwind",
           "event_type": "provider_click",
-          "total_clicks": 43,
+          "total_clicks": 41,
           "avg_daily_clicks": 1.95
+        },
+        {
+          "provider": "Astropay",
+          "event_type": "provider_click",
+          "total_clicks": 40,
+          "avg_daily_clicks": 2.11
+        },
+        {
+          "provider": "GrabrFi",
+          "event_type": "provider_click",
+          "total_clicks": 38,
+          "avg_daily_clicks": 2.11
         },
         {
           "provider": "LB Finanzas",
           "event_type": "provider_click",
-          "total_clicks": 39,
-          "avg_daily_clicks": 2.29
+          "total_clicks": 37,
+          "avg_daily_clicks": 2.31
         },
         {
           "provider": "Nexo",
@@ -1686,40 +1703,40 @@
           "avg_daily_clicks": 1.45
         },
         {
-          "provider": "P2P.me",
-          "event_type": "provider_click",
-          "total_clicks": 27,
-          "avg_daily_clicks": 1.93
-        },
-        {
           "provider": "Plus Crypto",
           "event_type": "provider_click",
           "total_clicks": 27,
           "avg_daily_clicks": 2.45
         },
         {
-          "provider": "Banco Bica",
+          "provider": "P2P.me",
           "event_type": "provider_click",
-          "total_clicks": 25,
-          "avg_daily_clicks": 6.25
+          "total_clicks": 26,
+          "avg_daily_clicks": 2
         },
         {
           "provider": "Saldoar",
           "event_type": "provider_click",
-          "total_clicks": 24,
-          "avg_daily_clicks": 2.4
+          "total_clicks": 22,
+          "avg_daily_clicks": 2.44
         },
         {
-          "provider": "Wallbit",
+          "provider": "Banco Bica",
           "event_type": "provider_click",
-          "total_clicks": 17,
-          "avg_daily_clicks": 1.55
+          "total_clicks": 21,
+          "avg_daily_clicks": 7
         },
         {
           "provider": "Binance",
           "event_type": "provider_click",
-          "total_clicks": 14,
-          "avg_daily_clicks": 1.4
+          "total_clicks": 15,
+          "avg_daily_clicks": 1.36
+        },
+        {
+          "provider": "Wallbit",
+          "event_type": "provider_click",
+          "total_clicks": 15,
+          "avg_daily_clicks": 1.5
         },
         {
           "provider": "ICBC",
@@ -1736,14 +1753,8 @@
         {
           "provider": "Exa",
           "event_type": "provider_click",
-          "total_clicks": 11,
-          "avg_daily_clicks": 2.75
-        },
-        {
-          "provider": "Cafecito",
-          "event_type": "click",
-          "total_clicks": 7,
-          "avg_daily_clicks": 1.17
+          "total_clicks": 12,
+          "avg_daily_clicks": 2.4
         },
         {
           "provider": "Tienda Crypto",
@@ -1764,6 +1775,12 @@
           "avg_daily_clicks": 1
         },
         {
+          "provider": "Cafecito",
+          "event_type": "click",
+          "total_clicks": 6,
+          "avg_daily_clicks": 1.2
+        },
+        {
           "provider": "Install.apicommons.org",
           "event_type": "click",
           "total_clicks": 6,
@@ -1782,31 +1799,13 @@
           "avg_daily_clicks": 1.67
         },
         {
-          "provider": "GitHub",
-          "event_type": "click",
-          "total_clicks": 4,
-          "avg_daily_clicks": 1
-        },
-        {
-          "provider": "Global 66",
-          "event_type": "click",
-          "total_clicks": 4,
-          "avg_daily_clicks": 2
-        },
-        {
-          "provider": "Banco Provincia",
-          "event_type": "provider_click",
-          "total_clicks": 3,
-          "avg_daily_clicks": 1
-        },
-        {
-          "provider": "Banco Supervielle",
-          "event_type": "provider_click",
-          "total_clicks": 3,
-          "avg_daily_clicks": 1.5
-        },
-        {
           "provider": "X (Twitter)",
+          "event_type": "click",
+          "total_clicks": 3,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "GitHub",
           "event_type": "click",
           "total_clicks": 3,
           "avg_daily_clicks": 1
@@ -1821,6 +1820,12 @@
           "provider": "Bancor",
           "event_type": "provider_click",
           "total_clicks": 3,
+          "avg_daily_clicks": 1
+        },
+        {
+          "provider": "Banco Provincia",
+          "event_type": "provider_click",
+          "total_clicks": 2,
           "avg_daily_clicks": 1
         },
         {
@@ -1842,6 +1847,12 @@
           "avg_daily_clicks": 1
         },
         {
+          "provider": "Global 66",
+          "event_type": "click",
+          "total_clicks": 2,
+          "avg_daily_clicks": 2
+        },
+        {
           "provider": "Plus Inversiones",
           "event_type": "provider_click",
           "total_clicks": 2,
@@ -1854,14 +1865,14 @@
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Takenos",
-          "event_type": "click",
+          "provider": "Banco Supervielle",
+          "event_type": "provider_click",
           "total_clicks": 1,
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Banco Santa Cruz",
-          "event_type": "provider_click",
+          "provider": "npm",
+          "event_type": "click",
           "total_clicks": 1,
           "avg_daily_clicks": 1
         },
@@ -1906,33 +1917,33 @@
     "90d": {
       "key": "90d",
       "label": "Últimos 90 días",
-      "start_date": "20261003",
-      "end_date": "20261231",
-      "total_clicks": 8329,
-      "total_events": 14953,
-      "unique_providers": 64,
+      "start_date": "20261004",
+      "end_date": "20270101",
+      "total_clicks": 8276,
+      "total_events": 14896,
+      "unique_providers": 65,
       "days_tracked": 90,
       "previous": {
-        "start_date": "20260705",
-        "end_date": "20261002",
-        "total_clicks": 7548,
+        "start_date": "20260706",
+        "end_date": "20261003",
+        "total_clicks": 7596,
         "unique_providers": 50
       },
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 7844
+          "total_clicks": 7790
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 7109
+          "total_clicks": 7106
         }
       ],
       "clicks_by_category": [
         {
           "category": "Dólar",
           "section": "dolar",
-          "total_clicks": 5579,
+          "total_clicks": 5572,
           "provider_count": 34,
           "top_providers": [
             {
@@ -1941,11 +1952,11 @@
             },
             {
               "provider": "Cocos Bank",
-              "clicks": 1066
+              "clicks": 1060
             },
             {
               "provider": "Global 66",
-              "clicks": 492
+              "clicks": 494
             },
             {
               "provider": "Reba",
@@ -1953,19 +1964,19 @@
             },
             {
               "provider": "Takenos",
-              "clicks": 261
+              "clicks": 259
             }
           ]
         },
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 1275,
+          "total_clicks": 1229,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "betece.app",
-              "clicks": 530
+              "clicks": 486
             },
             {
               "provider": "comparatasas.ar",
@@ -1973,14 +1984,14 @@
             },
             {
               "provider": "comparapix.ar",
-              "clicks": 91
+              "clicks": 90
             },
             {
               "provider": "dolarito.ar",
               "clicks": 66
             },
             {
-              "provider": "comparatiendas.com.ar",
+              "provider": "argentinadatos.com",
               "clicks": 64
             }
           ]
@@ -1988,24 +1999,24 @@
         {
           "category": "USDC",
           "section": "cripto",
-          "total_clicks": 850,
-          "provider_count": 19,
+          "total_clicks": 859,
+          "provider_count": 20,
           "top_providers": [
             {
               "provider": "ARQ",
-              "clicks": 533
+              "clicks": 534
+            },
+            {
+              "provider": "Ripio Trade",
+              "clicks": 65
             },
             {
               "provider": "Plus Crypto",
-              "clicks": 62
+              "clicks": 61
             },
             {
               "provider": "P2P.me",
               "clicks": 60
-            },
-            {
-              "provider": "Ripio Trade",
-              "clicks": 58
             },
             {
               "provider": "Satoshi Tango",
@@ -2016,16 +2027,16 @@
         {
           "category": "USDT",
           "section": "cripto",
-          "total_clicks": 450,
+          "total_clicks": 443,
           "provider_count": 18,
           "top_providers": [
             {
               "provider": "Plus Crypto",
-              "clicks": 163
+              "clicks": 158
             },
             {
               "provider": "Satoshi Tango",
-              "clicks": 68
+              "clicks": 65
             },
             {
               "provider": "Cocos",
@@ -2100,20 +2111,16 @@
         {
           "category": "Bitcoin",
           "section": "cripto",
-          "total_clicks": 30,
+          "total_clicks": 28,
           "provider_count": 7,
           "top_providers": [
             {
               "provider": "Plus Crypto",
-              "clicks": 14
+              "clicks": 13
             },
             {
               "provider": "Saldoar",
               "clicks": 6
-            },
-            {
-              "provider": "Cocos",
-              "clicks": 3
             },
             {
               "provider": "Fiwind",
@@ -2121,6 +2128,10 @@
             },
             {
               "provider": "Satoshi Tango",
+              "clicks": 2
+            },
+            {
+              "provider": "Cocos",
               "clicks": 2
             }
           ]
@@ -2166,18 +2177,18 @@
         },
         {
           "provider": "Cocos Bank",
-          "total_clicks": 1066,
+          "total_clicks": 1060,
           "days_active": 89
         },
         {
           "provider": "ARQ",
-          "total_clicks": 551,
+          "total_clicks": 552,
           "days_active": 85
         },
         {
           "provider": "Global 66",
-          "total_clicks": 504,
-          "days_active": 81
+          "total_clicks": 506,
+          "days_active": 82
         },
         {
           "provider": "Reba",
@@ -2186,17 +2197,17 @@
         },
         {
           "provider": "Plus Crypto",
-          "total_clicks": 305,
-          "days_active": 47
+          "total_clicks": 298,
+          "days_active": 46
         },
         {
           "provider": "Takenos",
-          "total_clicks": 268,
-          "days_active": 78
+          "total_clicks": 266,
+          "days_active": 77
         },
         {
           "provider": "Eluter",
-          "total_clicks": 238,
+          "total_clicks": 236,
           "days_active": 70
         },
         {
@@ -2214,8 +2225,8 @@
         "Página Amiga": [
           {
             "provider": "betece.app",
-            "total_clicks": 530,
-            "days_active": 36
+            "total_clicks": 486,
+            "days_active": 35
           },
           {
             "provider": "comparatasas.ar",
@@ -2224,7 +2235,7 @@
           },
           {
             "provider": "comparapix.ar",
-            "total_clicks": 91,
+            "total_clicks": 90,
             "days_active": 51
           },
           {
@@ -2239,7 +2250,7 @@
           },
           {
             "provider": "comparatiendas.com.ar",
-            "total_clicks": 64,
+            "total_clicks": 63,
             "days_active": 42
           },
           {
@@ -2263,43 +2274,6 @@
             "days_active": 25
           }
         ],
-        "Bitcoin": [
-          {
-            "provider": "Plus Crypto",
-            "total_clicks": 14,
-            "days_active": 12
-          },
-          {
-            "provider": "Saldoar",
-            "total_clicks": 6,
-            "days_active": 5
-          },
-          {
-            "provider": "Cocos",
-            "total_clicks": 3,
-            "days_active": 3
-          },
-          {
-            "provider": "Fiwind",
-            "total_clicks": 3,
-            "days_active": 2
-          },
-          {
-            "provider": "Satoshi Tango",
-            "total_clicks": 2,
-            "days_active": 2
-          },
-          {
-            "provider": "Belo",
-            "total_clicks": 1,
-            "days_active": 1
-          },
-          {
-            "provider": "Binance",
-            "total_clicks": 1,
-            "days_active": 1
-          }
-        ],
         "Dólar": [
           {
             "provider": "Balanz",
@@ -2308,13 +2282,13 @@
           },
           {
             "provider": "Cocos Bank",
-            "total_clicks": 1066,
+            "total_clicks": 1060,
             "days_active": 89
           },
           {
             "provider": "Global 66",
-            "total_clicks": 492,
-            "days_active": 81
+            "total_clicks": 494,
+            "days_active": 82
           },
           {
             "provider": "Reba",
@@ -2323,12 +2297,12 @@
           },
           {
             "provider": "Takenos",
-            "total_clicks": 261,
-            "days_active": 78
+            "total_clicks": 259,
+            "days_active": 77
           },
           {
             "provider": "Eluter",
-            "total_clicks": 209,
+            "total_clicks": 207,
             "days_active": 68
           },
           {
@@ -2343,8 +2317,8 @@
           },
           {
             "provider": "Brubank",
-            "total_clicks": 184,
-            "days_active": 55
+            "total_clicks": 185,
+            "days_active": 56
           },
           {
             "provider": "Ualá",
@@ -2378,8 +2352,8 @@
           },
           {
             "provider": "Nexo",
-            "total_clicks": 79,
-            "days_active": 47
+            "total_clicks": 78,
+            "days_active": 46
           },
           {
             "provider": "Wallbit",
@@ -2408,8 +2382,8 @@
           },
           {
             "provider": "Vita Wallet",
-            "total_clicks": 43,
-            "days_active": 13
+            "total_clicks": 44,
+            "days_active": 14
           },
           {
             "provider": "Banco Hipotecario",
@@ -2430,23 +2404,23 @@
         "USDC": [
           {
             "provider": "ARQ",
-            "total_clicks": 533,
+            "total_clicks": 534,
             "days_active": 84
           },
           {
+            "provider": "Ripio Trade",
+            "total_clicks": 65,
+            "days_active": 11
+          },
+          {
             "provider": "Plus Crypto",
-            "total_clicks": 62,
-            "days_active": 19
+            "total_clicks": 61,
+            "days_active": 18
           },
           {
             "provider": "P2P.me",
             "total_clicks": 60,
             "days_active": 30
-          },
-          {
-            "provider": "Ripio Trade",
-            "total_clicks": 58,
-            "days_active": 10
           },
           {
             "provider": "Satoshi Tango",
@@ -2460,8 +2434,8 @@
           },
           {
             "provider": "Exa",
-            "total_clicks": 11,
-            "days_active": 4
+            "total_clicks": 12,
+            "days_active": 5
           },
           {
             "provider": "Saldoar",
@@ -2519,6 +2493,11 @@
             "days_active": 2
           },
           {
+            "provider": "SOVN",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
             "provider": "Vesseo",
             "total_clicks": 1,
             "days_active": 1
@@ -2527,13 +2506,13 @@
         "USDT": [
           {
             "provider": "Plus Crypto",
-            "total_clicks": 163,
-            "days_active": 20
+            "total_clicks": 158,
+            "days_active": 19
           },
           {
             "provider": "Satoshi Tango",
-            "total_clicks": 68,
-            "days_active": 39
+            "total_clicks": 65,
+            "days_active": 38
           },
           {
             "provider": "Cocos",
@@ -2552,8 +2531,8 @@
           },
           {
             "provider": "Binance",
-            "total_clicks": 26,
-            "days_active": 22
+            "total_clicks": 27,
+            "days_active": 23
           },
           {
             "provider": "Eluter",
@@ -2639,6 +2618,43 @@
           },
           {
             "provider": "npm",
+            "total_clicks": 1,
+            "days_active": 1
+          }
+        ],
+        "Bitcoin": [
+          {
+            "provider": "Plus Crypto",
+            "total_clicks": 13,
+            "days_active": 11
+          },
+          {
+            "provider": "Saldoar",
+            "total_clicks": 6,
+            "days_active": 5
+          },
+          {
+            "provider": "Fiwind",
+            "total_clicks": 3,
+            "days_active": 2
+          },
+          {
+            "provider": "Cocos",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Satoshi Tango",
+            "total_clicks": 2,
+            "days_active": 2
+          },
+          {
+            "provider": "Belo",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "Binance",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -2735,20 +2751,20 @@
         {
           "provider": "Cocos Bank",
           "event_type": "provider_click",
-          "total_clicks": 1065,
-          "avg_daily_clicks": 11.97
+          "total_clicks": 1059,
+          "avg_daily_clicks": 11.9
         },
         {
           "provider": "ARQ",
           "event_type": "provider_click",
-          "total_clicks": 543,
-          "avg_daily_clicks": 6.46
+          "total_clicks": 544,
+          "avg_daily_clicks": 6.48
         },
         {
           "provider": "Global 66",
           "event_type": "provider_click",
-          "total_clicks": 499,
-          "avg_daily_clicks": 6.16
+          "total_clicks": 501,
+          "avg_daily_clicks": 6.11
         },
         {
           "provider": "Reba",
@@ -2759,20 +2775,20 @@
         {
           "provider": "Plus Crypto",
           "event_type": "provider_click",
-          "total_clicks": 304,
-          "avg_daily_clicks": 6.47
+          "total_clicks": 297,
+          "avg_daily_clicks": 6.46
         },
         {
           "provider": "Takenos",
           "event_type": "provider_click",
-          "total_clicks": 267,
-          "avg_daily_clicks": 3.42
+          "total_clicks": 265,
+          "avg_daily_clicks": 3.44
         },
         {
           "provider": "Eluter",
           "event_type": "provider_click",
-          "total_clicks": 237,
-          "avg_daily_clicks": 3.39
+          "total_clicks": 236,
+          "avg_daily_clicks": 3.37
         },
         {
           "provider": "Tienda Dólar",
@@ -2789,8 +2805,8 @@
         {
           "provider": "Brubank",
           "event_type": "provider_click",
-          "total_clicks": 182,
-          "avg_daily_clicks": 3.31
+          "total_clicks": 183,
+          "avg_daily_clicks": 3.27
         },
         {
           "provider": "Ualá",
@@ -2813,8 +2829,8 @@
         {
           "provider": "Cocos",
           "event_type": "provider_click",
-          "total_clicks": 151,
-          "avg_daily_clicks": 2.4
+          "total_clicks": 150,
+          "avg_daily_clicks": 2.42
         },
         {
           "provider": "Fiwind",
@@ -2831,8 +2847,8 @@
         {
           "provider": "Satoshi Tango",
           "event_type": "provider_click",
-          "total_clicks": 130,
-          "avg_daily_clicks": 2.45
+          "total_clicks": 127,
+          "avg_daily_clicks": 2.44
         },
         {
           "provider": "Astropay",
@@ -2843,8 +2859,8 @@
         {
           "provider": "Nexo",
           "event_type": "provider_click",
-          "total_clicks": 94,
-          "avg_daily_clicks": 1.92
+          "total_clicks": 93,
+          "avg_daily_clicks": 1.94
         },
         {
           "provider": "LB Finanzas",
@@ -2859,16 +2875,16 @@
           "avg_daily_clicks": 1.61
         },
         {
+          "provider": "Ripio Trade",
+          "event_type": "provider_click",
+          "total_clicks": 65,
+          "avg_daily_clicks": 5.91
+        },
+        {
           "provider": "P2P.me",
           "event_type": "provider_click",
           "total_clicks": 59,
           "avg_daily_clicks": 2.03
-        },
-        {
-          "provider": "Ripio Trade",
-          "event_type": "provider_click",
-          "total_clicks": 58,
-          "avg_daily_clicks": 5.8
         },
         {
           "provider": "Ripio",
@@ -2885,20 +2901,20 @@
         {
           "provider": "Vita Wallet",
           "event_type": "provider_click",
-          "total_clicks": 44,
-          "avg_daily_clicks": 3.38
+          "total_clicks": 45,
+          "avg_daily_clicks": 3.21
+        },
+        {
+          "provider": "Binance",
+          "event_type": "provider_click",
+          "total_clicks": 31,
+          "avg_daily_clicks": 1.19
         },
         {
           "provider": "Cafecito",
           "event_type": "click",
           "total_clicks": 31,
           "avg_daily_clicks": 1.41
-        },
-        {
-          "provider": "Binance",
-          "event_type": "provider_click",
-          "total_clicks": 30,
-          "avg_daily_clicks": 1.2
         },
         {
           "provider": "GitHub",
@@ -2963,8 +2979,8 @@
         {
           "provider": "Exa",
           "event_type": "provider_click",
-          "total_clicks": 11,
-          "avg_daily_clicks": 2.75
+          "total_clicks": 12,
+          "avg_daily_clicks": 2.4
         },
         {
           "provider": "ARQ",
@@ -3063,12 +3079,6 @@
           "avg_daily_clicks": 1
         },
         {
-          "provider": "Eluter",
-          "event_type": "click",
-          "total_clicks": 1,
-          "avg_daily_clicks": 1
-        },
-        {
           "provider": "P2P.me",
           "event_type": "click",
           "total_clicks": 1,
@@ -3128,32 +3138,32 @@
       "key": "all",
       "label": "Desde el inicio",
       "start_date": "20250414",
-      "end_date": "20261231",
-      "total_clicks": 75829,
-      "total_events": 93225,
-      "unique_providers": 88,
-      "days_tracked": 627,
+      "end_date": "20270101",
+      "total_clicks": 75854,
+      "total_events": 93274,
+      "unique_providers": 89,
+      "days_tracked": 628,
       "previous": null,
       "by_event_type": [
         {
           "event_type": "click",
-          "total_clicks": 74690
+          "total_clicks": 74714
         },
         {
           "event_type": "provider_click",
-          "total_clicks": 18535
+          "total_clicks": 18560
         }
       ],
       "clicks_by_category": [
         {
           "category": "Dólar",
           "section": "dolar",
-          "total_clicks": 48651,
+          "total_clicks": 48660,
           "provider_count": 63,
           "top_providers": [
             {
               "provider": "Plus",
-              "clicks": 10241
+              "clicks": 10242
             },
             {
               "provider": "Cocos",
@@ -3176,12 +3186,12 @@
         {
           "category": "Página Amiga",
           "section": "paginas-amigas",
-          "total_clicks": 17981,
+          "total_clicks": 17984,
           "provider_count": 10,
           "top_providers": [
             {
               "provider": "comparatasas.ar",
-              "clicks": 6597
+              "clicks": 6598
             },
             {
               "provider": "dolarito.ar",
@@ -3193,7 +3203,7 @@
             },
             {
               "provider": "comparapix.ar",
-              "clicks": 1515
+              "clicks": 1516
             },
             {
               "provider": "betece.app",
@@ -3204,12 +3214,12 @@
         {
           "category": "USDC",
           "section": "cripto",
-          "total_clicks": 4958,
-          "provider_count": 22,
+          "total_clicks": 4970,
+          "provider_count": 23,
           "top_providers": [
             {
               "provider": "ARQ",
-              "clicks": 3903
+              "clicks": 3906
             },
             {
               "provider": "P2P.me",
@@ -3260,7 +3270,7 @@
         {
           "category": "USDT",
           "section": "cripto",
-          "total_clicks": 1610,
+          "total_clicks": 1611,
           "provider_count": 25,
           "top_providers": [
             {
@@ -3273,7 +3283,7 @@
             },
             {
               "provider": "Binance",
-              "clicks": 160
+              "clicks": 161
             },
             {
               "provider": "Cocos",
@@ -3425,8 +3435,8 @@
       "top_providers": [
         {
           "provider": "Plus",
-          "total_clicks": 10246,
-          "days_active": 497
+          "total_clicks": 10247,
+          "days_active": 498
         },
         {
           "provider": "Cocos",
@@ -3435,8 +3445,8 @@
         },
         {
           "provider": "ARQ",
-          "total_clicks": 4675,
-          "days_active": 456
+          "total_clicks": 4678,
+          "days_active": 457
         },
         {
           "provider": "Plus Inversiones",
@@ -3455,18 +3465,18 @@
         },
         {
           "provider": "Brubank",
-          "total_clicks": 2498,
-          "days_active": 217
+          "total_clicks": 2499,
+          "days_active": 218
         },
         {
           "provider": "Ualá",
-          "total_clicks": 1597,
-          "days_active": 362
+          "total_clicks": 1598,
+          "days_active": 363
         },
         {
           "provider": "Cocos Bank",
-          "total_clicks": 1581,
-          "days_active": 97
+          "total_clicks": 1583,
+          "days_active": 98
         },
         {
           "provider": "Fiwind",
@@ -3478,8 +3488,8 @@
         "Página Amiga": [
           {
             "provider": "comparatasas.ar",
-            "total_clicks": 6597,
-            "days_active": 605
+            "total_clicks": 6598,
+            "days_active": 606
           },
           {
             "provider": "dolarito.ar",
@@ -3493,8 +3503,8 @@
           },
           {
             "provider": "comparapix.ar",
-            "total_clicks": 1515,
-            "days_active": 455
+            "total_clicks": 1516,
+            "days_active": 456
           },
           {
             "provider": "betece.app",
@@ -3523,15 +3533,15 @@
           },
           {
             "provider": "comparatiendas.com.ar",
-            "total_clicks": 106,
-            "days_active": 72
+            "total_clicks": 107,
+            "days_active": 73
           }
         ],
         "Dólar": [
           {
             "provider": "Plus",
-            "total_clicks": 10241,
-            "days_active": 497
+            "total_clicks": 10242,
+            "days_active": 498
           },
           {
             "provider": "Cocos",
@@ -3555,18 +3565,18 @@
           },
           {
             "provider": "Brubank",
-            "total_clicks": 2498,
-            "days_active": 217
+            "total_clicks": 2499,
+            "days_active": 218
           },
           {
             "provider": "Ualá",
-            "total_clicks": 1597,
-            "days_active": 362
+            "total_clicks": 1598,
+            "days_active": 363
           },
           {
             "provider": "Cocos Bank",
-            "total_clicks": 1581,
-            "days_active": 97
+            "total_clicks": 1583,
+            "days_active": 98
           },
           {
             "provider": "Fiwind",
@@ -3585,8 +3595,8 @@
           },
           {
             "provider": "Global 66",
-            "total_clicks": 1279,
-            "days_active": 245
+            "total_clicks": 1281,
+            "days_active": 246
           },
           {
             "provider": "Banco Nación",
@@ -3716,8 +3726,8 @@
           },
           {
             "provider": "Binance",
-            "total_clicks": 160,
-            "days_active": 107
+            "total_clicks": 161,
+            "days_active": 108
           },
           {
             "provider": "Cocos",
@@ -3833,8 +3843,8 @@
         "USDC": [
           {
             "provider": "ARQ",
-            "total_clicks": 3903,
-            "days_active": 381
+            "total_clicks": 3906,
+            "days_active": 382
           },
           {
             "provider": "P2P.me",
@@ -3858,8 +3868,8 @@
           },
           {
             "provider": "Ripio Trade",
-            "total_clicks": 58,
-            "days_active": 10
+            "total_clicks": 65,
+            "days_active": 11
           },
           {
             "provider": "Cocos",
@@ -3903,8 +3913,8 @@
           },
           {
             "provider": "Exa",
-            "total_clicks": 11,
-            "days_active": 4
+            "total_clicks": 12,
+            "days_active": 5
           },
           {
             "provider": "Nexo",
@@ -3938,6 +3948,11 @@
           },
           {
             "provider": "Join.ripio",
+            "total_clicks": 1,
+            "days_active": 1
+          },
+          {
+            "provider": "SOVN",
             "total_clicks": 1,
             "days_active": 1
           }
@@ -4157,8 +4172,8 @@
         {
           "provider": "ARQ",
           "event_type": "provider_click",
-          "total_clicks": 3811,
-          "avg_daily_clicks": 11.48
+          "total_clicks": 3814,
+          "avg_daily_clicks": 11.45
         },
         {
           "provider": "Plus Inversiones",
@@ -4187,8 +4202,8 @@
         {
           "provider": "Cocos Bank",
           "event_type": "provider_click",
-          "total_clicks": 1580,
-          "avg_daily_clicks": 16.29
+          "total_clicks": 1582,
+          "avg_daily_clicks": 16.14
         },
         {
           "provider": "Balanz",
@@ -4217,8 +4232,8 @@
         {
           "provider": "Global 66",
           "event_type": "provider_click",
-          "total_clicks": 1180,
-          "avg_daily_clicks": 4.98
+          "total_clicks": 1182,
+          "avg_daily_clicks": 4.97
         },
         {
           "provider": "Banco Nación",
@@ -4235,8 +4250,8 @@
         {
           "provider": "Ualá",
           "event_type": "provider_click",
-          "total_clicks": 875,
-          "avg_daily_clicks": 3.15
+          "total_clicks": 876,
+          "avg_daily_clicks": 3.14
         },
         {
           "provider": "Plus Crypto",
@@ -4259,8 +4274,8 @@
         {
           "provider": "Plus",
           "event_type": "provider_click",
-          "total_clicks": 789,
-          "avg_daily_clicks": 3.48
+          "total_clicks": 790,
+          "avg_daily_clicks": 3.46
         },
         {
           "provider": "Buenbit",
@@ -4365,16 +4380,16 @@
           "avg_daily_clicks": 9.7
         },
         {
+          "provider": "Eluter",
+          "event_type": "provider_click",
+          "total_clicks": 277,
+          "avg_daily_clicks": 3.51
+        },
+        {
           "provider": "Fiwind",
           "event_type": "provider_click",
           "total_clicks": 276,
           "avg_daily_clicks": 1.97
-        },
-        {
-          "provider": "Eluter",
-          "event_type": "provider_click",
-          "total_clicks": 276,
-          "avg_daily_clicks": 3.54
         },
         {
           "provider": "Astropay",
@@ -4415,8 +4430,8 @@
         {
           "provider": "Brubank",
           "event_type": "provider_click",
-          "total_clicks": 210,
-          "avg_daily_clicks": 3.39
+          "total_clicks": 211,
+          "avg_daily_clicks": 3.35
         },
         {
           "provider": "P2P.me",
@@ -4523,7 +4538,7 @@
         {
           "provider": "Binance",
           "event_type": "provider_click",
-          "total_clicks": 106,
+          "total_clicks": 107,
           "avg_daily_clicks": 1.22
         },
         {
@@ -4680,22 +4695,6 @@
     }
   },
   "daily": [
-    {
-      "date": "20261003",
-      "total": 78,
-      "sources": {
-        "click": 50,
-        "provider_click": 28
-      },
-      "categories": {
-        "Página Amiga": 49,
-        "Bitcoin": 2,
-        "Dólar": 16,
-        "USDC": 3,
-        "USDT": 8
-      },
-      "providers": 14
-    },
     {
       "date": "20261004",
       "total": 34,
@@ -6099,20 +6098,34 @@
     },
     {
       "date": "20261231",
-      "total": 45,
+      "total": 46,
       "sources": {
-        "provider_click": 44,
+        "provider_click": 45,
         "click": 1
       },
       "categories": {
         "Remesas": 1,
-        "USDC": 7,
+        "USDC": 8,
         "Dólar": 32,
         "USDT": 2,
         "Página Amiga": 2,
         "Otros enlaces": 1
       },
       "providers": 18
+    },
+    {
+      "date": "20270101",
+      "total": 24,
+      "sources": {
+        "provider_click": 24
+      },
+      "categories": {
+        "Página Amiga": 3,
+        "USDC": 11,
+        "Dólar": 9,
+        "USDT": 1
+      },
+      "providers": 15
     }
   ],
   "monthly": [
@@ -6450,13 +6463,13 @@
     },
     {
       "month": "202612",
-      "total": 3393,
+      "total": 3394,
       "sources": {
-        "provider_click": 2931,
+        "provider_click": 2932,
         "click": 462
       },
       "categories": {
-        "USDC": 389,
+        "USDC": 390,
         "Página Amiga": 588,
         "Sponsors y recursos externos": 18,
         "Dólar": 2231,
@@ -6467,7 +6480,21 @@
         "Ethereum": 5
       },
       "providers": 63
+    },
+    {
+      "month": "202701",
+      "total": 24,
+      "sources": {
+        "provider_click": 24
+      },
+      "categories": {
+        "Página Amiga": 3,
+        "USDC": 11,
+        "Dólar": 9,
+        "USDT": 1
+      },
+      "providers": 15
     }
   ],
-  "generated_at": "2027-01-01T02:31:47.490Z"
+  "generated_at": "2027-01-02T02:29:21.625Z"
 }

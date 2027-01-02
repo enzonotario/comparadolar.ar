@@ -1,14 +1,23 @@
 [
   {
+    "date": "20270101",
+    "sections": {
+      "paginas-amigas": 3,
+      "cripto": 12,
+      "dolar": 9
+    },
+    "total": 24
+  },
+  {
     "date": "20261231",
     "sections": {
       "remesas": 1,
-      "cripto": 9,
+      "cripto": 10,
       "dolar": 32,
       "paginas-amigas": 2,
       "otros-enlaces": 1
     },
-    "total": 45
+    "total": 46
   },
   {
     "date": "20261230",
@@ -283,16 +292,5 @@
       "dolar": 104
     },
     "total": 178
-  },
-  {
-    "date": "20261202",
-    "sections": {
-      "cripto": 22,
-      "paginas-amigas": 87,
-      "sponsors": 2,
-      "dolar": 134,
-      "remesas": 4
-    },
-    "total": 249
   }
 ]
